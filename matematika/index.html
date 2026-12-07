@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matematika formulalari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+/* VOICE: calm, exact, like a well-made reference card - nothing shouts, formulas lead.
+   IDEA: a printed formula handbook with thumb-index tabs, set on graph paper.
+   PICTURE: the handbook itself - cards of typeset formulas, a graph-paper band behind the title.
+   COLOUR and TYPE: white paper, graphite ink, one teacher's-red accent; Manrope titles, Inter text, KaTeX math.
+   LAYOUT: sticky index column on wide screens, scrolling tab row on narrow; card grid per chapter. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#17191e,#e8e9ed);--mut:light-dark(#5d6270,#9aa0ad);
+--line:light-dark(#e3e6ec,#262a32);--card:light-dark(#ffffff,#171a20);--grid:light-dark(#e9eefb,#1b2130);--red:light-dark(#d1263a,#ff5c6e);
+--soft:light-dark(#f5f6f9,#1c2027);--l1:light-dark(#1f8a5b,#4fd197);--l2:light-dark(#1f5fd1,#7aa7ff);--l3:light-dark(#8a4bd1,#bb92ff);--l4:light-dark(#d1263a,#ff5c6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:150px}
+h1,h2{font-family:Manrope,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.top{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-bottom:1px solid var(--line);padding:clamp(22px,3.5vw,44px) max(5vw,16px) 18px}
+.head{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.02em}
+h1 b{color:var(--red)}
+.sub{color:var(--mut);margin:10px 0 0;max-width:60ch}
+.hero{font-size:clamp(18px,2.4vw,26px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ctl{max-width:1240px;margin:auto;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.q{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px}
+.q input{flex:1;border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;outline:none;min-height:42px}
+.q:focus-within{border-color:var(--red)}
+kbd{font:12px Inter;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button,.lv button{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--card);border:0;min-height:44px;padding:0 14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lv{display:flex;flex-wrap:wrap;gap:6px}
+.lv button{border:1px solid var(--line);border-radius:999px;display:flex;gap:7px;align-items:center;font-weight:500}
+.lv button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.lv button[aria-pressed=false]{opacity:.45}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:22px max(5vw,16px) 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px}
+nav.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+.toc a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px;border-left:3px solid transparent}
+.toc a span{color:var(--mut);font-variant-numeric:tabular-nums}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--soft);border-left-color:var(--red);font-weight:600}
+.toc a.off{display:none}
+section{margin-bottom:46px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.tag{font-size:13px;font-weight:600;color:var(--c);display:flex;gap:6px;align-items:center}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cnt{margin-left:auto;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));grid-auto-flow:dense;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;cursor:copy;transition:border-color .15s,transform .15s;display:flex;flex-direction:column;gap:8px;text-align:left;color:inherit;font:inherit}
+.card:hover{border-color:var(--red)}
+.card:active{transform:scale(.99)}
+.nm{font-weight:600;font-size:15px}
+.f{overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:17px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:1.1em}.f>div{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.f .katex-display{margin:.25em 0}
+.f code{font-size:14px;white-space:pre-wrap}
+.nt{font-size:14px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}
+.nt::before{content:"\2192  ";color:var(--red);font-weight:700}
+.wide{grid-column:1/-1}
+.ex{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.ex h3{font:800 18px Manrope,Inter,sans-serif;margin:0 0 10px}
+.ex details{background:var(--soft);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:12px 16px}
+.ex .pb{display:flex;gap:10px;align-items:baseline}.ex .no{flex:none;font-weight:800;color:var(--red)}
+.ex summary{cursor:pointer;list-style:none}
+.ex summary::-webkit-details-marker{display:none}
+.ex .hint{color:var(--red);font-weight:600;font-size:14px;margin-top:6px;min-height:32px;display:flex;align-items:center}
+.ex .hint::before{content:"\25B8\00a0"}.ex details[open] .hint::before{content:"\25BE\00a0"}
+.ex .sol{margin-top:4px}
+.ex .sol{overflow-x:auto;overflow-y:hidden;background:var(--card);border-radius:10px;padding:4px 12px;border:1px solid var(--line)}
+.ex .nt{margin-top:8px}
+:root[data-theme=sepia]{color-scheme:light;--bg:#f5eedd;--ink:#2b2418;--mut:#6b5e48;--line:#e0d3b8;--card:#fbf6ea;--soft:#efe5d0;--grid:#ebdfc4;--red:#b3261e}
+:root[data-theme=contrast]{color-scheme:light;--bg:#fff;--ink:#000;--mut:#000;--line:#000;--card:#fff;--soft:#f0f0f0;--grid:#ddd;--red:#c00000;--l1:#006b3c;--l2:#0038a8;--l3:#5b1a9e;--l4:#c00000}
+#main{zoom:var(--z,1)}
+.row2{padding-top:0}
+.vw{overflow-x:auto;scrollbar-width:none;flex:0 1 auto}.vw button{flex:none;white-space:nowrap}
+.score{font-weight:600;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.score b{color:var(--l1)}
+.set{position:relative;margin-left:auto}
+.set summary{list-style:none;cursor:pointer;font:600 14px Inter,sans-serif;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;display:flex;align-items:center;background:var(--card)}
+.set summary::-webkit-details-marker{display:none}
+.pop{position:absolute;right:0;top:52px;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45);width:min(92vw,420px);display:grid;gap:8px}
+.pop .seg{flex-wrap:wrap}.pop .seg button{flex:1 1 auto;padding:0 10px}
+.lbl{font-size:13px;color:var(--mut);font-weight:600;margin-top:4px}
+.rst{margin-top:6px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.th{background:var(--soft);border-left:4px solid var(--c);border-radius:0 14px 14px 0;padding:14px 18px;margin-bottom:16px;max-width:75ch;font-size:16px;line-height:1.65}
+.th h3,.qz h3{font:800 18px Manrope,Inter,sans-serif;margin:0 0 8px}
+.qz{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.qh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}.qh .sc{color:var(--mut);font-size:14px}.qh button{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:36px;padding:0 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px}
+.qq .pb{display:flex;gap:10px;align-items:baseline;font-weight:500}.qq .no{flex:none;font-weight:800;color:var(--red)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px}
+.ops button{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center;padding:6px 12px;text-align:left}
+.ops button i{font-style:normal;font-weight:700;color:var(--mut)}
+.ops button:hover:not(:disabled){border-color:var(--ink)}
+.ops button:disabled{cursor:default}
+.ops button.ok{background:color-mix(in srgb,var(--l1) 18%,var(--card));border-color:var(--l1)}
+.ops button.no{background:color-mix(in srgb,var(--red) 15%,var(--card));border-color:var(--red)}
+body[data-view=th] .grid,body[data-view=th] .ex,body[data-view=th] .qz{display:none}
+body[data-view=f] .th,body[data-view=f] .ex,body[data-view=f] .qz{display:none}
+body[data-view=ex] .th,body[data-view=ex] .grid,body[data-view=ex] .qz{display:none}
+body[data-view=qz] .th,body[data-view=qz] .grid,body[data-view=qz] .ex{display:none}
+body[data-view=th] .grid,body[data-view=ex] .ex,body[data-view=qz] .qz{margin-top:0;border-top:0}
+body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+body.compact .card{padding:10px 12px 8px;gap:4px}body.compact .card .nt{display:none}body.compact section{margin-bottom:28px}
+body.focus .wrap{grid-template-columns:minmax(0,1fr);max-width:980px}body.focus nav.toc{display:none}body.focus .top{display:none}
+.empty{display:none;color:var(--mut);padding:40px 0;font-size:17px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;transition:.2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:8px}
+nav.toc{position:sticky;top:var(--bh,118px);z-index:4;display:flex;gap:6px;overflow-x:auto;max-height:none;padding:8px 0;background:var(--bg);margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
+.toc a{flex:none;border:1px solid var(--line);border-left-width:1px;white-space:nowrap}.toc a.on{border-color:var(--red)}
+html{scroll-padding-top:190px}.hero{display:none}}
+@media(max-width:600px){.ctl{gap:8px;padding-block:8px}.q{flex-basis:100%}.lv{flex:1 1 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.lv button{flex:none;padding:0 10px;font-size:13px}.seg button{padding:0 11px}
+.f{font-size:15.5px;line-height:2.1;padding:6px 0}.top{padding-bottom:14px}.sub{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.card,.toast{transition:none}}
+@media print{.bar,nav.toc,.hero{display:none}.wrap{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="head">
+<div><h1 id="t1">Matematika <b>formulalari</b></h1><p class="sub" id="t2">Noldan xalqaro olimpiada darajasigacha.</p></div>
+<div class="hero" id="hero">e^{i\pi}+1=0</div>
+</div></header>
+<div class="bar" id="bar"><div class="ctl">
+<label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" aria-label="Search"><kbd>/</kbd></label>
+<div class="lv" id="lv"></div>
+<div class="seg" id="lang" role="group" aria-label="Language"><button data-l="uz">UZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+</div><div class="ctl row2">
+<div class="seg vw" id="view" role="group"><button data-v="all"></button><button data-v="th"></button><button data-v="f"></button><button data-v="ex"></button><button data-v="qz"></button></div>
+<span class="score" id="score"></span>
+<details class="set" id="set"><summary id="setT"></summary><div class="pop">
+<div class="lbl" id="thT"></div><div class="seg" id="theme"><button data-t="auto"></button><button data-t="light"></button><button data-t="dark"></button><button data-t="sepia"></button><button data-t="contrast"></button></div>
+<div class="lbl" id="fsT"></div><div class="seg" id="fs"><button data-z="0.9">A−</button><button data-z="1">A</button><button data-z="1.12">A+</button><button data-z="1.25">A++</button></div>
+<div class="lbl" id="lyT"></div><div class="seg" id="ly"><button data-y="normal"></button><button data-y="compact"></button><button data-y="focus"></button></div>
+<div class="lbl" id="exT"></div><div class="seg" id="exo"><button data-e="closed"></button><button data-e="open"></button></div>
+<button class="rst" id="rst" type="button"></button>
+</div></details>
+</div></div>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main"><p class="empty" id="empty"></p><div id="secs"></div><p class="foot" id="foot"></p></main></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="text/plain" id="data">
+# arif ‖ 1 ‖ Arifmetika va kasrlar ‖ Арифметика и дроби ‖ Arithmetic and fractions
+Kasrlarni qo'shish ‖ Сложение дробей ‖ Adding fractions ‖ \frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd} ‖ Avval umumiy maxrajni toping: EKUK(b, d) bilan hisob qisqaroq. ‖ Удобнее приводить к НОК(b, d) — вычисления короче. ‖ Using lcm(b, d) as the common denominator keeps numbers small.
+Kasrlarni ko'paytirish ‖ Умножение дробей ‖ Multiplying fractions ‖ \frac{a}{b}\cdot\frac{c}{d}=\frac{ac}{bd}
+Kasrlarni bo'lish ‖ Деление дробей ‖ Dividing fractions ‖ \frac{a}{b}:\frac{c}{d}=\frac{a}{b}\cdot\frac{d}{c}=\frac{ad}{bc} ‖ Bo'lish = teskari kasrga ko'paytirish. ‖ Деление = умножение на обратную дробь. ‖ Divide = multiply by the reciprocal.
+Asosiy xossa ‖ Основное свойство дроби ‖ Basic property ‖ \frac{a}{b}=\frac{ak}{bk},\quad k\neq 0
+Proporsiya ‖ Пропорция ‖ Proportion ‖ \frac{a}{b}=\frac{c}{d}\iff ad=bc ‖ "Krest-qoida": chetki hadlar ko'paytmasi = o'rta hadlar ko'paytmasi. ‖ Произведение крайних = произведению средних. ‖ Product of extremes equals product of means.
+A sonining p foizi ‖ p процентов от A ‖ p percent of A ‖ A\cdot p\%=\frac{p\,A}{100}
+Foizga o'zgarish ‖ Изменение в процентах ‖ Percent change ‖ \Delta\%=\frac{\text{new}-\text{old}}{\text{old}}\cdot 100\%
+Murakkab foiz ‖ Сложные проценты ‖ Compound interest ‖ A=P\left(1+\frac{r}{100}\right)^{n} ‖ +20% keyin −20% → 0.96, ya'ni 4% kam. ‖ +20%, затем −20% даёт 0.96: на 4% меньше. ‖ +20% then −20% gives 0.96: 4% less, not zero.
+EKUB va EKUK ‖ НОД и НОК ‖ GCD and LCM ‖ \gcd(a,b)\cdot\operatorname{lcm}(a,b)=ab
+O'rta arifmetik ‖ Среднее арифметическое ‖ Arithmetic mean ‖ \bar{x}=\frac{x_1+x_2+\dots+x_n}{n}
+Harakat ‖ Движение ‖ Motion ‖ s=vt,\qquad v_{\text{avg}}=\frac{s_{\text{total}}}{t_{\text{total}}} ‖ O'rtacha tezlik tezliklar o'rtachasi emas! ‖ Средняя скорость — не среднее скоростей! ‖ Average speed is not the average of speeds!
+Birgalikdagi ish ‖ Совместная работа ‖ Joint work ‖ \frac{1}{t}=\frac{1}{t_1}+\frac{1}{t_2} ‖ Ishni 1 deb oling, unumdorliklar qo'shiladi. ‖ Работу принять за 1, производительности складываются. ‖ Take the job as 1; rates add.
+Masshtab ‖ Масштаб ‖ Scale ‖ k\ \text{(lengths)}\ \Rightarrow\ k^{2}\ \text{(areas)},\ k^{3}\ \text{(volumes)}
+
+# daraja ‖ 1 ‖ Daraja va ildizlar ‖ Степени и корни ‖ Powers and roots
+Ko'paytma ‖ Произведение степеней ‖ Product of powers ‖ a^{m}\cdot a^{n}=a^{m+n}
+Bo'linma ‖ Частное степеней ‖ Quotient of powers ‖ \frac{a^{m}}{a^{n}}=a^{m-n}
+Darajaning darajasi ‖ Степень степени ‖ Power of a power ‖ (a^{m})^{n}=a^{mn}
+Ko'paytma darajasi ‖ Степень произведения ‖ Power of a product ‖ (ab)^{n}=a^{n}b^{n},\qquad \left(\frac{a}{b}\right)^{n}=\frac{a^{n}}{b^{n}}
+Nol va manfiy daraja ‖ Нулевая и отрицательная степень ‖ Zero and negative exponent ‖ a^{0}=1,\qquad a^{-n}=\frac{1}{a^{n}}\quad(a\neq0)
+Kasr ko'rsatkich ‖ Дробный показатель ‖ Fractional exponent ‖ a^{m/n}=\sqrt[n]{a^{m}}\quad(a>0)
+Ildiz xossalari ‖ Свойства корней ‖ Root rules ‖ \sqrt[n]{ab}=\sqrt[n]{a}\,\sqrt[n]{b},\qquad \sqrt[n]{\tfrac{a}{b}}=\frac{\sqrt[n]{a}}{\sqrt[n]{b}}
+Kvadrat ildiz va modul ‖ Корень и модуль ‖ Square root and modulus ‖ \sqrt{a^{2}}=|a| ‖ Eng ko'p uchraydigan xato: √(a²)=a emas. ‖ Частая ошибка: √(a²) ≠ a. ‖ Classic trap: √(a²) is not a.
+Maxrajni irratsionallikdan qutqarish ‖ Избавление от иррациональности ‖ Rationalising ‖ \frac{1}{\sqrt{a}\pm\sqrt{b}}=\frac{\sqrt{a}\mp\sqrt{b}}{a-b}
+Murakkab radikal ‖ Сложный радикал ‖ Nested radical ‖ \sqrt{a\pm\sqrt{b}}=\sqrt{\frac{a+c}{2}}\pm\sqrt{\frac{a-c}{2}},\ \ c=\sqrt{a^{2}-b} ‖ Odatda √(x ± 2√y) = √m ± √n, m+n=x, mn=y ko'rinishida topiladi. ‖ Обычно ищут √m ± √n, где m+n=x, mn=y. ‖ Usually spot √m ± √n with m+n = x, mn = y.
+Standart ko'rinish ‖ Стандартный вид ‖ Scientific notation ‖ x=a\cdot10^{n},\quad 1\le|a|<10
+
+# algebra ‖ 1 ‖ Qisqa ko'paytirish va algebra ‖ Формулы сокращённого умножения ‖ Algebraic identities
+Yig'indi kvadrati ‖ Квадрат суммы ‖ Square of a sum ‖ (a\pm b)^{2}=a^{2}\pm2ab+b^{2}
+Kvadratlar ayirmasi ‖ Разность квадратов ‖ Difference of squares ‖ a^{2}-b^{2}=(a-b)(a+b)
+Yig'indi kubi ‖ Куб суммы ‖ Cube of a sum ‖ (a\pm b)^{3}=a^{3}\pm3a^{2}b+3ab^{2}\pm b^{3}
+Kublar yig'indisi/ayirmasi ‖ Сумма/разность кубов ‖ Sum/difference of cubes ‖ a^{3}\pm b^{3}=(a\pm b)(a^{2}\mp ab+b^{2})
+Uch had kvadrati ‖ Квадрат трёхчлена ‖ Square of a trinomial ‖ (a+b+c)^{2}=a^{2}+b^{2}+c^{2}+2(ab+bc+ca)
+n-darajalar ayirmasi ‖ Разность n-х степеней ‖ Difference of n-th powers ‖ a^{n}-b^{n}=(a-b)\left(a^{n-1}+a^{n-2}b+\dots+b^{n-1}\right)
+Uch kub ayniyati ‖ Тождество трёх кубов ‖ Three-cube identity ‖ a^{3}+b^{3}+c^{3}-3abc=(a+b+c)(a^{2}+b^{2}+c^{2}-ab-bc-ca) ‖ a+b+c=0 bo'lsa: a³+b³+c³=3abc. ‖ Если a+b+c=0, то a³+b³+c³=3abc. ‖ If a+b+c = 0 then a³+b³+c³ = 3abc.
+Modul ‖ Модуль ‖ Absolute value ‖ |x|=\begin{cases}x,&x\ge0\\-x,&x<0\end{cases},\qquad |a+b|\le|a|+|b|
+Modulli tengsizlik ‖ Неравенство с модулем ‖ Absolute-value inequality ‖ |x-a|<r\iff a-r<x<a+r
+Chiziqli tenglama ‖ Линейное уравнение ‖ Linear equation ‖ ax+b=0\ \Rightarrow\ x=-\frac{b}{a}\quad(a\neq0)
+2×2 sistema (Kramer) ‖ Система 2×2 (Крамер) ‖ 2×2 system (Cramer) ‖ \begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}\Rightarrow x=\frac{c_1b_2-c_2b_1}{a_1b_2-a_2b_1},\ y=\frac{a_1c_2-a_2c_1}{a_1b_2-a_2b_1}
+
+# kvadrat ‖ 2 ‖ Kvadrat tenglama va funksiyalar ‖ Квадратное уравнение и функции ‖ Quadratics and functions
+Kvadrat tenglama ildizlari ‖ Корни квадратного уравнения ‖ Quadratic formula ‖ ax^{2}+bx+c=0\ \Rightarrow\ x_{1,2}=\frac{-b\pm\sqrt{D}}{2a},\quad D=b^{2}-4ac
+Juft koeffitsiyent ‖ Чётный коэффициент ‖ Even middle coefficient ‖ b=2k:\quad x_{1,2}=\frac{-k\pm\sqrt{k^{2}-ac}}{a} ‖ b juft bo'lsa shu formula hisobni ikki baravar qisqartiradi. ‖ При чётном b считать вдвое проще. ‖ Halves the arithmetic when b is even.
+Viyet teoremasi ‖ Теорема Виета ‖ Vieta's formulas ‖ x_1+x_2=-\frac{b}{a},\qquad x_1x_2=\frac{c}{a} ‖ a+b+c=0 bo'lsa x₁=1, x₂=c/a — og'zaki yechim. ‖ Если a+b+c=0: x₁=1, x₂=c/a — устно. ‖ If a+b+c = 0 then x₁ = 1, x₂ = c/a instantly.
+Ko'paytuvchilarga ajratish ‖ Разложение на множители ‖ Factored form ‖ ax^{2}+bx+c=a(x-x_1)(x-x_2)
+Parabola uchi ‖ Вершина параболы ‖ Vertex of a parabola ‖ x_0=-\frac{b}{2a},\qquad y_0=-\frac{D}{4a}
+To'liq kvadrat ajratish ‖ Выделение полного квадрата ‖ Completing the square ‖ ax^{2}+bx+c=a\left(x+\frac{b}{2a}\right)^{2}-\frac{D}{4a}
+Ildizlar ishorasi ‖ Знаки корней ‖ Sign of roots ‖ D>0:\ 2\ \text{roots};\quad D=0:\ 1;\quad D<0:\ \text{none in }\mathbb{R}
+Chiziqli funksiya ‖ Линейная функция ‖ Linear function ‖ y=kx+b,\qquad k=\tan\alpha=\frac{y_2-y_1}{x_2-x_1}
+Grafik siljishi ‖ Сдвиги графика ‖ Graph transformations ‖ y=f(x-a)+b:\ \ a\ \text{right},\ b\ \text{up};\quad y=kf(x):\ \text{stretch}
+Juft/toq funksiya ‖ Чётная/нечётная функция ‖ Even/odd function ‖ f(-x)=f(x)\ \text{(even)},\qquad f(-x)=-f(x)\ \text{(odd)}
+Teskari funksiya ‖ Обратная функция ‖ Inverse function ‖ y=f(x)\iff x=f^{-1}(y),\qquad f(f^{-1}(x))=x
+Kasr-chiziqli funksiya ‖ Дробно-линейная функция ‖ Möbius (linear-fractional) ‖ y=\frac{ax+b}{cx+d}:\ \ x=-\frac{d}{c},\ y=\frac{a}{c}\ \text{asymptotes}
+
+# log ‖ 2 ‖ Ko'rsatkichli va logarifmik ‖ Показательные и логарифмы ‖ Exponentials and logarithms
+Logarifm ta'rifi ‖ Определение логарифма ‖ Definition ‖ \log_a b=c\iff a^{c}=b\qquad(a>0,\ a\neq1,\ b>0)
+Asosiy ayniyat ‖ Основное тождество ‖ Basic identity ‖ a^{\log_a b}=b,\qquad \log_a a=1,\quad \log_a1=0
+Ko'paytma logarifmi ‖ Логарифм произведения ‖ Log of a product ‖ \log_a(xy)=\log_a x+\log_a y,\quad x>0,\ y>0
+Bo'linma logarifmi ‖ Логарифм частного ‖ Log of a quotient ‖ \log_a\frac{x}{y}=\log_a x-\log_a y,\quad x>0,\ y>0
+Daraja logarifmi ‖ Логарифм степени ‖ Log of a power ‖ \log_a x^{k}=k\log_a x,\ \ x>0,\qquad \log_{a^{m}}x=\frac{1}{m}\log_a x
+Yangi asosga o'tish ‖ Переход к новому основанию ‖ Change of base ‖ \log_a b=\frac{\log_c b}{\log_c a},\qquad \log_a b\cdot\log_b a=1
+Almashtirish ‖ Перестановка ‖ Swap rule ‖ a^{\log_b c}=c^{\log_b a} ‖ Murakkab ko'rinishdagi ifodalarni bir zumda soddalashtiradi. ‖ Мгновенно упрощает «страшные» выражения. ‖ Simplifies scary-looking expressions at once.
+Ko'rsatkichli tenglama ‖ Показательное уравнение ‖ Exponential equation ‖ a^{f(x)}=a^{g(x)}\iff f(x)=g(x)
+Ko'rsatkichli tengsizlik ‖ Показательное неравенство ‖ Exponential inequality ‖ a^{f}>a^{g}\iff\begin{cases}f>g,&a>1\\f<g,&0<a<1\end{cases} ‖ Asos 1 dan kichik bo'lsa ishora teskari! ‖ При основании меньше 1 знак меняется! ‖ Base below 1 flips the sign!
+Logarifmik tengsizlik ‖ Логарифмическое неравенство ‖ Log inequality ‖ \log_a f>\log_a g\iff\begin{cases}f>g>0,&a>1\\0<f<g,&0<a<1\end{cases}
+Natural logarifm ‖ Натуральный логарифм ‖ Natural log ‖ \ln x=\log_e x,\qquad e=\lim_{n\to\infty}\left(1+\frac1n\right)^{n}\approx2.71828
+
+# progr ‖ 2 ‖ Progressiyalar va yig'indilar ‖ Прогрессии и суммы ‖ Sequences and sums
+Arifmetik progressiya ‖ Арифметическая прогрессия ‖ Arithmetic progression ‖ a_n=a_1+(n-1)d,\qquad S_n=\frac{a_1+a_n}{2}\,n
+AP xossasi ‖ Свойство АП ‖ AP property ‖ a_n=\frac{a_{n-1}+a_{n+1}}{2},\qquad a_m+a_n=a_p+a_q\ \ (m+n=p+q)
+Geometrik progressiya ‖ Геометрическая прогрессия ‖ Geometric progression ‖ b_n=b_1q^{n-1},\qquad S_n=b_1\frac{q^{n}-1}{q-1}\ \ (q\neq1)
+GP xossasi ‖ Свойство ГП ‖ GP property ‖ b_n^{2}=b_{n-1}b_{n+1}
+Cheksiz kamayuvchi GP ‖ Бесконечно убывающая ГП ‖ Infinite geometric series ‖ S=\frac{b_1}{1-q},\qquad|q|<1 ‖ 0,(3)=3/10:(1−1/10)=1/3 — davriy kasrlar shu bilan. ‖ Периодические дроби: 0,(3) = 1/3. ‖ Repeating decimals: 0.333… = 1/3.
+Natural sonlar yig'indisi ‖ Сумма натуральных чисел ‖ Sum of integers ‖ \sum_{k=1}^{n}k=\frac{n(n+1)}{2}
+Kvadratlar yig'indisi ‖ Сумма квадратов ‖ Sum of squares ‖ \sum_{k=1}^{n}k^{2}=\frac{n(n+1)(2n+1)}{6}
+Kublar yig'indisi ‖ Сумма кубов ‖ Sum of cubes ‖ \sum_{k=1}^{n}k^{3}=\left(\frac{n(n+1)}{2}\right)^{2}
+Toq sonlar yig'indisi ‖ Сумма нечётных ‖ Sum of odd numbers ‖ 1+3+5+\dots+(2n-1)=n^{2}
+Teleskopik yig'indi ‖ Телескопическая сумма ‖ Telescoping sum ‖ \sum_{k=1}^{n}\frac{1}{k(k+1)}=\sum_{k=1}^{n}\left(\frac1k-\frac1{k+1}\right)=1-\frac{1}{n+1} ‖ Hadni ikki ifoda ayirmasiga ajrating — o'rtadagilar qisqaradi. ‖ Разложите член в разность — средние сократятся. ‖ Split each term into a difference; the middle cancels.
+Matematik induksiya ‖ Математическая индукция ‖ Induction ‖ P(1)\ \wedge\ \bigl(P(n)\Rightarrow P(n+1)\bigr)\ \Rightarrow\ \forall n\ P(n)
+
+# trig ‖ 2 ‖ Trigonometriya ‖ Тригонометрия ‖ Trigonometry
+Ta'riflar ‖ Определения ‖ Definitions ‖ \sin\alpha=\frac{a}{c},\ \cos\alpha=\frac{b}{c},\ \tan\alpha=\frac{a}{b},\ \cot\alpha=\frac{b}{a}
+Radian ‖ Радиан ‖ Radians ‖ 180^\circ=\pi\ \text{rad},\qquad \alpha_{\text{rad}}=\frac{\pi}{180}\alpha^\circ
+Asosiy ayniyat ‖ Основное тождество ‖ Pythagorean identity ‖ \sin^{2}\alpha+\cos^{2}\alpha=1,\qquad 1+\tan^{2}\alpha=\frac{1}{\cos^{2}\alpha},\quad 1+\cot^{2}\alpha=\frac{1}{\sin^{2}\alpha}
+Maxsus burchaklar ‖ Значения углов ‖ Special angles ‖ \begin{array}{c|ccccc}\alpha&0&\frac\pi6&\frac\pi4&\frac\pi3&\frac\pi2\\\hline\sin&0&\frac12&\frac{\sqrt2}2&\frac{\sqrt3}2&1\\\cos&1&\frac{\sqrt3}2&\frac{\sqrt2}2&\frac12&0\\\tan&0&\frac{\sqrt3}3&1&\sqrt3&-\end{array} ‖ sin uchun: √0/2, √1/2, √2/2, √3/2, √4/2 — yodlash shart emas. ‖ Для sin: √0/2, √1/2, √2/2, √3/2, √4/2. ‖ For sin: √0/2, √1/2, √2/2, √3/2, √4/2.
+Keltirish formulalari ‖ Формулы приведения ‖ Reduction formulas ‖ \sin\!\left(\tfrac\pi2-\alpha\right)=\cos\alpha,\ \ \sin(\pi-\alpha)=\sin\alpha,\ \ \cos(\pi-\alpha)=-\cos\alpha ‖ π/2, 3π/2 da funksiya nomi almashadi; ishora — chorakdagi dastlabki funksiyaniki. ‖ При π/2, 3π/2 функция меняется на кофункцию; знак — по исходной функции в четверти. ‖ At π/2, 3π/2 swap to the co-function; sign from the original function in that quadrant.
+Qo'shish formulalari ‖ Формулы сложения ‖ Addition formulas ‖ \begin{gathered}\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta\\\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta\end{gathered}
+Tangens yig'indisi ‖ Тангенс суммы ‖ Tangent addition ‖ \tan(\alpha\pm\beta)=\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}
+Ikkilangan burchak ‖ Двойной угол ‖ Double angle ‖ \sin2\alpha=2\sin\alpha\cos\alpha,\quad \cos2\alpha=\cos^{2}\alpha-\sin^{2}\alpha=1-2\sin^{2}\alpha=2\cos^{2}\alpha-1
+Ikkilangan tangens ‖ Тангенс двойного угла ‖ Double-angle tangent ‖ \tan2\alpha=\frac{2\tan\alpha}{1-\tan^{2}\alpha}
+Uchlangan burchak ‖ Тройной угол ‖ Triple angle ‖ \sin3\alpha=3\sin\alpha-4\sin^{3}\alpha,\qquad \cos3\alpha=4\cos^{3}\alpha-3\cos\alpha
+Darajani pasaytirish ‖ Понижение степени ‖ Power reduction ‖ \sin^{2}\alpha=\frac{1-\cos2\alpha}{2},\qquad \cos^{2}\alpha=\frac{1+\cos2\alpha}{2}
+Yarim burchak tangensi ‖ Тангенс половинного угла ‖ Half-angle tangent ‖ \tan\frac\alpha2=\frac{\sin\alpha}{1+\cos\alpha}=\frac{1-\cos\alpha}{\sin\alpha}
+Universal almashtirish ‖ Универсальная подстановка ‖ Weierstrass substitution ‖ t=\tan\frac\alpha2:\quad \sin\alpha=\frac{2t}{1+t^{2}},\quad \cos\alpha=\frac{1-t^{2}}{1+t^{2}}
+Yig'indini ko'paytmaga ‖ Сумма в произведение ‖ Sum to product ‖ \begin{gathered}\sin\alpha\pm\sin\beta=2\sin\tfrac{\alpha\pm\beta}2\cos\tfrac{\alpha\mp\beta}2\\\cos\alpha+\cos\beta=2\cos\tfrac{\alpha+\beta}2\cos\tfrac{\alpha-\beta}2\\\cos\alpha-\cos\beta=-2\sin\tfrac{\alpha+\beta}2\sin\tfrac{\alpha-\beta}2\end{gathered}
+Ko'paytmani yig'indiga ‖ Произведение в сумму ‖ Product to sum ‖ \begin{gathered}\sin\alpha\sin\beta=\tfrac12[\cos(\alpha-\beta)-\cos(\alpha+\beta)]\\\cos\alpha\cos\beta=\tfrac12[\cos(\alpha-\beta)+\cos(\alpha+\beta)]\\\sin\alpha\cos\beta=\tfrac12[\sin(\alpha+\beta)+\sin(\alpha-\beta)]\end{gathered}
+Yordamchi burchak ‖ Вспомогательный угол ‖ Auxiliary angle ‖ a\sin x+b\cos x=\sqrt{a^{2}+b^{2}}\,\sin(x+\varphi),\ \ \cos\varphi=\tfrac{a}{\sqrt{a^2+b^2}},\ \sin\varphi=\tfrac{b}{\sqrt{a^2+b^2}} ‖ Eng katta qiymat darhol: √(a²+b²). ‖ Максимум сразу: √(a²+b²). ‖ Maximum is immediately √(a²+b²).
+Eng sodda tenglamalar ‖ Простейшие уравнения ‖ Basic equations ‖ \begin{gathered}\sin x=a:\ x=(-1)^{k}\arcsin a+\pi k\\\cos x=a:\ x=\pm\arccos a+2\pi k\\\tan x=a:\ x=\arctan a+\pi k,\quad k\in\mathbb Z\end{gathered}
+Teskari funksiyalar ‖ Обратные функции ‖ Inverse functions ‖ \arcsin x+\arccos x=\frac\pi2,\qquad \arctan x+\operatorname{arccot}x=\frac\pi2
+
+# plan ‖ 1 ‖ Planimetriya ‖ Планиметрия ‖ Plane geometry
+To'g'ri to'rtburchak va kvadrat ‖ Прямоугольник и квадрат ‖ Rectangle and square ‖ S=ab,\ P=2(a+b);\qquad S=a^{2}=\frac{d^{2}}{2}
+Parallelogramm ‖ Параллелограмм ‖ Parallelogram ‖ S=ah=ab\sin\alpha=\tfrac12d_1d_2\sin\varphi
+Romb ‖ Ромб ‖ Rhombus ‖ S=\frac{d_1d_2}{2}
+Trapetsiya ‖ Трапеция ‖ Trapezoid ‖ S=\frac{a+b}{2}\,h,\qquad m=\frac{a+b}{2}
+Pifagor teoremasi ‖ Теорема Пифагора ‖ Pythagorean theorem ‖ a^{2}+b^{2}=c^{2} ‖ Pifagor uchliklari: 3-4-5, 5-12-13, 8-15-17, 7-24-25. ‖ Тройки: 3-4-5, 5-12-13, 8-15-17, 7-24-25. ‖ Triples: 3-4-5, 5-12-13, 8-15-17, 7-24-25.
+Uchburchak yuzi ‖ Площадь треугольника ‖ Triangle area ‖ S=\tfrac12ah_a=\tfrac12ab\sin C=\frac{abc}{4R}=rp
+Geron formulasi ‖ Формула Герона ‖ Heron's formula ‖ S=\sqrt{p(p-a)(p-b)(p-c)},\qquad p=\frac{a+b+c}{2}
+Sinuslar teoremasi ‖ Теорема синусов ‖ Law of sines ‖ \frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}=2R
+Kosinuslar teoremasi ‖ Теорема косинусов ‖ Law of cosines ‖ c^{2}=a^{2}+b^{2}-2ab\cos C ‖ Burchak o'tkir/o'tmasligini tekshirish: c² va a²+b² ni solishtiring. ‖ Угол тупой ⇔ c² > a² + b². ‖ Angle C is obtuse ⇔ c² > a² + b².
+Mediana uzunligi ‖ Длина медианы ‖ Median length ‖ m_a=\frac12\sqrt{2b^{2}+2c^{2}-a^{2}}
+Bissektrisa ‖ Биссектриса ‖ Angle bisector ‖ \frac{BD}{DC}=\frac{c}{b},\qquad l_a=\frac{2bc\cos\frac A2}{b+c}
+To'g'ri burchakli uchburchak ‖ Прямоугольный треугольник ‖ Right triangle ‖ h^{2}=a_cb_c,\quad a^{2}=c\,a_c,\quad r=\frac{a+b-c}{2},\quad R=\frac c2
+Ichki va tashqi radius ‖ Радиусы вписанной/описанной ‖ Inradius and circumradius ‖ r=\frac{S}{p},\qquad R=\frac{abc}{4S}
+Muntazam uchburchak ‖ Правильный треугольник ‖ Equilateral triangle ‖ S=\frac{\sqrt3}{4}a^{2},\quad h=\frac{\sqrt3}{2}a,\quad R=2r=\frac{a}{\sqrt3}
+Ko'pburchak burchaklari ‖ Углы многоугольника ‖ Polygon angles ‖ \sum\angle=180^\circ(n-2),\qquad \text{diagonals}=\frac{n(n-3)}{2}
+Aylana va doira ‖ Окружность и круг ‖ Circle ‖ C=2\pi R,\qquad S=\pi R^{2}
+Yoy va sektor ‖ Дуга и сектор ‖ Arc and sector ‖ l=R\alpha,\qquad S=\frac{R^{2}\alpha}{2}\quad(\alpha\ \text{in rad})
+Ichki chizilgan burchak ‖ Вписанный угол ‖ Inscribed angle ‖ \angle\text{inscribed}=\frac12\,\overset{\frown}{\text{arc}},\qquad \text{diameter}\Rightarrow90^\circ
+Vatarlar va urinma ‖ Хорды, секущие, касательная ‖ Chords, secants, tangent ‖ AE\cdot EB=CE\cdot ED,\qquad PT^{2}=PA\cdot PB
+Ichki chizilgan to'rtburchak ‖ Вписанный четырёхугольник ‖ Cyclic quadrilateral ‖ \angle A+\angle C=\angle B+\angle D=180^\circ
+Tashqi chizilgan to'rtburchak ‖ Описанный четырёхугольник ‖ Tangential quadrilateral ‖ a+c=b+d,\qquad S=rp
+O'xshashlik ‖ Подобие ‖ Similarity ‖ \frac{a'}{a}=k\ \Rightarrow\ \frac{S'}{S}=k^{2}
+Fales teoremasi ‖ Теорема Фалеса ‖ Intercept theorem ‖ \frac{AB}{BC}=\frac{A'B'}{B'C'}
+
+# stereo ‖ 2 ‖ Stereometriya ‖ Стереометрия ‖ Solid geometry
+Parallelepiped ‖ Параллелепипед ‖ Cuboid ‖ V=abc,\quad d^{2}=a^{2}+b^{2}+c^{2},\quad S=2(ab+bc+ca)
+Kub ‖ Куб ‖ Cube ‖ V=a^{3},\quad d=a\sqrt3,\quad S=6a^{2}
+Prizma ‖ Призма ‖ Prism ‖ V=S_{\text{base}}\,h,\qquad S_{\text{lat}}=P_{\perp}\,l
+Piramida ‖ Пирамида ‖ Pyramid ‖ V=\frac13S_{\text{base}}\,h,\qquad S_{\text{lat}}=\frac12P\,h_a\ \ \text{(regular)}
+Kesik piramida ‖ Усечённая пирамида ‖ Frustum of a pyramid ‖ V=\frac h3\left(S_1+\sqrt{S_1S_2}+S_2\right)
+Silindr ‖ Цилиндр ‖ Cylinder ‖ V=\pi R^{2}h,\qquad S_{\text{lat}}=2\pi Rh,\quad S=2\pi R(R+h)
+Konus ‖ Конус ‖ Cone ‖ V=\frac13\pi R^{2}h,\qquad S_{\text{lat}}=\pi Rl,\quad l^{2}=R^{2}+h^{2}
+Kesik konus ‖ Усечённый конус ‖ Frustum of a cone ‖ V=\frac{\pi h}{3}\left(R^{2}+Rr+r^{2}\right),\qquad S_{\text{lat}}=\pi(R+r)l
+Shar va sfera ‖ Шар и сфера ‖ Ball and sphere ‖ V=\frac43\pi R^{3},\qquad S=4\pi R^{2} ‖ Arximed: shar hajmi tashqi silindr hajmining 2/3 qismi. ‖ Архимед: шар — 2/3 описанного цилиндра. ‖ Archimedes: the ball is 2/3 of its enclosing cylinder.
+Shar segmenti ‖ Шаровой сегмент ‖ Spherical cap ‖ V=\pi h^{2}\left(R-\frac h3\right),\qquad S=2\pi Rh
+Eyler formulasi ‖ Формула Эйлера ‖ Euler's polyhedron formula ‖ V-E+F=2
+Muntazam tetraedr ‖ Правильный тетраэдр ‖ Regular tetrahedron ‖ V=\frac{a^{3}}{6\sqrt2},\qquad h=a\sqrt{\tfrac23}
+
+# vektor ‖ 2 ‖ Analitik geometriya va vektorlar ‖ Аналитическая геометрия и векторы ‖ Coordinates and vectors
+Masofa ‖ Расстояние ‖ Distance ‖ d=\sqrt{(x_2-x_1)^{2}+(y_2-y_1)^{2}}
+Kesma o'rtasi va bo'lish ‖ Середина и деление отрезка ‖ Midpoint and section ‖ M=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right),\qquad P=\frac{nA+mB}{m+n}\ \ (AP:PB=m:n)
+Ikki nuqtadan o'tuvchi to'g'ri chiziq ‖ Прямая через две точки ‖ Line through two points ‖ \frac{x-x_1}{x_2-x_1}=\frac{y-y_1}{y_2-y_1}
+Nuqtadan to'g'ri chiziqqacha ‖ Расстояние от точки до прямой ‖ Point to line ‖ d=\frac{|Ax_0+By_0+C|}{\sqrt{A^{2}+B^{2}}}
+Parallellik va perpendikulyarlik ‖ Параллельность и перпендикулярность ‖ Parallel and perpendicular ‖ k_1=k_2\ \ (\parallel),\qquad k_1k_2=-1\ \ (\perp)
+Aylana tenglamasi ‖ Уравнение окружности ‖ Circle equation ‖ (x-a)^{2}+(y-b)^{2}=R^{2}
+Ellips ‖ Эллипс ‖ Ellipse ‖ \frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1,\quad c^{2}=a^{2}-b^{2},\quad e=\frac ca<1
+Giperbola ‖ Гипербола ‖ Hyperbola ‖ \frac{x^{2}}{a^{2}}-\frac{y^{2}}{b^{2}}=1,\quad c^{2}=a^{2}+b^{2},\quad y=\pm\frac bax
+Parabola ‖ Парабола ‖ Parabola ‖ y^{2}=2px,\qquad F\left(\tfrac p2,0\right),\ \ x=-\tfrac p2\ \text{directrix}
+Vektor uzunligi ‖ Длина вектора ‖ Vector length ‖ |\vec a|=\sqrt{a_x^{2}+a_y^{2}+a_z^{2}}
+Skalyar ko'paytma ‖ Скалярное произведение ‖ Dot product ‖ \vec a\cdot\vec b=|\vec a||\vec b|\cos\varphi=a_xb_x+a_yb_y+a_zb_z ‖ Perpendikulyarlik testi: skalyar ko'paytma 0. ‖ Перпендикулярность ⇔ скалярное = 0. ‖ Perpendicular ⇔ dot product is 0.
+Vektor ko'paytma ‖ Векторное произведение ‖ Cross product ‖ \vec a\times\vec b=\begin{vmatrix}\vec i&\vec j&\vec k\\a_x&a_y&a_z\\b_x&b_y&b_z\end{vmatrix},\quad |\vec a\times\vec b|=|\vec a||\vec b|\sin\varphi
+Aralash ko'paytma ‖ Смешанное произведение ‖ Triple product ‖ V_{\text{par}}=|(\vec a,\vec b,\vec c)|,\qquad V_{\text{tetra}}=\frac16|(\vec a,\vec b,\vec c)|
+Proyeksiya ‖ Проекция ‖ Projection ‖ \operatorname{pr}_{\vec b}\vec a=\frac{\vec a\cdot\vec b}{|\vec b|}
+Gauss (shoelace) formulasi ‖ Формула площади Гаусса ‖ Shoelace formula ‖ S=\frac12\left|\sum_{i=1}^{n}(x_iy_{i+1}-x_{i+1}y_i)\right| ‖ Uchlari koordinatalar bilan berilgan har qanday ko'pburchak yuzi. ‖ Площадь любого многоугольника по координатам вершин. ‖ Area of any polygon from its vertex coordinates.
+Tekislik ‖ Плоскость ‖ Plane ‖ Ax+By+Cz+D=0,\qquad d=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^{2}+B^{2}+C^{2}}}
+
+# komb ‖ 2 ‖ Kombinatorika ‖ Комбинаторика ‖ Combinatorics
+Faktorial ‖ Факториал ‖ Factorial ‖ n!=1\cdot2\cdots n,\qquad 0!=1
+O'rin almashtirish ‖ Перестановки ‖ Permutations ‖ P_n=n!,\qquad \frac{n!}{k_1!\,k_2!\cdots k_m!}\ \ \text{(with repeats)}
+O'rinlashtirish ‖ Размещения ‖ Arrangements ‖ A_n^{k}=\frac{n!}{(n-k)!} ‖ Tartib muhim bo'lsa — A, muhim bo'lmasa — C. ‖ Порядок важен — A, неважен — C. ‖ Order matters → A; it does not → C.
+Guruhlash ‖ Сочетания ‖ Combinations ‖ \binom nk=C_n^{k}=\frac{n!}{k!\,(n-k)!},\qquad \binom nk=\binom n{n-k}
+Takrorli guruhlash ‖ Сочетания с повторениями ‖ Combinations with repetition ‖ \bar C_n^{k}=\binom{n+k-1}{k} ‖ "Yulduzlar va tayoqlar": k ta bir xil narsani n qutiga. ‖ «Шары и перегородки»: k одинаковых в n ящиков. ‖ Stars and bars: k identical items into n boxes.
+Paskal qoidasi ‖ Правило Паскаля ‖ Pascal's rule ‖ \binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}
+Nyuton binomi ‖ Бином Ньютона ‖ Binomial theorem ‖ (a+b)^{n}=\sum_{k=0}^{n}\binom nk a^{n-k}b^{k}
+Binomial yig'indilar ‖ Биномиальные суммы ‖ Binomial sums ‖ \sum_{k=0}^{n}\binom nk=2^{n},\qquad \sum_{k=0}^{n}(-1)^{k}\binom nk=0\ \ (n\ge1)
+Kirish-chiqish formulasi ‖ Формула включений-исключений ‖ Inclusion–exclusion ‖ |A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|B\cap C|-|C\cap A|+|A\cap B\cap C|
+Ko'paytirish qoidasi ‖ Правило произведения ‖ Rule of product ‖ N=n_1\cdot n_2\cdots n_k
+Doiraviy joylashtirish ‖ Круговые перестановки ‖ Circular arrangements ‖ (n-1)!
+
+# ehtimol ‖ 2 ‖ Ehtimollik va statistika ‖ Вероятность и статистика ‖ Probability and statistics
+Klassik ehtimollik ‖ Классическая вероятность ‖ Classical probability ‖ P(A)=\frac{m}{n}=\frac{\text{favourable}}{\text{all}}
+Qo'shish teoremasi ‖ Теорема сложения ‖ Addition rule ‖ P(A\cup B)=P(A)+P(B)-P(A\cap B)
+Qarama-qarshi hodisa ‖ Противоположное событие ‖ Complement ‖ P(\bar A)=1-P(A) ‖ "Kamida bitta" masalalarda doim shu: 1 − P(hech biri). ‖ «Хотя бы один»: 1 − P(ни одного). ‖ "At least one": 1 − P(none).
+Shartli ehtimollik ‖ Условная вероятность ‖ Conditional probability ‖ P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad \text{indep.}:\ P(A\cap B)=P(A)P(B)
+To'la ehtimollik ‖ Полная вероятность ‖ Total probability ‖ P(A)=\sum_i P(H_i)\,P(A\mid H_i)
+Bayes formulasi ‖ Формула Байеса ‖ Bayes' theorem ‖ P(H_k\mid A)=\frac{P(H_k)P(A\mid H_k)}{\sum_i P(H_i)P(A\mid H_i)}
+Bernulli sxemasi ‖ Схема Бернулли ‖ Binomial distribution ‖ P_n(k)=\binom nk p^{k}q^{n-k},\qquad q=1-p
+Matematik kutilma ‖ Математическое ожидание ‖ Expected value ‖ E[X]=\sum x_ip_i,\qquad E[X+Y]=E[X]+E[Y] ‖ Kutilmaning chiziqliligi bog'liq hodisalar uchun ham ishlaydi — olimpiadada kuchli qurol. ‖ Линейность работает и для зависимых величин — мощный приём. ‖ Linearity holds even for dependent variables — a power tool.
+Dispersiya ‖ Дисперсия ‖ Variance ‖ D[X]=E[X^{2}]-(E[X])^{2},\qquad \sigma=\sqrt{D[X]}
+Binomial taqsimot parametrlari ‖ Параметры биномиального ‖ Binomial mean/variance ‖ E=np,\qquad D=npq
+Normal taqsimot ‖ Нормальное распределение ‖ Normal distribution ‖ f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}} ‖ 68–95–99.7: ±1σ, ±2σ, ±3σ ichidagi ulush. ‖ Правило 68–95–99,7 для ±1σ, ±2σ, ±3σ. ‖ 68–95–99.7 rule for ±1σ, ±2σ, ±3σ.
+Chebishev tengsizligi ‖ Неравенство Чебышёва ‖ Chebyshev's inequality ‖ P(|X-\mu|\ge k\sigma)\le\frac{1}{k^{2}}
+Geometrik ehtimollik ‖ Геометрическая вероятность ‖ Geometric probability ‖ P(A)=\frac{\operatorname{mes}(A)}{\operatorname{mes}(\Omega)}
+Mediana, moda ‖ Медиана, мода ‖ Median, mode ‖ \text{median}=x_{\left(\frac{n+1}{2}\right)}\ \text{(odd }n),\qquad \text{mode}=\text{most frequent}
+
+# limit ‖ 3 ‖ Limitlar va hosila ‖ Пределы и производная ‖ Limits and derivatives
+Ajoyib limitlar ‖ Замечательные пределы ‖ Notable limits ‖ \lim_{x\to0}\frac{\sin x}{x}=1,\qquad \lim_{x\to\infty}\left(1+\frac1x\right)^{x}=e
+Ekvivalentlar ‖ Эквивалентности ‖ Equivalents as x→0 ‖ \sin x\sim\tan x\sim\ln(1+x)\sim e^{x}-1\sim x,\quad 1-\cos x\sim\frac{x^{2}}{2},\quad (1+x)^{a}-1\sim ax ‖ Ko'paytma/bo'linmada almashtiring; yig'indida ehtiyot bo'ling. ‖ Заменять только в произведениях/частных. ‖ Substitute only in products and quotients, never in sums.
+Hosila ta'rifi ‖ Определение производной ‖ Definition ‖ f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+Hosila qoidalari ‖ Правила дифференцирования ‖ Rules ‖ (u\pm v)'=u'\pm v',\quad (uv)'=u'v+uv',\quad \left(\frac uv\right)'=\frac{u'v-uv'}{v^{2}}
+Murakkab funksiya ‖ Сложная функция ‖ Chain rule ‖ \bigl(f(g(x))\bigr)'=f'(g(x))\cdot g'(x)
+Hosilalar jadvali I ‖ Таблица производных I ‖ Table of derivatives I ‖ (x^{n})'=nx^{n-1},\ \ (e^{x})'=e^{x},\ \ (a^{x})'=a^{x}\ln a,\ \ (\ln x)'=\frac1x,\ \ (\log_ax)'=\frac1{x\ln a}
+Hosilalar jadvali II ‖ Таблица производных II ‖ Table of derivatives II ‖ (\sin x)'=\cos x,\ \ (\cos x)'=-\sin x,\ \ (\tan x)'=\frac1{\cos^{2}x},\ \ (\cot x)'=-\frac1{\sin^{2}x}
+Hosilalar jadvali III ‖ Таблица производных III ‖ Table of derivatives III ‖ (\arcsin x)'=\frac1{\sqrt{1-x^{2}}},\quad (\arccos x)'=-\frac1{\sqrt{1-x^{2}}},\quad (\arctan x)'=\frac1{1+x^{2}}
+Urinma tenglamasi ‖ Уравнение касательной ‖ Tangent line ‖ y=f(x_0)+f'(x_0)(x-x_0)
+Ekstremum ‖ Экстремум ‖ Extrema ‖ f'(x_0)=0,\quad f''(x_0)>0\Rightarrow\min,\quad f''(x_0)<0\Rightarrow\max
+Lopital qoidasi ‖ Правило Лопиталя ‖ L'Hôpital's rule ‖ \lim\frac{f}{g}=\lim\frac{f'}{g'}\qquad\left(\tfrac00\ \text{or}\ \tfrac\infty\infty\right)
+Lagranj teoremasi ‖ Теорема Лагранжа ‖ Mean value theorem ‖ f(b)-f(a)=f'(c)(b-a),\quad c\in(a,b)
+Teylor formulasi ‖ Формула Тейлора ‖ Taylor's formula ‖ f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^{k}+o\bigl((x-a)^{n}\bigr)
+Makloren qatorlari ‖ Ряды Маклорена ‖ Maclaurin series ‖ e^{x}=\sum\frac{x^{n}}{n!},\ \ \sin x=x-\frac{x^{3}}{3!}+\frac{x^{5}}{5!}-\dots,\ \ \cos x=1-\frac{x^{2}}{2!}+\frac{x^{4}}{4!}-\dots
+Logarifm va binom qatori ‖ Ряд логарифма и бинома ‖ Log and binomial series ‖ \ln(1+x)=x-\frac{x^{2}}2+\frac{x^{3}}3-\dots,\qquad (1+x)^{\alpha}=1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^{2}+\dots\ \ (|x|<1)
+Nyuton usuli ‖ Метод Ньютона ‖ Newton's method ‖ x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+Xususiy hosila va gradient ‖ Частные производные и градиент ‖ Partial derivatives ‖ \nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right),\quad df=\sum\frac{\partial f}{\partial x_i}dx_i
+Lagranj ko'paytuvchilari ‖ Множители Лагранжа ‖ Lagrange multipliers ‖ \nabla f=\lambda\nabla g,\qquad g(x)=0
+
+# integral ‖ 3 ‖ Integrallar ‖ Интегралы ‖ Integrals
+Asosiy integrallar I ‖ Основные интегралы I ‖ Basic integrals I ‖ \int x^{n}dx=\frac{x^{n+1}}{n+1}+C\ (n\neq-1),\quad \int\frac{dx}x=\ln|x|+C,\quad \int e^{x}dx=e^{x}+C
+Asosiy integrallar II ‖ Основные интегралы II ‖ Basic integrals II ‖ \int\sin x\,dx=-\cos x+C,\ \ \int\cos x\,dx=\sin x+C,\ \ \int\frac{dx}{\cos^{2}x}=\tan x+C
+Asosiy integrallar III ‖ Основные интегралы III ‖ Basic integrals III ‖ \int\frac{dx}{x^{2}+a^{2}}=\frac1a\arctan\frac xa+C,\qquad \int\frac{dx}{\sqrt{a^{2}-x^{2}}}=\arcsin\frac xa+C
+Asosiy integrallar IV ‖ Основные интегралы IV ‖ Basic integrals IV ‖ \int\frac{dx}{x^{2}-a^{2}}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C,\qquad \int\frac{dx}{\sqrt{x^{2}+k}}=\ln\left|x+\sqrt{x^{2}+k}\right|+C
+Asosiy integrallar V ‖ Основные интегралы V ‖ Basic integrals V ‖ \int a^{x}dx=\frac{a^{x}}{\ln a}+C,\quad \int\tan x\,dx=-\ln|\cos x|+C,\quad \int\ln x\,dx=x\ln x-x+C
+Bo'laklab integrallash ‖ Интегрирование по частям ‖ Integration by parts ‖ \int u\,dv=uv-\int v\,du ‖ u tanlash tartibi (LIATE): Log, Inverse trig, Algebraic, Trig, Exp. ‖ Выбор u: логарифм, обратные тригон., многочлен, тригон., экспонента. ‖ Choose u by LIATE: Log, Inverse trig, Algebraic, Trig, Exponential.
+O'rniga qo'yish ‖ Замена переменной ‖ Substitution ‖ \int f(g(x))g'(x)\,dx=\int f(t)\,dt,\quad t=g(x)
+Nyuton–Leybnits formulasi ‖ Формула Ньютона–Лейбница ‖ Fundamental theorem ‖ \int_a^b f(x)\,dx=F(b)-F(a),\qquad \frac{d}{dx}\int_a^x f(t)\,dt=f(x)
+Juft/toq simmetriya ‖ Симметрия чёт/нечёт ‖ Even/odd symmetry ‖ \int_{-a}^{a}f=2\int_0^a f\ \text{(even)},\qquad \int_{-a}^{a}f=0\ \text{(odd)}
+Qirol xossasi ‖ «Королевское» свойство ‖ King's property ‖ \int_a^b f(x)\,dx=\int_a^b f(a+b-x)\,dx ‖ Integralni o'ziga qo'shib 2I ni toping — ko'plab "qiyin" integrallar bir qatorda. ‖ Сложите I с собой и найдите 2I. ‖ Add I to itself and solve for 2I.
+Egri chiziqlar orasidagi yuz ‖ Площадь между кривыми ‖ Area between curves ‖ S=\int_a^b\bigl(f(x)-g(x)\bigr)dx\quad(f\ge g)
+Aylanish jismi hajmi ‖ Объём тела вращения ‖ Volume of revolution ‖ V=\pi\int_a^b f^{2}(x)\,dx
+Yoy uzunligi ‖ Длина дуги ‖ Arc length ‖ L=\int_a^b\sqrt{1+f'(x)^{2}}\,dx
+Gauss integrali ‖ Интеграл Гаусса ‖ Gaussian integral ‖ \int_{-\infty}^{\infty}e^{-x^{2}}dx=\sqrt\pi
+Gamma funksiya ‖ Гамма-функция ‖ Gamma function ‖ \Gamma(s)=\int_0^{\infty}t^{s-1}e^{-t}dt,\quad \Gamma(n+1)=n!,\quad \Gamma\left(\tfrac12\right)=\sqrt\pi
+Bazel masalasi ‖ Задача Базеля ‖ Basel problem ‖ \sum_{n=1}^{\infty}\frac1{n^{2}}=\frac{\pi^{2}}6
+Integral sinovi ‖ Интегральный признак ‖ p-series ‖ \sum\frac1{n^{p}}\ \text{converges}\iff p>1
+Karrali integral (qutb) ‖ Двойной интеграл (полярные) ‖ Double integral (polar) ‖ \iint f\,dx\,dy=\iint f(r\cos\varphi,r\sin\varphi)\,r\,dr\,d\varphi
+Grin formulasi ‖ Формула Грина ‖ Green's theorem ‖ \oint_{\partial D}P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dx\,dy
+
+# diff ‖ 3 ‖ Differensial tenglamalar ‖ Дифференциальные уравнения ‖ Differential equations
+O'zgaruvchilari ajraladigan ‖ С разделяющимися переменными ‖ Separable ‖ y'=f(x)g(y)\ \Rightarrow\ \int\frac{dy}{g(y)}=\int f(x)\,dx
+Chiziqli 1-tartib ‖ Линейное 1-го порядка ‖ Linear first order ‖ y'+p(x)y=q(x)\ \Rightarrow\ y=e^{-\int p}\left(\int q\,e^{\int p}dx+C\right)
+Eksponensial o'sish ‖ Экспоненциальный рост ‖ Exponential growth ‖ y'=ky\ \Rightarrow\ y=y_0e^{kt},\qquad T_{1/2}=\frac{\ln2}{|k|}
+2-tartib, o'zgarmas koeffitsiyent ‖ 2-го порядка с пост. коэффициентами ‖ Second order, constant coefficients ‖ y''+py'+qy=0,\quad r^{2}+pr+q=0
+Yechim turlari ‖ Виды решений ‖ Solution forms ‖ r_1\neq r_2:\ C_1e^{r_1x}+C_2e^{r_2x};\quad r_1=r_2:\ (C_1+C_2x)e^{rx};\quad \alpha\pm i\beta:\ e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)
+Garmonik tebranish ‖ Гармонические колебания ‖ Harmonic oscillator ‖ x''+\omega^{2}x=0\ \Rightarrow\ x=A\cos(\omega t+\varphi)
+
+# chiziqli ‖ 3 ‖ Chiziqli algebra ‖ Линейная алгебра ‖ Linear algebra
+2×2 determinant ‖ Определитель 2×2 ‖ 2×2 determinant ‖ \begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc
+3×3 determinant (Sarrus) ‖ Определитель 3×3 (Саррюс) ‖ 3×3 determinant (Sarrus) ‖ \det=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}
+Matritsalar ko'paytmasi ‖ Произведение матриц ‖ Matrix product ‖ (AB)_{ij}=\sum_k a_{ik}b_{kj},\qquad AB\neq BA\ \text{in general}
+Teskari matritsa 2×2 ‖ Обратная матрица 2×2 ‖ Inverse 2×2 ‖ \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}
+Teskari matritsa (umumiy) ‖ Обратная матрица (общая) ‖ Inverse (general) ‖ A^{-1}=\frac{1}{\det A}\operatorname{adj}A,\qquad (AB)^{-1}=B^{-1}A^{-1}
+Determinant xossalari ‖ Свойства определителя ‖ Determinant properties ‖ \det(AB)=\det A\det B,\quad \det A^{T}=\det A,\quad \det(kA)=k^{n}\det A
+Kramer qoidasi ‖ Правило Крамера ‖ Cramer's rule ‖ x_i=\frac{\Delta_i}{\Delta},\qquad \Delta\neq0
+Xos qiymatlar ‖ Собственные значения ‖ Eigenvalues ‖ \det(A-\lambda I)=0,\qquad \sum\lambda_i=\operatorname{tr}A,\quad \prod\lambda_i=\det A
+Keli–Gamilton (2×2) ‖ Кэли–Гамильтон (2×2) ‖ Cayley–Hamilton (2×2) ‖ A^{2}-(\operatorname{tr}A)A+(\det A)I=0 ‖ Aⁿ ni tez hisoblash uchun: darajani rekurrentga aylantiradi. ‖ Быстро считать Aⁿ через рекурренту. ‖ Turns Aⁿ into a recurrence.
+Diagonallashtirish ‖ Диагонализация ‖ Diagonalisation ‖ A=PDP^{-1}\ \Rightarrow\ A^{n}=PD^{n}P^{-1}
+Rang va defekt ‖ Ранг и дефект ‖ Rank–nullity ‖ \operatorname{rank}A+\dim\ker A=n
+Koshi–Bunyakovskiy (vektor) ‖ Коши–Буняковский (векторы) ‖ Cauchy–Schwarz (vectors) ‖ |\langle u,v\rangle|\le\lVert u\rVert\,\lVert v\rVert
+
+# kompleks ‖ 3 ‖ Kompleks sonlar ‖ Комплексные числа ‖ Complex numbers
+Algebraik shakl ‖ Алгебраическая форма ‖ Algebraic form ‖ z=a+bi,\quad i^{2}=-1,\quad \bar z=a-bi,\quad z\bar z=|z|^{2}=a^{2}+b^{2}
+Trigonometrik shakl ‖ Тригонометрическая форма ‖ Polar form ‖ z=r(\cos\varphi+i\sin\varphi)=re^{i\varphi}
+Eyler formulasi ‖ Формула Эйлера ‖ Euler's formula ‖ e^{i\varphi}=\cos\varphi+i\sin\varphi,\qquad e^{i\pi}+1=0
+Ko'paytma va bo'linma ‖ Умножение и деление ‖ Product and quotient ‖ z_1z_2=r_1r_2e^{i(\varphi_1+\varphi_2)},\qquad \frac{z_1}{z_2}=\frac{r_1}{r_2}e^{i(\varphi_1-\varphi_2)} ‖ Ko'paytirish = aylantirish + cho'zish; geometriyada juda qulay. ‖ Умножение = поворот + растяжение. ‖ Multiplication = rotation + scaling.
+Muavr formulasi ‖ Формула Муавра ‖ De Moivre's formula ‖ (\cos\varphi+i\sin\varphi)^{n}=\cos n\varphi+i\sin n\varphi
+n-darajali ildizlar ‖ Корни n-й степени ‖ n-th roots ‖ \sqrt[n]{z}=\sqrt[n]{r}\,e^{i\frac{\varphi+2\pi k}{n}},\quad k=0,1,\dots,n-1
+Birning ildizlari ‖ Корни из единицы ‖ Roots of unity ‖ \omega=e^{2\pi i/n}:\quad 1+\omega+\omega^{2}+\dots+\omega^{n-1}=0\ \ (n\ge2)
+Sin va cos kompleks orqali ‖ Sin и cos через экспоненту ‖ Sin and cos via exp ‖ \cos x=\frac{e^{ix}+e^{-ix}}2,\qquad \sin x=\frac{e^{ix}-e^{-ix}}{2i}
+
+# sonlar ‖ 4 ‖ Sonlar nazariyasi ‖ Теория чисел ‖ Number theory
+Bo'linish belgilari ‖ Признаки делимости ‖ Divisibility rules ‖ 3,9:\ \text{digit sum};\quad 11:\ \text{alternating sum};\quad 2^{k},5^{k}:\ \text{last }k\text{ digits} ‖ 7, 11, 13: 1001 = 7·11·13, uch xonadan guruhlab ishorali yig'indi. ‖ 7, 11, 13: 1001 = 7·11·13, знакочередующиеся тройки цифр. ‖ 7, 11, 13: 1001 = 7·11·13, alternate sums of digit triples.
+Arifmetikaning asosiy teoremasi ‖ Основная теорема арифметики ‖ Fundamental theorem ‖ n=p_1^{a_1}p_2^{a_2}\cdots p_k^{a_k}\ \ \text{(unique)}
+Bo'luvchilar soni va yig'indisi ‖ Число и сумма делителей ‖ Number and sum of divisors ‖ \tau(n)=\prod(a_i+1),\qquad \sigma(n)=\prod\frac{p_i^{a_i+1}-1}{p_i-1}
+Eyler funksiyasi ‖ Функция Эйлера ‖ Euler's totient ‖ \varphi(n)=n\prod_{p\mid n}\left(1-\frac1p\right),\qquad \sum_{d\mid n}\varphi(d)=n
+Bezu ayniyati ‖ Соотношение Безу ‖ Bézout's identity ‖ \exists\,x,y\in\mathbb Z:\ ax+by=\gcd(a,b) ‖ Kengaytirilgan Evklid algoritmi x, y ni topadi. ‖ x, y находит расширенный алгоритм Евклида. ‖ The extended Euclidean algorithm finds x, y.
+Evklid algoritmi ‖ Алгоритм Евклида ‖ Euclidean algorithm ‖ \gcd(a,b)=\gcd(b,\ a\bmod b)
+Kichik Ferma teoremasi ‖ Малая теорема Ферма ‖ Fermat's little theorem ‖ a^{p-1}\equiv1\pmod p\quad(p\nmid a)
+Eyler teoremasi ‖ Теорема Эйлера ‖ Euler's theorem ‖ a^{\varphi(n)}\equiv1\pmod n\quad(\gcd(a,n)=1) ‖ Katta darajaning oxirgi raqamlari: ko'rsatkichni φ(n) moduli bo'yicha qisqartiring. ‖ Последние цифры больших степеней: показатель по модулю φ(n). ‖ Last digits of huge powers: reduce the exponent mod φ(n).
+Vilson teoremasi ‖ Теорема Вильсона ‖ Wilson's theorem ‖ (p-1)!\equiv-1\pmod p
+Xitoy qoldiqlar teoremasi ‖ Китайская теорема об остатках ‖ Chinese remainder theorem ‖ x\equiv a_i\pmod{m_i},\ \gcd(m_i,m_j)=1\ \Rightarrow\ \exists!\,x\bmod\prod m_i
+Lejandr formulasi ‖ Формула Лежандра ‖ Legendre's formula ‖ v_p(n!)=\sum_{k\ge1}\left\lfloor\frac{n}{p^{k}}\right\rfloor ‖ n! oxiridagi nollar soni: v₅(n!). ‖ Число нулей в конце n!: v₅(n!). ‖ Trailing zeros of n! = v₅(n!).
+LTE lemmasi ‖ Лемма LTE ‖ Lifting the exponent ‖ p\ \text{odd},\ p\mid a-b,\ p\nmid ab:\quad v_p(a^{n}-b^{n})=v_p(a-b)+v_p(n)
+LTE, p = 2 ‖ LTE для p = 2 ‖ LTE for p = 2 ‖ a,b\ \text{odd},\ n\ \text{even}:\ v_2(a^{n}-b^{n})=v_2(a-b)+v_2(a+b)+v_2(n)-1
+Darajalar EKUBi ‖ НОД степеней ‖ GCD of powers ‖ \gcd(a^{m}-1,\,a^{n}-1)=a^{\gcd(m,n)}-1
+Eyler mezoni ‖ Критерий Эйлера ‖ Euler's criterion ‖ \left(\frac ap\right)\equiv a^{\frac{p-1}2}\pmod p,\qquad \left(\frac{-1}p\right)=(-1)^{\frac{p-1}2}
+Kvadratik o'zaro qonun ‖ Квадратичный закон взаимности ‖ Quadratic reciprocity ‖ \left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}2\cdot\frac{q-1}2},\qquad \left(\frac2p\right)=(-1)^{\frac{p^{2}-1}8}
+Ikki kvadrat yig'indisi ‖ Сумма двух квадратов ‖ Sum of two squares ‖ p=x^{2}+y^{2}\iff p=2\ \text{or}\ p\equiv1\pmod4
+Pell tenglamasi ‖ Уравнение Пелля ‖ Pell's equation ‖ x^{2}-Dy^{2}=1:\quad x_k+y_k\sqrt D=(x_1+y_1\sqrt D)^{k}
+Kvadratlar moduli bo'yicha ‖ Квадраты по модулям ‖ Squares modulo m ‖ n^{2}\bmod4\in\{0,1\},\quad n^{2}\bmod8\in\{0,1,4\},\quad n^{2}\bmod3\in\{0,1\} ‖ Diofant tenglamada "yechim yo'q" ni isbotlashning eng tez yo'li. ‖ Самый быстрый способ доказать «решений нет». ‖ The fastest way to prove "no solutions".
+Butun qism ‖ Целая часть ‖ Floor function ‖ \lfloor x\rfloor\le x<\lfloor x\rfloor+1,\qquad \sum_{k=0}^{n-1}\left\lfloor x+\tfrac kn\right\rfloor=\lfloor nx\rfloor
+
+# tengsiz ‖ 4 ‖ Tengsizliklar ‖ Неравенства ‖ Inequalities
+O'rta qiymatlar zanjiri ‖ Цепочка средних ‖ Mean chain ‖ \sqrt{\frac{a^{2}+b^{2}}2}\ \ge\ \frac{a+b}2\ \ge\ \sqrt{ab}\ \ge\ \frac{2}{\frac1a+\frac1b}\quad(a,b>0)
+Koshi (AM–GM) ‖ Коши (AM–GM) ‖ AM–GM ‖ \frac{a_1+\dots+a_n}{n}\ge\sqrt[n]{a_1\cdots a_n},\ \ \text{equality iff all equal} ‖ Yig'indi o'zgarmas bo'lsa ko'paytma teng bo'laklarda maksimal. ‖ При постоянной сумме произведение максимально при равных. ‖ For fixed sum, the product peaks when all parts are equal.
+Koshi–Bunyakovskiy ‖ Коши–Буняковский ‖ Cauchy–Schwarz ‖ \left(\sum a_ib_i\right)^{2}\le\left(\sum a_i^{2}\right)\left(\sum b_i^{2}\right)
+Titu (Engel) shakli ‖ Форма Энгеля (Титу) ‖ Engel form (Titu) ‖ \frac{a_1^{2}}{b_1}+\dots+\frac{a_n^{2}}{b_n}\ge\frac{(a_1+\dots+a_n)^{2}}{b_1+\dots+b_n}\quad(b_i>0) ‖ Kasrlar yig'indisi tengsizliklarida birinchi sinab ko'riladigan usul. ‖ Первое, что пробовать при суммах дробей. ‖ First thing to try on sums of fractions.
+Bernulli tengsizligi ‖ Неравенство Бернулли ‖ Bernoulli's inequality ‖ (1+x)^{n}\ge1+nx\quad(x\ge-1,\ n\in\mathbb N)
+Yensen tengsizligi ‖ Неравенство Йенсена ‖ Jensen's inequality ‖ f\ \text{convex}:\ f\!\left(\sum w_ix_i\right)\le\sum w_if(x_i),\quad \sum w_i=1
+Darajali o'rtachalar ‖ Степенные средние ‖ Power mean ‖ M_p=\left(\frac1n\sum a_i^{p}\right)^{1/p},\qquad p\ge q\Rightarrow M_p\ge M_q
+Gyolder tengsizligi ‖ Неравенство Гёльдера ‖ Hölder's inequality ‖ \sum a_ib_i\le\left(\sum a_i^{p}\right)^{1/p}\left(\sum b_i^{q}\right)^{1/q},\quad \frac1p+\frac1q=1
+Yang tengsizligi ‖ Неравенство Юнга ‖ Young's inequality ‖ ab\le\frac{a^{p}}p+\frac{b^{q}}q,\quad \frac1p+\frac1q=1
+Minkovskiy tengsizligi ‖ Неравенство Минковского ‖ Minkowski's inequality ‖ \sqrt{\sum(a_i+b_i)^{2}}\le\sqrt{\sum a_i^{2}}+\sqrt{\sum b_i^{2}}
+Chebishev (yig'indi) ‖ Чебышёв (суммы) ‖ Chebyshev's sum inequality ‖ a_1\le\dots\le a_n,\ b_1\le\dots\le b_n\ \Rightarrow\ n\sum a_ib_i\ge\sum a_i\sum b_i
+Qayta tartiblash ‖ Перестановочное неравенство ‖ Rearrangement inequality ‖ \text{same order}\ \ge\ \text{any order}\ \ge\ \text{reverse order}\quad\left(\sum a_ib_{\sigma(i)}\right)
+Shur tengsizligi ‖ Неравенство Шура ‖ Schur's inequality ‖ a^{t}(a-b)(a-c)+b^{t}(b-a)(b-c)+c^{t}(c-a)(c-b)\ge0\quad(a,b,c\ge0,\ t>0)
+Shur, t = 1 ‖ Шур, t = 1 ‖ Schur, t = 1 ‖ a^{3}+b^{3}+c^{3}+3abc\ge ab(a+b)+bc(b+c)+ca(c+a)
+Myurxed tengsizligi ‖ Неравенство Мюрхеда ‖ Muirhead's inequality ‖ (a)\succ(b)\ \Rightarrow\ \sum_{\text{sym}}x^{a_1}y^{a_2}z^{a_3}\ge\sum_{\text{sym}}x^{b_1}y^{b_2}z^{b_3}
+Nesbitt tengsizligi ‖ Неравенство Несбитта ‖ Nesbitt's inequality ‖ \frac a{b+c}+\frac b{c+a}+\frac c{a+b}\ge\frac32
+Uchburchak shartlari ‖ Условия треугольника ‖ Triangle substitution ‖ a=y+z,\ b=z+x,\ c=x+y\quad(x,y,z>0) ‖ Ravi almashtirish: uchburchak shartini erkin musbat sonlarga aylantiradi. ‖ Подстановка Рави: снимает условие треугольника. ‖ Ravi substitution: removes the triangle condition.
+SOS usuli ‖ Метод SOS ‖ Sum of squares ‖ a^{2}+b^{2}+c^{2}-ab-bc-ca=\frac12\left[(a-b)^{2}+(b-c)^{2}+(c-a)^{2}\right]\ge0
+
+# polinom ‖ 4 ‖ Olimpiada algebrasi ‖ Олимпиадная алгебра ‖ Olympiad algebra
+Bezu teoremasi ‖ Теорема Безу ‖ Remainder theorem ‖ P(x)\bmod(x-a)=P(a),\qquad P(a)=0\iff(x-a)\mid P(x)
+Butun koeffitsiyentlar ‖ Целые коэффициенты ‖ Integer coefficients ‖ a-b\mid P(a)-P(b)\quad(P\in\mathbb Z[x]) ‖ Butun koeffitsiyentli ko'phad masalalarida birinchi qadam. ‖ Первый шаг в задачах о целочисленных многочленах. ‖ First move in integer-polynomial problems.
+Ratsional ildizlar ‖ Рациональные корни ‖ Rational root theorem ‖ P\!\left(\tfrac pq\right)=0,\ \gcd(p,q)=1\ \Rightarrow\ p\mid a_0,\ q\mid a_n
+Umumiy Viyet ‖ Общая теорема Виета ‖ General Vieta ‖ \sum x_i=-\frac{a_{n-1}}{a_n},\quad \sum_{i<j}x_ix_j=\frac{a_{n-2}}{a_n},\ \dots,\ \prod x_i=(-1)^{n}\frac{a_0}{a_n}
+Nyuton ayniyatlari ‖ Тождества Ньютона ‖ Newton's identities ‖ p_k-e_1p_{k-1}+e_2p_{k-2}-\dots+(-1)^{k}k\,e_k=0,\quad p_k=\sum x_i^{k}
+Lagranj interpolyatsiyasi ‖ Интерполяция Лагранжа ‖ Lagrange interpolation ‖ P(x)=\sum_{i=0}^{n}y_i\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}
+Chekli ayirmalar ‖ Конечные разности ‖ Finite differences ‖ \deg P=n\ \Rightarrow\ \Delta^{n+1}P=0,\qquad \sum_{k=0}^{n+1}(-1)^{k}\binom{n+1}kP(x+k)=0
+Ildizlar filtri ‖ Фильтр корней из единицы ‖ Roots-of-unity filter ‖ \sum_{k\equiv0\ (m)}\binom nk=\frac1m\sum_{j=0}^{m-1}(1+\omega^{j})^{n},\quad \omega=e^{2\pi i/m}
+Koshi funksional tenglamasi ‖ Уравнение Коши ‖ Cauchy's functional equation ‖ f(x+y)=f(x)+f(y),\ f\ \text{monotone/continuous/bounded}\ \Rightarrow\ f(x)=cx ‖ Avval x=y=0, y=x, y=−x qo'ying; keyin in'ektivlik/syurektivlikni izlang. ‖ Подставьте x=y=0, y=x, y=−x; ищите инъективность. ‖ Plug x=y=0, y=x, y=−x first; then look for injectivity.
+Boshqa Koshi tenglamalari ‖ Другие уравнения Коши ‖ Cauchy variants ‖ f(xy)=f(x)f(y)\Rightarrow x^{c};\quad f(x+y)=f(x)f(y)\Rightarrow a^{x};\quad f(xy)=f(x)+f(y)\Rightarrow c\ln x
+Chiziqli rekurrent ‖ Линейная рекуррента ‖ Linear recurrence ‖ a_{n+2}=pa_{n+1}+qa_n:\ \ r^{2}=pr+q,\quad a_n=Ar_1^{n}+Br_2^{n}\ \ \text{or}\ \ (A+Bn)r^{n}
+Fibonachchi (Bine) ‖ Фибоначчи (Бине) ‖ Fibonacci (Binet) ‖ F_n=\frac{\varphi^{n}-\psi^{n}}{\sqrt5},\quad \varphi=\frac{1+\sqrt5}2,\ \psi=\frac{1-\sqrt5}2
+Kassini ayniyati ‖ Тождество Кассини ‖ Cassini's identity ‖ F_{n+1}F_{n-1}-F_n^{2}=(-1)^{n}
+Hosil qiluvchi funksiyalar ‖ Производящие функции ‖ Generating functions ‖ \frac1{1-x}=\sum x^{n},\qquad \frac1{(1-x)^{k}}=\sum_{n\ge0}\binom{n+k-1}{k-1}x^{n}
+Abel yig'indisi ‖ Преобразование Абеля ‖ Abel summation ‖ \sum_{k=1}^{n}a_kb_k=A_nb_n-\sum_{k=1}^{n-1}A_k(b_{k+1}-b_k),\quad A_k=a_1+\dots+a_k
+Katalan sonlari ‖ Числа Каталана ‖ Catalan numbers ‖ C_n=\frac1{n+1}\binom{2n}n,\qquad C_{n+1}=\sum_{i=0}^{n}C_iC_{n-i} ‖ Qavslar, yo'llar, uchburchaklashlar sonini sanaydi. ‖ Считают скобки, пути Дика, триангуляции. ‖ Counts brackets, Dyck paths, triangulations.
+Tartibsizliklar ‖ Беспорядки ‖ Derangements ‖ !n=n!\sum_{k=0}^{n}\frac{(-1)^{k}}{k!}\approx\frac{n!}{e}
+Vandermond ayniyati ‖ Тождество Вандермонда ‖ Vandermonde's identity ‖ \sum_{i=0}^{k}\binom mi\binom n{k-i}=\binom{m+n}k
+Xokkey tayoqchasi ‖ «Хоккейная клюшка» ‖ Hockey-stick identity ‖ \sum_{i=r}^{n}\binom ir=\binom{n+1}{r+1}
+Stirling formulasi ‖ Формула Стирлинга ‖ Stirling's formula ‖ n!\sim\sqrt{2\pi n}\left(\frac ne\right)^{n}
+Dirixle prinsipi ‖ Принцип Дирихле ‖ Pigeonhole principle ‖ n\ \text{boxes},\ N\ \text{items}\ \Rightarrow\ \exists\ \text{box with}\ \ge\left\lceil\frac Nn\right\rceil ‖ Nima "quti", nima "quyon" ekanini to'g'ri tanlash — butun san'at. ‖ Всё искусство — понять, что «клетки», а что «кролики». ‖ The whole art is choosing what the boxes are.
+Invariant va yarim-invariant ‖ Инвариант и полуинвариант ‖ Invariants and monovariants ‖ I(\text{state})=\text{const},\qquad M\ \text{strictly decreases}\ \Rightarrow\ \text{process stops}
+
+# olgeom ‖ 4 ‖ Olimpiada geometriyasi ‖ Олимпиадная геометрия ‖ Olympiad geometry
+Cheva teoremasi ‖ Теорема Чевы ‖ Ceva's theorem ‖ AD,BE,CF\ \text{concurrent}\iff\frac{AF}{FB}\cdot\frac{BD}{DC}\cdot\frac{CE}{EA}=1
+Trigonometrik Cheva ‖ Тригонометрическая Чева ‖ Trig Ceva ‖ \frac{\sin\angle BAD}{\sin\angle DAC}\cdot\frac{\sin\angle CBE}{\sin\angle EBA}\cdot\frac{\sin\angle ACF}{\sin\angle FCB}=1
+Menelay teoremasi ‖ Теорема Менелая ‖ Menelaus' theorem ‖ D,E,F\ \text{collinear}\iff\frac{AF}{FB}\cdot\frac{BD}{DC}\cdot\frac{CE}{EA}=1\ \ \text{(signed: }-1) ‖ Kollinearlikni isbotlash va kesma nisbatlarini topish uchun. ‖ Для коллинеарности и отношений отрезков. ‖ For collinearity and length ratios.
+Styuart teoremasi ‖ Теорема Стюарта ‖ Stewart's theorem ‖ b^{2}m+c^{2}n=a(d^{2}+mn),\quad m=BD,\ n=DC,\ d=AD
+Ptolemey teoremasi ‖ Теорема Птолемея ‖ Ptolemy's theorem ‖ AC\cdot BD=AB\cdot CD+AD\cdot BC\ \ \text{(cyclic)};\quad \le\ \text{otherwise}
+Braxmagupta formulasi ‖ Формула Брахмагупты ‖ Brahmagupta's formula ‖ S=\sqrt{(p-a)(p-b)(p-c)(p-d)}\ \ \text{(cyclic)}
+Nuqta darajasi ‖ Степень точки ‖ Power of a point ‖ \operatorname{pow}(P)=OP^{2}-R^{2}=PA\cdot PB\ \ \text{(signed)} ‖ Ikki aylana radikal o'qi — darajalari teng nuqtalar; uch o'q bir nuqtada kesishadi. ‖ Радикальные оси трёх окружностей пересекаются в одной точке. ‖ Radical axes of three circles concur.
+Eyler formulasi (OI) ‖ Формула Эйлера (OI) ‖ Euler's distance ‖ OI^{2}=R^{2}-2Rr\ \Rightarrow\ R\ge2r
+Eyler to'g'ri chizig'i ‖ Прямая Эйлера ‖ Euler line ‖ \vec{OH}=\vec{OA}+\vec{OB}+\vec{OC},\qquad OH=3\,OG
+OH masofasi ‖ Расстояние OH ‖ OH distance ‖ OH^{2}=9R^{2}-(a^{2}+b^{2}+c^{2})
+To'qqiz nuqta aylanasi ‖ Окружность девяти точек ‖ Nine-point circle ‖ R_9=\frac R2,\qquad N=\text{midpoint of }OH
+Ichki radius ‖ Радиус вписанной ‖ Inradius identities ‖ r=4R\sin\frac A2\sin\frac B2\sin\frac C2,\qquad \cos A+\cos B+\cos C=1+\frac rR
+Tashqi ichki radiuslar ‖ Радиусы вневписанных ‖ Exradii ‖ r_a=\frac S{p-a},\qquad \frac1r=\frac1{r_a}+\frac1{r_b}+\frac1{r_c}
+Uchburchak trig ayniyatlari ‖ Тригонометрия треугольника ‖ Triangle trig identities ‖ \tan A+\tan B+\tan C=\tan A\tan B\tan C,\qquad \sum\sin^{2}A=2+2\prod\cos A
+Pik formulasi ‖ Формула Пика ‖ Pick's theorem ‖ S=I+\frac B2-1
+Gomotetiya ‖ Гомотетия ‖ Homothety ‖ X'=O+k(X-O),\qquad \text{lengths}\times|k|,\ \text{areas}\times k^{2}
+Inversiya ‖ Инверсия ‖ Inversion ‖ OP\cdot OP'=R^{2},\qquad P'Q'=\frac{R^{2}\,PQ}{OP\cdot OQ} ‖ Markazdan o'tuvchi aylana → to'g'ri chiziq; urinishlar saqlanadi. ‖ Окружность через центр → прямая; касания сохраняются. ‖ A circle through the centre becomes a line; tangency is preserved.
+Kompleks koordinatalar ‖ Комплексные координаты ‖ Complex bash ‖ |a|=|b|=|c|=1:\ \ h=a+b+c,\quad \bar a=\frac1a ‖ Birlik aylanada ortomarkaz shunchaki a+b+c. ‖ На единичной окружности ортоцентр = a+b+c. ‖ On the unit circle the orthocentre is just a+b+c.
+Barisentrik koordinatalar ‖ Барицентрические координаты ‖ Barycentric coordinates ‖ I=(a:b:c),\quad G=(1:1:1),\quad H=(\tan A:\tan B:\tan C)
+
+# graf ‖ 4 ‖ Graflar nazariyasi ‖ Теория графов ‖ Graph theory
+Qo'l siqish lemmasi ‖ Лемма о рукопожатиях ‖ Handshake lemma ‖ \sum_{v}\deg v=2E ‖ Toq darajali uchlar soni doim juft. ‖ Число вершин нечётной степени чётно. ‖ The number of odd-degree vertices is even.
+Daraxt ‖ Дерево ‖ Tree ‖ E=V-1,\qquad \text{Cayley: }n^{\,n-2}\ \text{labelled trees}
+Planar graf ‖ Планарный граф ‖ Planar graph ‖ V-E+F=2,\qquad E\le3V-6\ \ (V\ge3)
+Mantel–Turan ‖ Мантель–Туран ‖ Mantel–Turán ‖ \text{triangle-free}\Rightarrow E\le\left\lfloor\frac{n^{2}}4\right\rfloor;\quad K_{r+1}\text{-free}\Rightarrow E\le\left(1-\frac1r\right)\frac{n^{2}}2
+Eyler sikli ‖ Эйлеров цикл ‖ Euler circuit ‖ \text{connected and all degrees even}\iff\text{Euler circuit exists}
+To'liq graf ‖ Полный граф ‖ Complete graph ‖ E(K_n)=\binom n2=\frac{n(n-1)}2
+Ramsey soni ‖ Число Рамсея ‖ Ramsey number ‖ R(3,3)=6,\qquad R(s,t)\le R(s-1,t)+R(s,t-1)
+Holl teoremasi ‖ Теорема Холла ‖ Hall's marriage theorem ‖ \text{perfect matching of }X\iff|N(S)|\ge|S|\ \ \forall S\subseteq X
+</script>
+<script type="text/plain" id="th">
+# arif
+Kasr — butunning qismi: $\frac ab$ da $b$ — butun nechta teng bo'lakka bo'lingani, $a$ — nechtasi olingani. Qo'shish va ayirishda avval maxrajlar tenglanadi (eng qulayi EKUK), ko'paytirishda surat suratga, maxraj maxrajga ko'paytiriladi. Foiz — yuzdan bir ulush. Ketma-ket foiz o'zgarishlari qo'shilmaydi, ko'paytiriladi: $+p\%$ bu $\times\left(1+\frac p{100}\right)$. Harakat va ish masalalarida vaqtlar emas, tezliklar (unumdorliklar) qo'shiladi. ‖ Дробь — часть целого: в $\frac ab$ число $b$ показывает, на сколько равных частей делят целое, $a$ — сколько частей взято. При сложении приводят к общему знаменателю (удобнее НОК), при умножении — числитель на числитель, знаменатель на знаменатель. Процент — сотая доля. Последовательные изменения в процентах не складываются, а перемножаются: $+p\%$ — это $\times\left(1+\frac p{100}\right)$. В задачах на движение и работу складываются скорости (производительности), а не времена. ‖ A fraction is part of a whole: in $\frac ab$, $b$ says into how many equal parts the whole is cut and $a$ how many are taken. To add, use a common denominator (the lcm is easiest); to multiply, multiply tops and bottoms. A percent is one hundredth. Successive percentage changes multiply, they do not add: $+p\%$ means $\times\left(1+\frac p{100}\right)$. In motion and work problems, speeds (rates) add, not times.
+# daraja
+$a^n$ — $n$ ta $a$ ning ko'paytmasi. $a^0=1$ va $a^{-n}=\frac1{a^n}$ ta'riflari $a^ma^n=a^{m+n}$ qoidasi har doim ishlashi uchun kiritilgan. Ildiz — kasr ko'rsatkichli daraja: $\sqrt[n]{a}=a^{1/n}$. Juft darajali ildiz faqat manfiy bo'lmagan qiymat beradi, shuning uchun $\sqrt{a^2}=|a|$. Asosiy usul: hamma narsani bitta asosga keltirish. ‖ $a^n$ — произведение $n$ множителей $a$. Определения $a^0=1$ и $a^{-n}=\frac1{a^n}$ введены, чтобы правило $a^ma^n=a^{m+n}$ работало всегда. Корень — степень с дробным показателем: $\sqrt[n]{a}=a^{1/n}$. Корень чётной степени неотрицателен, поэтому $\sqrt{a^2}=|a|$. Главный приём: привести всё к одному основанию. ‖ $a^n$ is the product of $n$ copies of $a$. The definitions $a^0=1$ and $a^{-n}=\frac1{a^n}$ exist so that $a^ma^n=a^{m+n}$ always holds. A root is a fractional power: $\sqrt[n]{a}=a^{1/n}$. An even root is never negative, hence $\sqrt{a^2}=|a|$. The main trick: bring everything to one base.
+# algebra
+Qisqa ko'paytirish formulalari ikki tomonga ishlaydi: chapdan o'ngga — qavslarni ochish, o'ngdan chapga — ko'paytuvchilarga ajratish. Tenglama va kasrlarni soddalashtirishda birinchi qadam deyarli doim ko'paytuvchilarga ajratish. Simmetrik ifodalar ($a^2+b^2$, $a^3+b^3$, $\frac1a+\frac1b$) har doim $a+b$ va $ab$ orqali ifodalanadi — $a$, $b$ ni topish shart emas. ‖ Формулы сокращённого умножения работают в обе стороны: слева направо — раскрытие скобок, справа налево — разложение на множители. Первый шаг при упрощении дробей и решении уравнений — почти всегда разложение. Симметрические выражения ($a^2+b^2$, $a^3+b^3$, $\frac1a+\frac1b$) всегда выражаются через $a+b$ и $ab$ — находить $a$, $b$ не нужно. ‖ The identities work both ways: left to right expands, right to left factors. Factoring is almost always the first step in simplifying fractions and solving equations. Symmetric expressions ($a^2+b^2$, $a^3+b^3$, $\frac1a+\frac1b$) can always be written through $a+b$ and $ab$ — no need to find $a$ and $b$.
+# kvadrat
+$ax^2+bx+c=0$ ildizlari sonini diskriminant $D=b^2-4ac$ belgilaydi. Viyet teoremasi ildizlarni koeffitsiyentlar bilan bog'laydi va ko'p masalani ildizlarni topmasdan yechadi. Parabola $a>0$ da yuqoriga, $a<0$ da pastga ochiladi, uchi $x_0=-\frac b{2a}$ da. Kvadrat tengsizlik: ildizlarni toping, parabola shaklidan ishora oraliqlarini o'qing (oraliqlar usuli). ‖ Число корней $ax^2+bx+c=0$ определяет дискриминант $D=b^2-4ac$. Теорема Виета связывает корни с коэффициентами и решает многие задачи без нахождения корней. Парабола при $a>0$ направлена вверх, при $a<0$ — вниз, вершина в $x_0=-\frac b{2a}$. Квадратное неравенство: найдите корни и прочтите знаки по форме параболы (метод интервалов). ‖ The discriminant $D=b^2-4ac$ decides how many roots $ax^2+bx+c=0$ has. Vieta links roots to coefficients and solves many problems without finding roots. The parabola opens up for $a>0$, down for $a<0$, with vertex at $x_0=-\frac b{2a}$. Quadratic inequality: find the roots, then read the signs from the parabola's shape (interval method).
+# log
+Logarifm — darajaga teskari amal: $\log_ab$ — $a$ ni qanday darajaga ko'tarsak $b$ chiqadi. Shartlar: $b>0$, $a>0$, $a\ne1$. Asos $a>1$ da funksiya o'suvchi, $0<a<1$ da kamayuvchi — tengsizliklarda belgi shunga qarab saqlanadi yoki teskarilanadi. Tenglamalarni yechishda avval aniqlanish sohasini yozing, oxirida ildizlarni tekshiring. ‖ Логарифм — операция, обратная возведению в степень: $\log_ab$ — степень, в которую нужно возвести $a$, чтобы получить $b$. Условия: $b>0$, $a>0$, $a\ne1$. При $a>1$ функция возрастает, при $0<a<1$ убывает — от этого зависит, сохраняется ли знак неравенства. Сначала выпишите ОДЗ, в конце проверьте корни. ‖ A logarithm undoes a power: $\log_ab$ is the exponent that turns $a$ into $b$. Conditions: $b>0$, $a>0$, $a\ne1$. For $a>1$ the function increases, for $0<a<1$ it decreases — this decides whether an inequality keeps or flips its sign. Write the domain first and check the roots at the end.
+# progr
+Arifmetik progressiyada har qadamda bir xil son qo'shiladi ($n$ ga nisbatan chiziqli), geometrik progressiyada bir xil songa ko'paytiriladi (ko'rsatkichli o'sish). AP yig'indisi = o'rtacha had × hadlar soni (Gauss usuli: birinchi va oxirgini juftlash). $|q|<1$ bo'lgan cheksiz GP chekli yig'indiga ega. Murakkab yig'indilarda teleskop va induksiya asosiy qurollar. ‖ В арифметической прогрессии на каждом шаге прибавляется одно и то же число (линейный рост), в геометрической — умножается (показательный рост). Сумма АП = среднее члена × число членов (приём Гаусса: складывать первый и последний). Бесконечная ГП с $|q|<1$ имеет конечную сумму. Для сложных сумм главные инструменты — телескопирование и индукция. ‖ An arithmetic progression adds the same number each step (linear growth); a geometric one multiplies (exponential growth). AP sum = average term × number of terms (Gauss: pair first and last). An infinite GP with $|q|<1$ has a finite sum. For harder sums, telescoping and induction are the main tools.
+# trig
+Birlik aylanada burchak $\alpha$ ga mos nuqta $(\cos\alpha,\sin\alpha)$. Shundan: $\sin^2+\cos^2=1$, ishoralar chorakka bog'liq, $\sin$ va $\cos$ davri $2\pi$, $\tan$ davri $\pi$. Deyarli barcha ayniyatlar qo'shish formulasidan kelib chiqadi — uni bilsangiz qolganini 10 soniyada chiqarasiz. Tenglamalarda: bitta funksiyaga keltiring, so'ng umumiy yechim formulasini qo'llang. ‖ На единичной окружности углу $\alpha$ соответствует точка $(\cos\alpha,\sin\alpha)$. Отсюда $\sin^2+\cos^2=1$, знаки по четвертям, период $\sin$ и $\cos$ равен $2\pi$, $\tan$ — $\pi$. Почти все тождества выводятся из формулы сложения — зная её, остальное получите за 10 секунд. В уравнениях: свести к одной функции, затем общая формула решений. ‖ On the unit circle the angle $\alpha$ gives the point $(\cos\alpha,\sin\alpha)$. Hence $\sin^2+\cos^2=1$, signs by quadrant, period $2\pi$ for $\sin$ and $\cos$, $\pi$ for $\tan$. Almost every identity follows from the addition formula — know it and derive the rest in 10 seconds. For equations: reduce to one function, then apply the general solution.
+# plan
+Uchburchak burchaklari yig'indisi $180^\circ$. O'xshash figuralarda uzunliklar $k$, yuzlar $k^2$ marta o'zgaradi. Yuz formulasini berilganlarga qarab tanlang: balandlik bo'lsa $\frac12ah$, ikki tomon va burchak — $\frac12ab\sin C$, uch tomon — Geron. Sinuslar va kosinuslar teoremalari istalgan uchburchakni yechadi. Aylanada ichki chizilgan burchak markaziy burchakning yarmiga teng. ‖ Сумма углов треугольника $180^\circ$. У подобных фигур длины меняются в $k$, площади — в $k^2$ раз. Формулу площади выбирайте по данным: есть высота — $\frac12ah$, две стороны и угол — $\frac12ab\sin C$, три стороны — Герон. Теоремы синусов и косинусов решают любой треугольник. Вписанный угол равен половине центрального. ‖ Triangle angles sum to $180^\circ$. Similar figures scale lengths by $k$ and areas by $k^2$. Pick the area formula from the data: an altitude — $\frac12ah$, two sides and an angle — $\frac12ab\sin C$, three sides — Heron. The laws of sines and cosines solve any triangle. An inscribed angle is half the central angle.
+# stereo
+"To'g'ri" jismlar (prizma, silindr) hajmi = asos yuzi × balandlik; "uchli" jismlar (piramida, konus) hajmi shuning $\frac13$ qismi. Fazoviy masalani tekis kesimga (o'q kesimi, diagonal kesim) keltiring — so'ng planimetriya ishlaydi. O'xshash jismlarda hajm $k^3$ marta o'zgaradi. ‖ Объём «прямых» тел (призма, цилиндр) = площадь основания × высота; «заострённых» (пирамида, конус) — $\frac13$ от этого. Сведите пространственную задачу к плоскому сечению (осевому, диагональному) — дальше работает планиметрия. У подобных тел объём меняется в $k^3$ раз. ‖ "Straight" solids (prism, cylinder) have volume = base area × height; "pointed" ones (pyramid, cone) a third of that. Reduce a space problem to a plane section (axial, diagonal) and use plane geometry. Similar solids scale volume by $k^3$.
+# vektor
+Koordinatalar geometriyani algebraga aylantiradi. Vektor — yo'nalish va uzunlik. Skalyar ko'paytma burchakni va perpendikulyarlikni ($\vec a\cdot\vec b=0$), vektor ko'paytma yuzni va normalni beradi. To'g'ri chiziq $y=kx+b$: $k$ — og'ish koeffitsiyenti. Ikkinchi tartibli egri chiziqlar (ellips, giperbola, parabola) fokus va ekssentrisitet bilan tavsiflanadi. ‖ Координаты превращают геометрию в алгебру. Вектор — направление и длина. Скалярное произведение даёт угол и перпендикулярность ($\vec a\cdot\vec b=0$), векторное — площадь и нормаль. Прямая $y=kx+b$: $k$ — угловой коэффициент. Кривые второго порядка (эллипс, гипербола, парабола) описываются фокусами и эксцентриситетом. ‖ Coordinates turn geometry into algebra. A vector is a direction plus a length. The dot product gives angles and perpendicularity ($\vec a\cdot\vec b=0$); the cross product gives area and the normal. A line $y=kx+b$ has slope $k$. Conics (ellipse, hyperbola, parabola) are described by foci and eccentricity.
+# komb
+Ikki savol formulani tanlaydi: tartib muhimmi? takrorlanish mumkinmi? "Va" — ko'paytirish qoidasi, "yoki" (kesishmasiz) — qo'shish qoidasi. Qiyin hisobda teskari hodisani sanash yoki kirish-chiqish formulasi yordam beradi. Olimpiadada kuchli usul — biyeksiya: sanash qiyin to'plamni sanash oson to'plamga birma-bir moslash. ‖ Формулу выбирают два вопроса: важен ли порядок? допустимы ли повторения? «И» — правило произведения, «или» (без пересечения) — правило суммы. При сложном подсчёте помогает дополнение или включения-исключения. Сильный олимпиадный приём — биекция: сопоставить трудное множество с легко считаемым. ‖ Two questions pick the formula: does order matter? are repeats allowed? "And" means the product rule, "or" (disjoint) the sum rule. For hard counts use the complement or inclusion–exclusion. A strong olympiad tool is bijection: match a hard set one-to-one with an easy one.
+# ehtimol
+Teng imkoniyatli natijalarda $P=\frac{\text{qulay}}{\text{barcha}}$. "Kamida bitta" — teskari hodisa orqali. Bog'liq bo'lmagan hodisalar ehtimollari ko'paytiriladi. Shartli ehtimollik yangi ma'lumot bilan bahoni yangilaydi (Bayes). Matematik kutilma chiziqli — bog'liq miqdorlar uchun ham, bu murakkab masalalarni oson yechadi. ‖ Для равновозможных исходов $P=\frac{\text{благопр.}}{\text{все}}$. «Хотя бы один» — через противоположное событие. Вероятности независимых событий перемножаются. Условная вероятность обновляет оценку при новой информации (Байес). Матожидание линейно — даже для зависимых величин, это упрощает сложные задачи. ‖ For equally likely outcomes $P=\frac{\text{favourable}}{\text{all}}$. "At least one" goes through the complement. Independent probabilities multiply. Conditional probability updates a belief with new information (Bayes). Expectation is linear — even for dependent variables — which makes hard problems easy.
+# limit
+Limit — funksiya yaqinlashadigan qiymat. Hosila — o'zgarishning oniy tezligi, grafikka urinma og'ishi. $f'>0$ — o'sish, $f'<0$ — kamayish, $f'=0$ — kritik nuqta; $f''$ qavariqlikni ko'rsatadi. Eng kichik/katta qiymat: kritik nuqtalar va chegaralarni solishtiring. Noaniqliklarda ($\frac00$, $\frac\infty\infty$) Lopital yoki Teylor qatori. ‖ Предел — значение, к которому стремится функция. Производная — мгновенная скорость изменения, наклон касательной. $f'>0$ — рост, $f'<0$ — убывание, $f'=0$ — критическая точка; $f''$ показывает выпуклость. Наибольшее/наименьшее: сравнить критические точки и концы. В неопределённостях ($\frac00$, $\frac\infty\infty$) — Лопиталь или Тейлор. ‖ A limit is the value a function approaches. The derivative is the instantaneous rate of change, the slope of the tangent. $f'>0$ means increasing, $f'<0$ decreasing, $f'=0$ critical; $f''$ shows convexity. For extremes compare critical points and endpoints. For $\frac00$ or $\frac\infty\infty$ use L'Hôpital or Taylor.
+# integral
+Boshlang'ich funksiya — hosilaga teskari. Aniq integral — ishorali yuz, integral yig'indilar limiti; Nyuton–Leybnits formulasi ikkisini bog'laydi. Usullar tartibi: jadval → o'rniga qo'yish → bo'laklab → simmetriya (juft/toq, qirol xossasi). Aniqmas integralda $+C$ ni unutmang. ‖ Первообразная — обратная к производной. Определённый интеграл — площадь со знаком, предел интегральных сумм; формула Ньютона–Лейбница связывает их. Порядок приёмов: таблица → замена → по частям → симметрия (чёт/нечёт, «королевское» свойство). Не забывайте $+C$. ‖ An antiderivative undoes the derivative. A definite integral is signed area, the limit of Riemann sums; the fundamental theorem links the two. Order of methods: table → substitution → parts → symmetry (even/odd, King's property). Don't forget $+C$.
+# diff
+Differensial tenglama funksiyani uning hosilalari bilan bog'laydi. Umumiy yechimdagi o'zgarmaslar soni tenglama tartibiga teng, boshlang'ich shartlar ularni aniqlaydi. Birinchi tartibli: o'zgaruvchilarni ajrating yoki integrallovchi ko'paytuvchi. O'zgarmas koeffitsiyentli chiziqli tenglama xarakteristik tenglamaga keladi. ‖ Дифференциальное уравнение связывает функцию с её производными. Число постоянных в общем решении равно порядку, начальные условия их определяют. Первый порядок: разделить переменные или интегрирующий множитель. Линейное уравнение с постоянными коэффициентами сводится к характеристическому. ‖ A differential equation links a function to its derivatives. The general solution has as many constants as the order; initial conditions fix them. First order: separate variables or use an integrating factor. Linear equations with constant coefficients reduce to the characteristic equation.
+# chiziqli
+Matritsa — chiziqli almashtirish. Determinant — hajm qanchaga cho'zilishini bildiradi: $\det A\ne0$ ⇔ $A$ teskarilanadi ⇔ $Ax=b$ yagona yechimga ega. Xos vektorlar — faqat cho'ziladigan yo'nalishlar, xos qiymatlar — cho'zilish koeffitsiyentlari. Diagonallashtirish $A^n$ ni oson hisoblaydi. ‖ Матрица — линейное преобразование. Определитель показывает, во сколько раз меняется объём: $\det A\ne0$ ⇔ $A$ обратима ⇔ $Ax=b$ имеет единственное решение. Собственные векторы — направления, которые только растягиваются; собственные значения — коэффициенты растяжения. Диагонализация легко даёт $A^n$. ‖ A matrix is a linear map. The determinant is the volume scale factor: $\det A\ne0$ ⇔ $A$ is invertible ⇔ $Ax=b$ has a unique solution. Eigenvectors are directions that are only stretched; eigenvalues are the stretch factors. Diagonalisation makes $A^n$ easy.
+# kompleks
+$i^2=-1$. $a+bi$ — tekislikdagi nuqta: modul — boshgacha masofa, argument — burchak. Ko'paytirishda modullar ko'paytiriladi, argumentlar qo'shiladi — ya'ni burish va cho'zish. Shuning uchun darajalar va ildizlar trigonometrik shaklda oson. Algebraning asosiy teoremasi: $n$-darajali ko'phad $n$ ta kompleks ildizga ega. ‖ $i^2=-1$. $a+bi$ — точка плоскости: модуль — расстояние до начала, аргумент — угол. При умножении модули перемножаются, аргументы складываются — это поворот и растяжение. Поэтому степени и корни удобны в тригонометрической форме. Основная теорема алгебры: многочлен степени $n$ имеет $n$ комплексных корней. ‖ $i^2=-1$. $a+bi$ is a point of the plane: modulus is distance to the origin, argument is the angle. Multiplying multiplies moduli and adds arguments — rotation and scaling. So powers and roots are easy in polar form. Fundamental theorem of algebra: a degree-$n$ polynomial has $n$ complex roots.
+# sonlar
+Asosiy tushunchalar: bo'linish, tub sonlar, EKUB. Taqqoslamalar ($a\equiv b\pmod n$) qo'shish va ko'paytirishda oddiy tengliklar kabi ishlaydi. Katta darajalar Ferma/Eyler teoremasi bilan qisqaradi. Diofant tenglamalarida asosiy qurollar: juft-toqlik, modul bo'yicha qoldiqlar (3, 4, 8, 9), ko'paytuvchilarga ajratish va baholash (cheklash). ‖ Основы: делимость, простые числа, НОД. Сравнения ($a\equiv b\pmod n$) складываются и умножаются как равенства. Большие степени упрощаются теоремами Ферма/Эйлера. Главные инструменты для диофантовых уравнений: чётность, остатки по модулю (3, 4, 8, 9), разложение на множители и оценки. ‖ Basics: divisibility, primes, gcd. Congruences ($a\equiv b\pmod n$) add and multiply like equations. Huge powers shrink by Fermat/Euler. Main tools for Diophantine equations: parity, residues mod 3, 4, 8, 9, factoring and bounding.
+# tengsiz
+Avval tenglik holatini toping (ko'pincha hamma o'zgaruvchilar teng) — u usulni ko'rsatadi. Standart qurollar: ko'paytma va yig'indi uchun AM–GM, kasrlar uchun Koshi–Shvars/Titu, qavariq funksiyalar uchun Yensen, simmetrik ko'phadlar uchun SOS va Shur. Shartli masalalarda gomogenlashtiring. Har doim tasodifiy qiymatlar bilan sinab ko'ring. ‖ Сначала найдите случай равенства (часто все переменные равны) — он подскажет метод. Стандартный набор: AM–GM для сумм и произведений, Коши–Шварц/Титу для дробей, Йенсен для выпуклых функций, SOS и Шур для симметрических многочленов. При условиях — гомогенизируйте. Всегда проверяйте на случайных значениях. ‖ Find the equality case first (often all variables equal) — it points to the method. Toolbox: AM–GM for sums and products, Cauchy–Schwarz/Titu for fractions, Jensen for convex functions, SOS and Schur for symmetric polynomials. With constraints, homogenise. Always test random values.
+# polinom
+Ko'phad ildizlari va bosh koeffitsiyenti bilan to'liq aniqlanadi; Viyet ildizlar va koeffitsiyentlarni bog'laydi. Butun koeffitsiyentlarda $a-b\mid P(a)-P(b)$. Funksional tenglamalarda: maxsus qiymatlar ($0$, $1$, $x=y$, $y=-x$) qo'ying, in'ektivlik/syurektivlikni, qo'zg'almas nuqtalarni izlang, javobni albatta tekshiring. Rekurrentlar — xarakteristik tenglama yoki hosil qiluvchi funksiya. ‖ Многочлен определяется корнями и старшим коэффициентом; Виет связывает их с коэффициентами. Для целых коэффициентов $a-b\mid P(a)-P(b)$. В функциональных уравнениях подставляйте особые значения ($0$, $1$, $x=y$, $y=-x$), ищите инъективность/сюръективность, неподвижные точки, обязательно проверяйте ответ. Рекурренты — характеристическое уравнение или производящая функция. ‖ A polynomial is fixed by its roots and leading coefficient; Vieta links them to coefficients. With integer coefficients $a-b\mid P(a)-P(b)$. In functional equations plug special values ($0$, $1$, $x=y$, $y=-x$), look for injectivity/surjectivity and fixed points, and always verify the answer. Recurrences: characteristic equation or generating functions.
+# olgeom
+Bir nuqtada kesishish — Cheva, bir to'g'ri chiziqda yotish — Menelay. Asosiy usul — burchaklarni kuzatish va ichki chizilgan to'rtburchaklarni topish. Nuqta darajasi va radikal o'qlar aylanalar masalalarini yechadi. Almashtirishlar (gomotetiya, inversiya, burish) murakkab rasmni soddalashtiradi. Kompleks, barisentrik yoki dekart koordinatalar — oxirgi, lekin ishonchli zaxira. ‖ Пересечение в точке — Чева, коллинеарность — Менелай. Главный приём — счёт углов и поиск вписанных четырёхугольников. Степень точки и радикальные оси решают задачи об окружностях. Преобразования (гомотетия, инверсия, поворот) упрощают чертёж. Комплексные, барицентрические или декартовы координаты — последний, но надёжный резерв. ‖ Concurrency — Ceva; collinearity — Menelaus. The core skill is angle chasing and spotting cyclic quadrilaterals. Power of a point and radical axes handle circles. Transformations (homothety, inversion, rotation) simplify the figure. Complex, barycentric or Cartesian coordinates are the last but reliable resort.
+# graf
+Graf — uchlar va qirralar. Daraja — uchdan chiqqan qirralar soni; darajalar yig'indisi $2E$. Daraxt — siklsiz bog'liq graf, $E=V-1$. Planar graflar Eyler formulasiga bo'ysunadi. Ekstremal masalalar (Turan), Ramsey nazariyasi va ranglash — olimpiadada eng ko'p uchraydigan mavzular. Ko'p kombinatorik masala grafga aylantirilganda oson yechiladi. ‖ Граф — вершины и рёбра. Степень — число рёбер из вершины; сумма степеней $2E$. Дерево — связный граф без циклов, $E=V-1$. Планарные графы подчиняются формуле Эйлера. Экстремальные задачи (Туран), теория Рамсея и раскраски — самые частые олимпиадные темы. Многие комбинаторные задачи проще после перевода на язык графов. ‖ A graph is vertices and edges. A degree counts edges at a vertex; degrees sum to $2E$. A tree is a connected acyclic graph, $E=V-1$. Planar graphs obey Euler's formula. Extremal problems (Turán), Ramsey theory and colourings are the most common olympiad themes. Many counting problems become easy once turned into graphs.
+</script>
+<script type="text/plain" id="qz">
+# arif
+$\frac12+\frac13=\ ?$ ‖ $\frac12+\frac13=\ ?$ ‖ $\frac12+\frac13=\ ?$ ‖ $\frac25$ ¦ $\frac56$ ¦ $\frac16$ ¦ $\frac23$ ‖ 1
+80 ning 25% i ‖ 25% от 80 ‖ 25% of 80 ‖ $20$ ¦ $25$ ¦ $32$ ¦ $60$ ‖ 0
+Narx 10% oshdi, keyin yana 10% oshdi. Jami o'sish? ‖ Цена выросла на 10%, затем ещё на 10%. Общий рост? ‖ A price rises 10%, then 10% again. Total rise? ‖ $20\%$ ¦ $21\%$ ¦ $19\%$ ¦ $22\%$ ‖ 1
+# daraja
+$2^3\cdot2^4=\ ?$ ‖ $2^3\cdot2^4=\ ?$ ‖ $2^3\cdot2^4=\ ?$ ‖ $2^7$ ¦ $2^{12}$ ¦ $4^7$ ¦ $4^{12}$ ‖ 0
+$27^{2/3}=\ ?$ ‖ $27^{2/3}=\ ?$ ‖ $27^{2/3}=\ ?$ ‖ $6$ ¦ $9$ ¦ $18$ ¦ $3$ ‖ 1
+$\sqrt{(-5)^2}=\ ?$ ‖ $\sqrt{(-5)^2}=\ ?$ ‖ $\sqrt{(-5)^2}=\ ?$ ‖ $-5$ ¦ $\pm5$ ¦ $5$ ¦ $25$ ‖ 2
+# algebra
+$(x-3)^2=\ ?$ ‖ $(x-3)^2=\ ?$ ‖ $(x-3)^2=\ ?$ ‖ $x^2-9$ ¦ $x^2-6x+9$ ¦ $x^2+6x+9$ ¦ $x^2-3x+9$ ‖ 1
+$a^3-8=\ ?$ ‖ $a^3-8=\ ?$ ‖ $a^3-8=\ ?$ ‖ $(a-2)(a^2+2a+4)$ ¦ $(a-2)^3$ ¦ $(a-2)(a^2-2a+4)$ ¦ $(a+2)(a^2-2a+4)$ ‖ 0
+$x+\frac1x=3$ bo'lsa, $x^2+\frac1{x^2}=\ ?$ ‖ Если $x+\frac1x=3$, то $x^2+\frac1{x^2}=\ ?$ ‖ If $x+\frac1x=3$, then $x^2+\frac1{x^2}=\ ?$ ‖ $9$ ¦ $7$ ¦ $11$ ¦ $5$ ‖ 1
+# kvadrat
+$x^2+x+1=0$ nechta haqiqiy ildizga ega? ‖ Сколько действительных корней у $x^2+x+1=0$? ‖ How many real roots does $x^2+x+1=0$ have? ‖ $0$ ¦ $1$ ¦ $2$ ¦ $\infty$ ‖ 0
+$2x^2-6x-8=0$ ildizlari ko'paytmasi ‖ Произведение корней $2x^2-6x-8=0$ ‖ Product of the roots of $2x^2-6x-8=0$ ‖ $3$ ¦ $-4$ ¦ $4$ ¦ $-3$ ‖ 1
+$x^2-4<0$ yechimi ‖ Решение $x^2-4<0$ ‖ Solution of $x^2-4<0$ ‖ $x<2$ ¦ $-2<x<2$ ¦ $x>2$ ¦ $|x|>2$ ‖ 1
+# log
+$\log_3 81=\ ?$ ‖ $\log_3 81=\ ?$ ‖ $\log_3 81=\ ?$ ‖ $3$ ¦ $4$ ¦ $27$ ¦ $9$ ‖ 1
+$\lg 2+\lg 50=\ ?$ ‖ $\lg 2+\lg 50=\ ?$ ‖ $\lg 2+\lg 50=\ ?$ ‖ $2$ ¦ $1$ ¦ $52$ ¦ $100$ ‖ 0
+$\log_2 x=-1$ bo'lsa, $x=\ ?$ ‖ Если $\log_2 x=-1$, то $x=\ ?$ ‖ If $\log_2 x=-1$, then $x=\ ?$ ‖ $-2$ ¦ $\frac12$ ¦ $2$ ¦ $-\frac12$ ‖ 1
+# progr
+$2,5,8,\dots$ ning 10-hadi ‖ 10-й член $2,5,8,\dots$ ‖ 10th term of $2,5,8,\dots$ ‖ $29$ ¦ $32$ ¦ $30$ ¦ $27$ ‖ 0
+$1+2+\dots+100=\ ?$ ‖ $1+2+\dots+100=\ ?$ ‖ $1+2+\dots+100=\ ?$ ‖ $5000$ ¦ $5050$ ¦ $10100$ ¦ $4950$ ‖ 1
+$1+\frac12+\frac14+\frac18+\dots=\ ?$ ‖ $1+\frac12+\frac14+\frac18+\dots=\ ?$ ‖ $1+\frac12+\frac14+\frac18+\dots=\ ?$ ‖ $1$ ¦ $\frac32$ ¦ $2$ ¦ $\infty$ ‖ 2
+# trig
+$\cos60^\circ=\ ?$ ‖ $\cos60^\circ=\ ?$ ‖ $\cos60^\circ=\ ?$ ‖ $\frac{\sqrt3}2$ ¦ $\frac12$ ¦ $1$ ¦ $0$ ‖ 1
+$\sin^2 7+\cos^2 7=\ ?$ ‖ $\sin^2 7+\cos^2 7=\ ?$ ‖ $\sin^2 7+\cos^2 7=\ ?$ ‖ $0$ ¦ $7$ ¦ $1$ ¦ $49$ ‖ 2
+$\sin2x$ ning eng kichik musbat davri ‖ Наименьший положительный период $\sin2x$ ‖ Smallest positive period of $\sin2x$ ‖ $2\pi$ ¦ $4\pi$ ¦ $\frac\pi2$ ¦ $\pi$ ‖ 3
+# plan
+Uchburchak burchaklari $50^\circ$ va $60^\circ$. Uchinchisi? ‖ Углы треугольника $50^\circ$ и $60^\circ$. Третий? ‖ Two angles are $50^\circ$ and $60^\circ$. The third? ‖ $70^\circ$ ¦ $80^\circ$ ¦ $60^\circ$ ¦ $90^\circ$ ‖ 0
+Tomonlari 3, 4, 5 bo'lgan uchburchak yuzi ‖ Площадь треугольника со сторонами 3, 4, 5 ‖ Area of the 3-4-5 triangle ‖ $12$ ¦ $6$ ¦ $7.5$ ¦ $10$ ‖ 1
+$100^\circ$ yoyga tiralgan ichki chizilgan burchak ‖ Вписанный угол, опирающийся на дугу $100^\circ$ ‖ Inscribed angle on a $100^\circ$ arc ‖ $100^\circ$ ¦ $200^\circ$ ¦ $50^\circ$ ¦ $80^\circ$ ‖ 2
+# stereo
+Silindr: $R=2,\ h=5$. Hajm? ‖ Цилиндр: $R=2,\ h=5$. Объём? ‖ Cylinder $R=2,\ h=5$. Volume? ‖ $10\pi$ ¦ $20\pi$ ¦ $40\pi$ ¦ $25\pi$ ‖ 1
+Kub qirralari 2 marta oshsa, hajmi necha marta oshadi? ‖ Рёбра куба увеличили в 2 раза. Во сколько раз вырос объём? ‖ Cube edges double. Volume grows by? ‖ $2$ ¦ $4$ ¦ $6$ ¦ $8$ ‖ 3
+Sfera $R=3$. Sirt yuzi? ‖ Сфера $R=3$. Площадь поверхности? ‖ Sphere $R=3$. Surface area? ‖ $36\pi$ ¦ $12\pi$ ¦ $9\pi$ ¦ $108\pi$ ‖ 0
+# vektor
+$(0,0)$ va $(3,4)$ orasidagi masofa ‖ Расстояние между $(0,0)$ и $(3,4)$ ‖ Distance between $(0,0)$ and $(3,4)$ ‖ $5$ ¦ $7$ ¦ $25$ ¦ $1$ ‖ 0
+$\vec a=(1,2),\ \vec b=(2,-1)$ orasidagi burchak ‖ Угол между $\vec a=(1,2),\ \vec b=(2,-1)$ ‖ Angle between $\vec a=(1,2),\ \vec b=(2,-1)$ ‖ $0^\circ$ ¦ $45^\circ$ ¦ $90^\circ$ ¦ $180^\circ$ ‖ 2
+$(1,1)$ va $(3,5)$ dan o'tuvchi to'g'ri chiziq og'ishi ‖ Угловой коэффициент прямой через $(1,1)$ и $(3,5)$ ‖ Slope of the line through $(1,1)$ and $(3,5)$ ‖ $1$ ¦ $2$ ¦ $4$ ¦ $\frac12$ ‖ 1
+# komb
+$5!=\ ?$ ‖ $5!=\ ?$ ‖ $5!=\ ?$ ‖ $25$ ¦ $60$ ¦ $120$ ¦ $720$ ‖ 2
+$\binom62=\ ?$ ‖ $\binom62=\ ?$ ‖ $\binom62=\ ?$ ‖ $30$ ¦ $15$ ¦ $12$ ¦ $36$ ‖ 1
+0–9 raqamlaridan nechta 4 xonali PIN-kod tuzish mumkin? ‖ Сколько 4-значных PIN-кодов из цифр 0–9? ‖ How many 4-digit PINs from digits 0–9? ‖ $10000$ ¦ $5040$ ¦ $9000$ ¦ $40$ ‖ 0
+# ehtimol
+Zarda juft son tushish ehtimoli ‖ Вероятность чётного числа на кубике ‖ Probability of an even number on a die ‖ $\frac12$ ¦ $\frac13$ ¦ $\frac16$ ¦ $\frac23$ ‖ 0
+Ikki tanga: ikkalasi gerb ‖ Две монеты: обе герб ‖ Two coins: both heads ‖ $\frac12$ ¦ $\frac14$ ¦ $\frac34$ ¦ $\frac13$ ‖ 1
+Zar tashlanganda natijaning matematik kutilmasi ‖ Матожидание выпавшего числа на кубике ‖ Expected value of a die roll ‖ $3$ ¦ $3.5$ ¦ $4$ ¦ $6$ ‖ 1
+# limit
+$(x^3)'=\ ?$ ‖ $(x^3)'=\ ?$ ‖ $(x^3)'=\ ?$ ‖ $3x^2$ ¦ $x^2$ ¦ $3x$ ¦ $\frac{x^4}4$ ‖ 0
+$\lim_{x\to\infty}\frac{2x+1}{x-3}=\ ?$ ‖ $\lim_{x\to\infty}\frac{2x+1}{x-3}=\ ?$ ‖ $\lim_{x\to\infty}\frac{2x+1}{x-3}=\ ?$ ‖ $0$ ¦ $2$ ¦ $\infty$ ¦ $-\frac13$ ‖ 1
+$(\sin2x)'=\ ?$ ‖ $(\sin2x)'=\ ?$ ‖ $(\sin2x)'=\ ?$ ‖ $\cos2x$ ¦ $2\cos x$ ¦ $2\cos2x$ ¦ $-2\cos2x$ ‖ 2
+# integral
+$\int_0^2x\,dx=\ ?$ ‖ $\int_0^2x\,dx=\ ?$ ‖ $\int_0^2x\,dx=\ ?$ ‖ $1$ ¦ $2$ ¦ $4$ ¦ $\frac12$ ‖ 1
+$\int\cos x\,dx=\ ?$ ‖ $\int\cos x\,dx=\ ?$ ‖ $\int\cos x\,dx=\ ?$ ‖ $\sin x+C$ ¦ $-\sin x+C$ ¦ $\cos x+C$ ¦ $-\cos x+C$ ‖ 0
+$\int_{-1}^{1}x^3\,dx=\ ?$ ‖ $\int_{-1}^{1}x^3\,dx=\ ?$ ‖ $\int_{-1}^{1}x^3\,dx=\ ?$ ‖ $2$ ¦ $\frac12$ ¦ $\frac14$ ¦ $0$ ‖ 3
+# diff
+$y'=y$ ning umumiy yechimi ‖ Общее решение $y'=y$ ‖ General solution of $y'=y$ ‖ $Ce^{x}$ ¦ $Cx$ ¦ $C\ln x$ ¦ $Cx^2$ ‖ 0
+$y''+4y=0$ xarakteristik ildizlari ‖ Характеристические корни $y''+4y=0$ ‖ Characteristic roots of $y''+4y=0$ ‖ $\pm2$ ¦ $\pm2i$ ¦ $\pm4i$ ¦ $4$ ‖ 1
+$y'=3,\ y(0)=1$ ‖ $y'=3,\ y(0)=1$ ‖ $y'=3,\ y(0)=1$ ‖ $3x+1$ ¦ $3x$ ¦ $x+3$ ¦ $3$ ‖ 0
+# chiziqli
+$\begin{vmatrix}1&2\\3&4\end{vmatrix}=\ ?$ ‖ $\begin{vmatrix}1&2\\3&4\end{vmatrix}=\ ?$ ‖ $\begin{vmatrix}1&2\\3&4\end{vmatrix}=\ ?$ ‖ $-2$ ¦ $2$ ¦ $10$ ¦ $-10$ ‖ 0
+$\det(2I_3)=\ ?$ ‖ $\det(2I_3)=\ ?$ ‖ $\det(2I_3)=\ ?$ ‖ $2$ ¦ $6$ ¦ $8$ ¦ $4$ ‖ 2
+$\operatorname{tr}\begin{pmatrix}5&1\\2&3\end{pmatrix}=\ ?$ ‖ $\operatorname{tr}\begin{pmatrix}5&1\\2&3\end{pmatrix}=\ ?$ ‖ $\operatorname{tr}\begin{pmatrix}5&1\\2&3\end{pmatrix}=\ ?$ ‖ $8$ ¦ $15$ ¦ $13$ ¦ $2$ ‖ 0
+# kompleks
+$i^{2026}=\ ?$ ‖ $i^{2026}=\ ?$ ‖ $i^{2026}=\ ?$ ‖ $1$ ¦ $i$ ¦ $-1$ ¦ $-i$ ‖ 2
+$|3-4i|=\ ?$ ‖ $|3-4i|=\ ?$ ‖ $|3-4i|=\ ?$ ‖ $5$ ¦ $7$ ¦ $1$ ¦ $25$ ‖ 0
+$(2+i)(2-i)=\ ?$ ‖ $(2+i)(2-i)=\ ?$ ‖ $(2+i)(2-i)=\ ?$ ‖ $3$ ¦ $5$ ¦ $4$ ¦ $4-i$ ‖ 1
+# sonlar
+$\gcd(84,36)=\ ?$ ‖ $\gcd(84,36)=\ ?$ ‖ $\gcd(84,36)=\ ?$ ‖ $6$ ¦ $12$ ¦ $18$ ¦ $4$ ‖ 1
+$3^{100}\bmod4=\ ?$ ‖ $3^{100}\bmod4=\ ?$ ‖ $3^{100}\bmod4=\ ?$ ‖ $0$ ¦ $1$ ¦ $2$ ¦ $3$ ‖ 1
+$\tau(72)$ — 72 ning bo'luvchilari soni ‖ $\tau(72)$ — число делителей 72 ‖ $\tau(72)$ — number of divisors of 72 ‖ $6$ ¦ $8$ ¦ $12$ ¦ $10$ ‖ 2
+# tengsiz
+$x\ne0$ da $x^2+\frac{16}{x^2}$ ning minimumi ‖ Минимум $x^2+\frac{16}{x^2}$ при $x\ne0$ ‖ Minimum of $x^2+\frac{16}{x^2}$, $x\ne0$ ‖ $4$ ¦ $8$ ¦ $16$ ¦ $2$ ‖ 1
+$a,b>0,\ ab=9$: $a+b$ minimumi ‖ $a,b>0,\ ab=9$: минимум $a+b$ ‖ $a,b>0,\ ab=9$: minimum of $a+b$ ‖ $6$ ¦ $9$ ¦ $3$ ¦ $18$ ‖ 0
+$x+y=10$: $xy$ maksimumi ‖ $x+y=10$: максимум $xy$ ‖ $x+y=10$: maximum of $xy$ ‖ $20$ ¦ $25$ ¦ $50$ ¦ $100$ ‖ 1
+# polinom
+$x^3+2x+5$ ni $x-1$ ga bo'lgandagi qoldiq ‖ Остаток от деления $x^3+2x+5$ на $x-1$ ‖ Remainder of $x^3+2x+5$ divided by $x-1$ ‖ $8$ ¦ $5$ ¦ $6$ ¦ $0$ ‖ 0
+$x^3-6x^2+11x-6$ ildizlari yig'indisi ‖ Сумма корней $x^3-6x^2+11x-6$ ‖ Sum of the roots of $x^3-6x^2+11x-6$ ‖ $-6$ ¦ $6$ ¦ $11$ ¦ $3$ ‖ 1
+$f(x+y)=f(x)+f(y)$, $f$ uzluksiz, $f(1)=3$. $f(5)=\ ?$ ‖ $f(x+y)=f(x)+f(y)$, $f$ непрерывна, $f(1)=3$. $f(5)=\ ?$ ‖ $f(x+y)=f(x)+f(y)$, $f$ continuous, $f(1)=3$. $f(5)=\ ?$ ‖ $15$ ¦ $8$ ¦ $243$ ¦ $5$ ‖ 0
+# olgeom
+$R=10,\ r=4$. $OI^2=\ ?$ ‖ $R=10,\ r=4$. $OI^2=\ ?$ ‖ $R=10,\ r=4$. $OI^2=\ ?$ ‖ $20$ ¦ $36$ ¦ $84$ ¦ $60$ ‖ 0
+$R=8$. To'qqiz nuqta aylanasi radiusi ‖ $R=8$. Радиус окружности девяти точек ‖ $R=8$. Nine-point circle radius ‖ $8$ ¦ $4$ ¦ $16$ ¦ $2$ ‖ 1
+$OP=5,\ R=3$. $P$ nuqta darajasi ‖ $OP=5,\ R=3$. Степень точки $P$ ‖ $OP=5,\ R=3$. Power of $P$ ‖ $4$ ¦ $8$ ¦ $16$ ¦ $2$ ‖ 2
+# graf
+$K_6$ dagi qirralar soni ‖ Число рёбер $K_6$ ‖ Number of edges of $K_6$ ‖ $15$ ¦ $30$ ¦ $12$ ¦ $36$ ‖ 0
+12 uchli daraxtda nechta qirra? ‖ Сколько рёбер у дерева на 12 вершинах? ‖ Edges of a tree with 12 vertices? ‖ $12$ ¦ $11$ ¦ $13$ ¦ $24$ ‖ 1
+4 ta belgilangan uchdagi daraxtlar soni ‖ Число помеченных деревьев на 4 вершинах ‖ Labelled trees on 4 vertices ‖ $4$ ¦ $12$ ¦ $16$ ¦ $24$ ‖ 2
+</script>
+<script type="text/plain" id="ex">
+# arif
+Hisoblang: $\frac23+\frac34$ ‖ Вычислите: $\frac23+\frac34$ ‖ Compute $\frac23+\frac34$ ‖ \frac23+\frac34=\frac{8}{12}+\frac{9}{12}=\frac{17}{12}=1\frac{5}{12} ‖ Umumiy maxraj EKUK(3, 4) = 12. ‖ Общий знаменатель НОК(3, 4) = 12. ‖ Common denominator lcm(3, 4) = 12.
+Narx 200 so'm edi: avval 20% oshdi, keyin 20% kamaydi. Oxirgi narx va umumiy o'zgarish? ‖ Цена 200 сначала выросла на 20%, затем упала на 20%. Итоговая цена и изменение? ‖ A price of 200 rises 20%, then falls 20%. Final price and total change? ‖ \begin{gathered}200\cdot1.2=240,\qquad 240\cdot0.8=192\\ \frac{192-200}{200}\cdot100\%=-4\%\end{gathered} ‖ Foizlar qo'shilmaydi, ko'paytiriladi: 1.2·0.8 = 0.96. ‖ Проценты не складываются, а перемножаются: 1.2·0.8 = 0.96. ‖ Percentages multiply, not add: 1.2·0.8 = 0.96.
+Mashina A dan B ga 60 km/soat, qaytishda 40 km/soat tezlikda yurdi. O'rtacha tezlik? ‖ Машина ехала из A в B со скоростью 60 км/ч, обратно — 40 км/ч. Средняя скорость? ‖ A car goes A→B at 60 km/h and returns at 40 km/h. Average speed? ‖ v=\frac{2s}{\frac{s}{60}+\frac{s}{40}}=\frac{2\cdot60\cdot40}{60+40}=48 ‖ Javob 48, 50 emas: bu o'rta garmonik. ‖ Ответ 48, а не 50: это среднее гармоническое. ‖ The answer is 48, not 50: it is the harmonic mean.
+Birinchi quvur hovuzni 3 soatda, ikkinchisi 6 soatda to'ldiradi. Birgalikda-chi? ‖ Первая труба наполняет бассейн за 3 ч, вторая за 6 ч. Вместе? ‖ One pipe fills a pool in 3 h, another in 6 h. Together? ‖ \frac1t=\frac13+\frac16=\frac12\ \Rightarrow\ t=2
+# daraja
+Soddalashtiring: $\dfrac{2^{10}\cdot4^{3}}{8^{5}}$ ‖ Упростите: $\dfrac{2^{10}\cdot4^{3}}{8^{5}}$ ‖ Simplify $\dfrac{2^{10}\cdot4^{3}}{8^{5}}$ ‖ \frac{2^{10}\cdot2^{6}}{2^{15}}=2^{10+6-15}=2 ‖ Hammasini bitta asosga keltiring. ‖ Приведите всё к одному основанию. ‖ Bring everything to one base.
+Soddalashtiring: $\sqrt{7+4\sqrt3}$ ‖ Упростите: $\sqrt{7+4\sqrt3}$ ‖ Simplify $\sqrt{7+4\sqrt3}$ ‖ \sqrt{7+2\sqrt{12}}=\sqrt{(2+\sqrt3)^2}=2+\sqrt3 ‖ m+n = 7, mn = 12 ⇒ m = 4, n = 3. ‖ m+n = 7, mn = 12 ⇒ m = 4, n = 3. ‖ m+n = 7, mn = 12 ⇒ m = 4, n = 3.
+Maxrajdagi irratsionallikni yo'qoting: $\dfrac{1}{\sqrt5-\sqrt3}$ ‖ Избавьтесь от иррациональности: $\dfrac{1}{\sqrt5-\sqrt3}$ ‖ Rationalise $\dfrac{1}{\sqrt5-\sqrt3}$ ‖ \frac{\sqrt5+\sqrt3}{(\sqrt5-\sqrt3)(\sqrt5+\sqrt3)}=\frac{\sqrt5+\sqrt3}{2}
+# algebra
+Og'zaki hisoblang: $101^2-99^2$ ‖ Устно: $101^2-99^2$ ‖ Mentally: $101^2-99^2$ ‖ (101-99)(101+99)=2\cdot200=400
+$a+b=5,\ ab=3$. Toping: $a^2+b^2$ va $a^3+b^3$ ‖ $a+b=5,\ ab=3$. Найдите $a^2+b^2$ и $a^3+b^3$ ‖ $a+b=5,\ ab=3$. Find $a^2+b^2$ and $a^3+b^3$ ‖ \begin{gathered}a^2+b^2=(a+b)^2-2ab=25-6=19\\ a^3+b^3=(a+b)^3-3ab(a+b)=125-45=80\end{gathered} ‖ a, b ni topmasdan, faqat yig'indi va ko'paytma orqali. ‖ Не находя a, b — только через сумму и произведение. ‖ Without finding a, b — only via sum and product.
+Ko'paytuvchilarga ajrating: $x^4+4$ ‖ Разложите: $x^4+4$ ‖ Factor $x^4+4$ ‖ x^4+4x^2+4-4x^2=(x^2+2)^2-(2x)^2=(x^2+2x+2)(x^2-2x+2) ‖ To'liq kvadratgacha to'ldirib, kvadratlar ayirmasi (Sofi Jermen). ‖ Дополнить до квадрата и разность квадратов (Софи Жермен). ‖ Complete the square, then difference of squares (Sophie Germain).
+Yeching: $|x-3|<2$ ‖ Решите: $|x-3|<2$ ‖ Solve $|x-3|<2$ ‖ -2<x-3<2\ \Rightarrow\ 1<x<5 ‖ |x − a| — sonlar o'qida x dan a gacha masofa. ‖ |x − a| — расстояние от x до a на оси. ‖ |x − a| is the distance from x to a.
+# kvadrat
+Yeching: $x^2-5x+6=0$ ‖ Решите: $x^2-5x+6=0$ ‖ Solve $x^2-5x+6=0$ ‖ x_1+x_2=5,\ x_1x_2=6\ \Rightarrow\ x_1=2,\ x_2=3 ‖ Viyet bilan og'zaki: yig'indisi 5, ko'paytmasi 6. ‖ По Виету устно: сумма 5, произведение 6. ‖ Vieta mentally: sum 5, product 6.
+Yeching: $3x^2-7x+4=0$ ‖ Решите: $3x^2-7x+4=0$ ‖ Solve $3x^2-7x+4=0$ ‖ a+b+c=3-7+4=0\ \Rightarrow\ x_1=1,\ x_2=\frac ca=\frac43
+$x^2-3x-1=0$ ildizlari $x_1,x_2$. Toping: $x_1^2+x_2^2$ va $\frac1{x_1}+\frac1{x_2}$ ‖ $x_1,x_2$ — корни $x^2-3x-1=0$. Найдите $x_1^2+x_2^2$ и $\frac1{x_1}+\frac1{x_2}$ ‖ $x_1,x_2$ are roots of $x^2-3x-1=0$. Find $x_1^2+x_2^2$ and $\frac1{x_1}+\frac1{x_2}$ ‖ \begin{gathered}x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=9+2=11\\ \frac1{x_1}+\frac1{x_2}=\frac{x_1+x_2}{x_1x_2}=\frac{3}{-1}=-3\end{gathered}
+$y=-x^2+4x+1$ ning eng katta qiymati? ‖ Наибольшее значение $y=-x^2+4x+1$? ‖ Maximum of $y=-x^2+4x+1$? ‖ x_0=-\frac{4}{2\cdot(-1)}=2,\qquad y_{\max}=-4+8+1=5
+# log
+Hisoblang: $\log_2 8+\log_3\frac19$ ‖ Вычислите: $\log_2 8+\log_3\frac19$ ‖ Compute $\log_2 8+\log_3\frac19$ ‖ 3+(-2)=1
+Yeching: $4^x-3\cdot2^x+2=0$ ‖ Решите: $4^x-3\cdot2^x+2=0$ ‖ Solve $4^x-3\cdot2^x+2=0$ ‖ \begin{gathered}t=2^x>0:\ t^2-3t+2=0\Rightarrow t\in\{1,2\}\\ x\in\{0,1\}\end{gathered} ‖ Almashtirish: 4ˣ = (2ˣ)². ‖ Замена: 4ˣ = (2ˣ)². ‖ Substitute: 4ˣ = (2ˣ)².
+Yeching: $\log_2(x-1)+\log_2(x+1)=3$ ‖ Решите: $\log_2(x-1)+\log_2(x+1)=3$ ‖ Solve $\log_2(x-1)+\log_2(x+1)=3$ ‖ \begin{gathered}x>1;\quad x^2-1=8\Rightarrow x=\pm3\\ x=3\end{gathered} ‖ Aniqlanish sohasini avval yozing — x = −3 begona ildiz. ‖ Сначала ОДЗ: x = −3 — посторонний корень. ‖ Write the domain first: x = −3 is extraneous.
+Hisoblang: $3^{\log_3 5+1}$ ‖ Вычислите: $3^{\log_3 5+1}$ ‖ Compute $3^{\log_3 5+1}$ ‖ 3^{\log_35}\cdot3=5\cdot3=15
+# progr
+AP: $a_1=3,\ d=4$. $a_{20}$ va $S_{20}$? ‖ АП: $a_1=3,\ d=4$. $a_{20}$ и $S_{20}$? ‖ AP: $a_1=3,\ d=4$. Find $a_{20}$, $S_{20}$ ‖ a_{20}=3+19\cdot4=79,\qquad S_{20}=\frac{3+79}{2}\cdot20=820
+Kasrga aylantiring: $0.(27)$ ‖ Обратите в дробь: $0.(27)$ ‖ Convert $0.(27)$ to a fraction ‖ \frac{0.27}{1-0.01}=\frac{27}{99}=\frac{3}{11}
+Hisoblang: $\frac1{1\cdot2}+\frac1{2\cdot3}+\dots+\frac1{99\cdot100}$ ‖ Вычислите: $\frac1{1\cdot2}+\frac1{2\cdot3}+\dots+\frac1{99\cdot100}$ ‖ Compute $\frac1{1\cdot2}+\frac1{2\cdot3}+\dots+\frac1{99\cdot100}$ ‖ \left(1-\frac12\right)+\left(\frac12-\frac13\right)+\dots+\left(\frac1{99}-\frac1{100}\right)=\frac{99}{100}
+GP: $b_1=2,\ q=3$. $S_5$? ‖ ГП: $b_1=2,\ q=3$. $S_5$? ‖ GP: $b_1=2,\ q=3$. $S_5$? ‖ S_5=2\cdot\frac{3^5-1}{3-1}=243-1=242
+# trig
+Toping: $\sin15^\circ$ ‖ Найдите $\sin15^\circ$ ‖ Find $\sin15^\circ$ ‖ \sin(45^\circ-30^\circ)=\frac{\sqrt2}2\cdot\frac{\sqrt3}2-\frac{\sqrt2}2\cdot\frac12=\frac{\sqrt6-\sqrt2}4
+Yeching: $2\sin^2x-\sin x-1=0$ ‖ Решите: $2\sin^2x-\sin x-1=0$ ‖ Solve $2\sin^2x-\sin x-1=0$ ‖ \begin{gathered}t=\sin x:\ 2t^2-t-1=0\Rightarrow t=1,\ t=-\tfrac12\\ x=\tfrac\pi2+2\pi k,\qquad x=(-1)^{k+1}\tfrac\pi6+\pi k\end{gathered}
+$3\sin x+4\cos x$ ning eng katta qiymati? ‖ Наибольшее значение $3\sin x+4\cos x$? ‖ Maximum of $3\sin x+4\cos x$? ‖ \sqrt{3^2+4^2}\,\sin(x+\varphi)\le5 ‖ Yordamchi burchak: javob darhol √(a²+b²). ‖ Вспомогательный угол: сразу √(a²+b²). ‖ Auxiliary angle: immediately √(a²+b²).
+Hisoblang: $\cos^2 15^\circ-\sin^2 15^\circ$ ‖ Вычислите: $\cos^2 15^\circ-\sin^2 15^\circ$ ‖ Compute $\cos^2 15^\circ-\sin^2 15^\circ$ ‖ \cos30^\circ=\frac{\sqrt3}{2}
+# plan
+Tomonlari 13, 14, 15 bo'lgan uchburchak: $S$, $r$, $R$? ‖ Треугольник со сторонами 13, 14, 15: $S$, $r$, $R$? ‖ Triangle with sides 13, 14, 15: find $S$, $r$, $R$ ‖ \begin{gathered}p=21,\quad S=\sqrt{21\cdot8\cdot7\cdot6}=84\\ r=\frac Sp=4,\qquad R=\frac{abc}{4S}=\frac{2730}{336}=\frac{65}{8}\end{gathered}
+$a=5,\ b=8,\ \angle C=60^\circ$. $c$? ‖ $a=5,\ b=8,\ \angle C=60^\circ$. Найдите $c$ ‖ $a=5,\ b=8,\ \angle C=60^\circ$. Find $c$ ‖ c^2=25+64-2\cdot5\cdot8\cdot\frac12=49\ \Rightarrow\ c=7
+To'g'ri burchakli uchburchak katetlari 6 va 8: gipotenuza, balandlik, $r$? ‖ Катеты 6 и 8: гипотенуза, высота, $r$? ‖ Legs 6 and 8: hypotenuse, altitude, $r$? ‖ c=10,\qquad h=\frac{ab}{c}=4.8,\qquad r=\frac{6+8-10}2=2
+Vatarlar $E$ da kesishadi: $AE=4,\ EB=6,\ CE=3$. $ED$? ‖ Хорды пересекаются в $E$: $AE=4,\ EB=6,\ CE=3$. $ED$? ‖ Chords meet at $E$: $AE=4,\ EB=6,\ CE=3$. Find $ED$ ‖ 4\cdot6=3\cdot ED\ \Rightarrow\ ED=8
+# stereo
+Kub qirrasi 2: diagonal va hajm? ‖ Ребро куба 2: диагональ и объём? ‖ Cube edge 2: diagonal and volume? ‖ d=2\sqrt3,\qquad V=8
+Konus: $R=3,\ h=4$. $l$, $V$, $S_{\text{lat}}$? ‖ Конус: $R=3,\ h=4$. $l$, $V$, $S_{\text{бок}}$? ‖ Cone: $R=3,\ h=4$. Find $l$, $V$, $S_{\text{lat}}$ ‖ l=\sqrt{9+16}=5,\qquad V=\frac13\pi\cdot9\cdot4=12\pi,\qquad S_{\text{lat}}=\pi\cdot3\cdot5=15\pi
+Shar silindrga ichki chizilgan. Hajmlar nisbati? ‖ Шар вписан в цилиндр. Отношение объёмов? ‖ A ball is inscribed in a cylinder. Ratio of volumes? ‖ \frac{\frac43\pi R^3}{\pi R^2\cdot2R}=\frac23
+# vektor
+$(1;2)$ nuqtadan $3x+4y-1=0$ gacha masofa? ‖ Расстояние от $(1;2)$ до $3x+4y-1=0$? ‖ Distance from $(1;2)$ to $3x+4y-1=0$? ‖ d=\frac{|3+8-1|}{\sqrt{9+16}}=\frac{10}{5}=2
+$\vec a=(1,2,2),\ \vec b=(2,-1,2)$ orasidagi burchak kosinusi? ‖ Косинус угла между $\vec a=(1,2,2),\ \vec b=(2,-1,2)$? ‖ Cosine of the angle between $\vec a=(1,2,2),\ \vec b=(2,-1,2)$? ‖ \cos\varphi=\frac{2-2+4}{3\cdot3}=\frac49
+Uchlari $(0,0),(4,0),(1,3)$ bo'lgan uchburchak yuzi? ‖ Площадь треугольника $(0,0),(4,0),(1,3)$? ‖ Area of triangle $(0,0),(4,0),(1,3)$? ‖ S=\frac12\left|0\cdot0-4\cdot0+4\cdot3-1\cdot0+1\cdot0-0\cdot3\right|=6
+Markaz va radius: $x^2+y^2-4x+6y-3=0$ ‖ Центр и радиус: $x^2+y^2-4x+6y-3=0$ ‖ Centre and radius of $x^2+y^2-4x+6y-3=0$ ‖ (x-2)^2+(y+3)^2=16\ \Rightarrow\ (2,-3),\ R=4
+# komb
+10 o'quvchidan 3 kishilik komissiya va (rais, o'rinbosar, kotib) necha usulda? ‖ Из 10 учеников: комиссия из 3 и (председатель, зам., секретарь) — сколькими способами? ‖ From 10 students: a 3-person committee, and (chair, deputy, secretary)? ‖ \binom{10}3=120,\qquad A_{10}^3=10\cdot9\cdot8=720 ‖ Lavozim bor — tartib muhim (A); yo'q — C. ‖ Есть должности — порядок важен (A); нет — C. ‖ Roles mean order matters (A); otherwise C.
+MATEMATIKA so'zidan nechta harf almashuvi bor? ‖ Сколько анаграмм у слова MATEMATIKA? ‖ How many arrangements of the letters MATEMATIKA? ‖ M^2A^3T^2EIK:\quad\frac{10!}{2!\,3!\,2!}=\frac{3628800}{24}=151200
+$x+y+z=10$ ning manfiy bo'lmagan butun yechimlari soni? ‖ Число целых неотрицательных решений $x+y+z=10$? ‖ Number of non-negative integer solutions of $x+y+z=10$? ‖ \binom{10+2}{2}=66 ‖ Yulduzlar va tayoqlar: 10 yulduz, 2 tayoq. ‖ Шары и перегородки: 10 шаров, 2 перегородки. ‖ Stars and bars: 10 stars, 2 bars.
+1..100 dan 2 ga yoki 3 ga bo'linadiganlar soni? ‖ Сколько чисел 1..100 делятся на 2 или на 3? ‖ How many of 1..100 are divisible by 2 or 3? ‖ 50+33-16=67
+# ehtimol
+Ikki zar: yig'indi 7 chiqish ehtimoli? ‖ Два кубика: вероятность суммы 7? ‖ Two dice: probability the sum is 7? ‖ \frac{6}{36}=\frac16
+3 tanga: kamida bitta gerb? ‖ 3 монеты: хотя бы один герб? ‖ 3 coins: at least one head? ‖ 1-\left(\frac12\right)^3=\frac78
+Kasallik 1%, test kasalni 99% topadi, sog'lomda 5% xato musbat. Musbat natijada kasal bo'lish ehtimoli? ‖ Болезнь у 1%, тест находит 99% больных, у здоровых 5% ложноположительных. P(болен | +)? ‖ Disease in 1%; test detects 99%, 5% false positives. P(ill | positive)? ‖ \frac{0.01\cdot0.99}{0.01\cdot0.99+0.99\cdot0.05}=\frac{0.0099}{0.0594}=\frac16\approx16.7\% ‖ Bayes: kasallik kam uchrasa, musbat test ham ko'pincha xato. ‖ Байес: при редкой болезни положительный тест часто ошибочен. ‖ Bayes: for a rare disease most positives are false.
+Mergan 5 marta otadi, $p=0.8$. Aynan 4 ta tegish ehtimoli? ‖ Стрелок стреляет 5 раз, $p=0.8$. Ровно 4 попадания? ‖ 5 shots, $p=0.8$. Exactly 4 hits? ‖ \binom54\,0.8^4\cdot0.2=5\cdot0.4096\cdot0.2=0.4096
+# limit
+$\lim_{x\to0}\dfrac{\sin5x}{3x}$ ‖ $\lim_{x\to0}\dfrac{\sin5x}{3x}$ ‖ $\lim_{x\to0}\dfrac{\sin5x}{3x}$ ‖ \frac{5x}{3x}\to\frac53
+$\lim_{x\to\infty}\left(1+\frac2x\right)^x$ ‖ $\lim_{x\to\infty}\left(1+\frac2x\right)^x$ ‖ $\lim_{x\to\infty}\left(1+\frac2x\right)^x$ ‖ \left[\left(1+\frac2x\right)^{x/2}\right]^2\to e^2
+$\lim_{x\to0}\dfrac{e^x-1-x}{x^2}$ ‖ $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}$ ‖ $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}$ ‖ e^x=1+x+\frac{x^2}2+o(x^2)\ \Rightarrow\ \frac12 ‖ Ekvivalent bilan bu yerda xato chiqadi; Teylor kerak. ‖ Эквивалентности здесь дают ошибку; нужен Тейлор. ‖ Simple equivalents fail here; use Taylor.
+$y=x^2e^x$ hosilasi ‖ Производная $y=x^2e^x$ ‖ Derivative of $y=x^2e^x$ ‖ y'=2xe^x+x^2e^x=(x^2+2x)e^x
+$y=x^3$ ga $x_0=1$ nuqtadagi urinma ‖ Касательная к $y=x^3$ в $x_0=1$ ‖ Tangent to $y=x^3$ at $x_0=1$ ‖ y=1+3(x-1)=3x-2
+# integral
+$\int_0^1(3x^2+2x)\,dx$ ‖ $\int_0^1(3x^2+2x)\,dx$ ‖ $\int_0^1(3x^2+2x)\,dx$ ‖ \left[x^3+x^2\right]_0^1=2
+$\int xe^x\,dx$ ‖ $\int xe^x\,dx$ ‖ $\int xe^x\,dx$ ‖ u=x,\ dv=e^xdx:\quad xe^x-\int e^xdx=(x-1)e^x+C
+$\int_0^{\pi/2}\dfrac{\sin x}{\sin x+\cos x}\,dx$ ‖ $\int_0^{\pi/2}\dfrac{\sin x}{\sin x+\cos x}\,dx$ ‖ $\int_0^{\pi/2}\dfrac{\sin x}{\sin x+\cos x}\,dx$ ‖ \begin{gathered}x\to\tfrac\pi2-x:\ I=\int_0^{\pi/2}\frac{\cos x}{\cos x+\sin x}dx\\ 2I=\int_0^{\pi/2}1\,dx=\frac\pi2\ \Rightarrow\ I=\frac\pi4\end{gathered} ‖ Qirol xossasi: boshlang'ich funksiya kerak emas. ‖ «Королевское» свойство: первообразная не нужна. ‖ King's property: no antiderivative needed.
+$y=x$ va $y=x^2$ orasidagi yuz ‖ Площадь между $y=x$ и $y=x^2$ ‖ Area between $y=x$ and $y=x^2$ ‖ \int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16
+# diff
+$y'=2xy,\ y(0)=1$ ‖ $y'=2xy,\ y(0)=1$ ‖ $y'=2xy,\ y(0)=1$ ‖ \frac{dy}y=2x\,dx\Rightarrow\ln|y|=x^2+C\Rightarrow y=e^{x^2}
+$y''-5y'+6y=0$ ‖ $y''-5y'+6y=0$ ‖ $y''-5y'+6y=0$ ‖ r^2-5r+6=0\Rightarrow r=2,3:\quad y=C_1e^{2x}+C_2e^{3x}
+$y'+y=x$ ‖ $y'+y=x$ ‖ $y'+y=x$ ‖ (ye^x)'=xe^x\Rightarrow ye^x=(x-1)e^x+C\Rightarrow y=x-1+Ce^{-x}
+# chiziqli
+$A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$: $\det A$ va $A^{-1}$ ‖ $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$: $\det A$ и $A^{-1}$ ‖ $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$: $\det A$ and $A^{-1}$ ‖ \det A=6-5=1,\qquad A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}
+$\begin{pmatrix}2&1\\1&2\end{pmatrix}$ xos qiymatlari ‖ Собственные значения $\begin{pmatrix}2&1\\1&2\end{pmatrix}$ ‖ Eigenvalues of $\begin{pmatrix}2&1\\1&2\end{pmatrix}$ ‖ (2-\lambda)^2-1=0\Rightarrow\lambda_1=1,\ \lambda_2=3 ‖ Tekshiruv: yig'indi = iz = 4, ko'paytma = det = 3. ‖ Проверка: сумма = след = 4, произведение = det = 3. ‖ Check: sum = trace = 4, product = det = 3.
+Kramer: $2x+3y=8,\ x-y=-1$ ‖ Крамер: $2x+3y=8,\ x-y=-1$ ‖ Cramer: $2x+3y=8,\ x-y=-1$ ‖ \Delta=-5,\ \Delta_x=-5,\ \Delta_y=-10\ \Rightarrow\ x=1,\ y=2
+# kompleks
+$(1+i)^8$ ‖ $(1+i)^8$ ‖ $(1+i)^8$ ‖ \left(\sqrt2e^{i\pi/4}\right)^8=16e^{2\pi i}=16
+$\dfrac{3+4i}{1-2i}$ ‖ $\dfrac{3+4i}{1-2i}$ ‖ $\dfrac{3+4i}{1-2i}$ ‖ \frac{(3+4i)(1+2i)}{1+4}=\frac{-5+10i}{5}=-1+2i
+$z^3=1$ ning barcha ildizlari ‖ Все корни $z^3=1$ ‖ All roots of $z^3=1$ ‖ z=e^{2\pi ik/3}:\quad 1,\ -\frac12\pm\frac{\sqrt3}2i
+# sonlar
+$7^{2026}$ oxirgi raqami? ‖ Последняя цифра $7^{2026}$? ‖ Last digit of $7^{2026}$? ‖ 7,9,3,1\ (T=4),\quad 2026\equiv2\pmod4\Rightarrow9
+$100!$ oxirida nechta nol? ‖ Сколько нулей в конце $100!$? ‖ Trailing zeros of $100!$? ‖ \left\lfloor\frac{100}5\right\rfloor+\left\lfloor\frac{100}{25}\right\rfloor=20+4=24
+$2^{100}\bmod13$ ‖ $2^{100}\bmod13$ ‖ $2^{100}\bmod13$ ‖ 2^{12}\equiv1,\ 100=12\cdot8+4\Rightarrow2^4=16\equiv3
+$x^2+y^2=4n+3$ butun sonlarda yechimsizligini isbotlang ‖ Докажите: $x^2+y^2=4n+3$ не имеет решений в целых ‖ Prove $x^2+y^2=4n+3$ has no integer solutions ‖ x^2,y^2\equiv0,1\pmod4\Rightarrow x^2+y^2\bmod4\in\{0,1,2\} ‖ Modul bo'yicha kvadratlar — eng tez dalil. ‖ Квадраты по модулю — самый быстрый аргумент. ‖ Squares mod 4 — the fastest argument.
+$x\equiv2\pmod3,\ x\equiv3\pmod5$ ‖ $x\equiv2\pmod3,\ x\equiv3\pmod5$ ‖ $x\equiv2\pmod3,\ x\equiv3\pmod5$ ‖ 3,8,13:\ 8\equiv2\pmod3\Rightarrow x\equiv8\pmod{15}
+# tengsiz
+$a,b>0,\ a+b=2$. $ab$ ning eng katta qiymati? ‖ $a,b>0,\ a+b=2$. Наибольшее $ab$? ‖ $a,b>0,\ a+b=2$. Maximum of $ab$? ‖ \sqrt{ab}\le\frac{a+b}2=1\Rightarrow ab\le1\ (a=b=1)
+$x>0$ da $x+\frac1x$ ning eng kichik qiymati? ‖ Наименьшее $x+\frac1x$ при $x>0$? ‖ Minimum of $x+\frac1x$ for $x>0$? ‖ x+\frac1x\ge2\sqrt{x\cdot\frac1x}=2\quad(x=1)
+$a+b+c=1$, musbat. $\frac1a+\frac1b+\frac1c$ minimumi? ‖ $a+b+c=1$, положительные. Минимум $\frac1a+\frac1b+\frac1c$? ‖ $a+b+c=1$, positive. Minimum of $\frac1a+\frac1b+\frac1c$? ‖ \frac{1^2}a+\frac{1^2}b+\frac{1^2}c\ge\frac{(1+1+1)^2}{a+b+c}=9 ‖ Titu (Engel) formasi. ‖ Форма Энгеля (Титу). ‖ Engel (Titu) form.
+Isbotlang: $a^2+b^2+c^2\ge ab+bc+ca$ ‖ Докажите: $a^2+b^2+c^2\ge ab+bc+ca$ ‖ Prove $a^2+b^2+c^2\ge ab+bc+ca$ ‖ 2\left(a^2+b^2+c^2-ab-bc-ca\right)=(a-b)^2+(b-c)^2+(c-a)^2\ge0
+# polinom
+$x^{101}$ ni $x^2-1$ ga bo'lgandagi qoldiq ‖ Остаток от деления $x^{101}$ на $x^2-1$ ‖ Remainder of $x^{101}$ divided by $x^2-1$ ‖ \begin{gathered}r=ax+b:\ a+b=1^{101}=1,\ -a+b=(-1)^{101}=-1\\ a=1,\ b=0\Rightarrow r=x\end{gathered} ‖ Bo'luvchining ildizlarini qo'ying (Bezu). ‖ Подставьте корни делителя (Безу). ‖ Plug in the divisor's roots (remainder theorem).
+$f(x)+2f(1-x)=x^2$ ni yeching ‖ Решите $f(x)+2f(1-x)=x^2$ ‖ Solve $f(x)+2f(1-x)=x^2$ ‖ \begin{gathered}x\to1-x:\ f(1-x)+2f(x)=(1-x)^2\\ 3f(x)=2(1-x)^2-x^2\Rightarrow f(x)=\frac{x^2-4x+2}{3}\end{gathered}
+$a_0=0,\ a_1=1,\ a_{n+2}=5a_{n+1}-6a_n$ ‖ $a_0=0,\ a_1=1,\ a_{n+2}=5a_{n+1}-6a_n$ ‖ $a_0=0,\ a_1=1,\ a_{n+2}=5a_{n+1}-6a_n$ ‖ r^2=5r-6\Rightarrow r=2,3;\quad a_n=3^n-2^n
+$x^3-2x^2+3x-5$ ildizlari kvadratlari yig'indisi ‖ Сумма квадратов корней $x^3-2x^2+3x-5$ ‖ Sum of squares of the roots of $x^3-2x^2+3x-5$ ‖ e_1=2,\ e_2=3:\quad p_2=e_1^2-2e_2=-2 ‖ Manfiy chiqdi ⇒ ildizlarning ba'zilari kompleks. ‖ Отрицательно ⇒ есть комплексные корни. ‖ Negative ⇒ some roots are complex.
+# olgeom
+Medianalar bir nuqtada kesishishini isbotlang ‖ Докажите, что медианы пересекаются в одной точке ‖ Prove the medians are concurrent ‖ \frac{AF}{FB}\cdot\frac{BD}{DC}\cdot\frac{CE}{EA}=1\cdot1\cdot1=1 ‖ Cheva teoremasi bir qatorda. ‖ Теорема Чевы — в одну строку. ‖ Ceva in one line.
+$ABC$ muntazam, $P$ — $BC$ yoyida. Isbotlang: $PA=PB+PC$ ‖ $ABC$ правильный, $P$ на дуге $BC$. Докажите $PA=PB+PC$ ‖ $ABC$ equilateral, $P$ on arc $BC$. Prove $PA=PB+PC$ ‖ PA\cdot a=PB\cdot a+PC\cdot a\ \Rightarrow\ PA=PB+PC ‖ ABPC to'rtburchakka Ptolemey. ‖ Птолемей для ABPC. ‖ Ptolemy on ABPC.
+$R=5,\ r=2$. $OI$? ‖ $R=5,\ r=2$. $OI$? ‖ $R=5,\ r=2$. Find $OI$ ‖ OI^2=25-2\cdot5\cdot2=5\Rightarrow OI=\sqrt5
+Tomonlar $a=8,\ b=7,\ c=5$: $m_a$? ‖ Стороны $a=8,\ b=7,\ c=5$: $m_a$? ‖ Sides $a=8,\ b=7,\ c=5$: find $m_a$ ‖ m_a=\frac12\sqrt{98+50-64}=\frac12\sqrt{84}=\sqrt{21}
+# graf
+7 kishi har biri aynan 3 kishi bilan qo'l siqishishi mumkinmi? ‖ Могут ли 7 человек пожать руки ровно трём каждый? ‖ Can 7 people each shake exactly 3 hands? ‖ \sum\deg=7\cdot3=21\ \text{odd}\ne2E ‖ Darajalar yig'indisi doim juft — mumkin emas. ‖ Сумма степеней всегда чётна — невозможно. ‖ The degree sum is always even — impossible.
+$K_5$ planar emasligini isbotlang ‖ Докажите, что $K_5$ не планарен ‖ Prove $K_5$ is not planar ‖ E=10>3\cdot5-6=9
+10 uchli uchburchaksiz grafda eng ko'p qirra? ‖ Максимум рёбер в графе на 10 вершинах без треугольников? ‖ Max edges of a triangle-free graph on 10 vertices? ‖ \left\lfloor\frac{100}4\right\rfloor=25\quad(K_{5,5})
+</script>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script>
+{
+const UI={
+uz:{t1:'Matematika <b>formulalari</b>',t2:'Noldan xalqaro olimpiada darajasigacha: maktab, oliy matematika va olimpiada usullari bir joyda.',q:'Formula yoki mavzu qidiring…',lv:['Asos','Maktab','Oliy','Olimpiada'],cp:'LaTeX nusxalandi',cf:'Nusxalab bo‘lmadi',em:'Hech narsa topilmadi. Boshqa so‘z yoki darajani tanlang.',n:'ta formula',v:['Hammasi','Nazariya','Formulalar','Misollar','Test'],th:'Nazariya',qz:'Test savollari',set:'Ko‘rinish',tht:'Rang mavzusi',thm:['Avto','Yorug‘','Tungi','Sepiya','Kontrast'],fst:'Shrift o‘lchami',lyt:'Joylashuv',ly:['Oddiy','Ixcham','Fokus'],ext:'Yechimlar',exo:['Yopiq','Hammasi ochiq'],rst:'Test natijalarini tozalash',sc:'Test',again:'Qayta yechish',ok:'To‘g‘ri!',bad:'Noto‘g‘ri — to‘g‘ri javob belgilandi.',ex:'Misollar va yechimlar',sh:'Yechimni ko‘rsatish',ft:'Formulani bossangiz LaTeX kodi nusxalanadi. Qidiruv uchun / tugmasi. Formulalar KaTeX bilan chiziladi (internetsiz ham ishlaydi).'},
+ru:{t1:'Математические <b>формулы</b>',t2:'От нуля до уровня международных олимпиад: школа, высшая математика и олимпиадные приёмы в одном месте.',q:'Найти формулу или тему…',lv:['Основы','Школа','ВУЗ','Олимпиада'],cp:'LaTeX скопирован',cf:'Не удалось скопировать',em:'Ничего не найдено. Попробуйте другое слово или уровень.',n:'формул',v:['Всё','Теория','Формулы','Примеры','Тест'],th:'Теория',qz:'Тестовые вопросы',set:'Вид',tht:'Цветовая тема',thm:['Авто','Светлая','Тёмная','Сепия','Контраст'],fst:'Размер шрифта',lyt:'Раскладка',ly:['Обычная','Компактная','Фокус'],ext:'Решения',exo:['Свёрнуты','Все открыты'],rst:'Сбросить результаты теста',sc:'Тест',again:'Пройти заново',ok:'Верно!',bad:'Неверно — правильный ответ отмечен.',ex:'Примеры с решениями',sh:'Показать решение',ft:'Нажмите на формулу — скопируется код LaTeX. Клавиша / — поиск. Формулы отрисовывает KaTeX через интернет.'},
+en:{t1:'Mathematics <b>formulas</b>',t2:'From zero to international olympiad level: school maths, university maths and olympiad techniques in one place.',q:'Search a formula or topic…',lv:['Basics','School','University','Olympiad'],cp:'LaTeX copied',cf:'Could not copy',em:'Nothing found. Try another word or level.',n:'formulas',v:['All','Theory','Formulas','Examples','Quiz'],th:'Theory',qz:'Quiz questions',set:'View',tht:'Colour theme',thm:['Auto','Light','Dark','Sepia','Contrast'],fst:'Font size',lyt:'Layout',ly:['Normal','Compact','Focus'],ext:'Solutions',exo:['Collapsed','All open'],rst:'Reset quiz results',sc:'Quiz',again:'Retry',ok:'Correct!',bad:'Wrong — the right answer is marked.',ex:'Worked examples',sh:'Show solution',ft:'Click a formula to copy its LaTeX. Press / to search. Formulas are typeset by KaTeX over the internet.'}};
+const LANGS=['uz','ru','en'];
+const W=Object.fromEntries(`lat|yon|бок
+or|yoki|или
+total|umumiy|общ
+sym|sym|sym
+rad|rad|рад
+old|eski|старое
+odd|toq|нечёт.
+base|asos|осн
+(odd)|(toq)|(нечётная)
+(even)|(juft)|(чётная)
+(cyclic)|(ichki chizilgan)|(вписанный)
+up|yuqoriga|вверх
+triangle-free|uchburchaksiz|без треугольников
+tetra|tetr|тетр
+strictly decreases|qat'iy kamayadi|строго убывает
+stretch|cho'zish|растяжение
+state|holat|состояние
+same order|bir xil tartib|одинаковый порядок
+roots|ildiz|корня
+right|o'ngga|вправо
+reverse order|teskari tartib|обратный порядок
+process stops|jarayon to'xtaydi|процесс конечен
+perfect matching of |to'liq moslik: |совершенное паросочетание
+par|par|пар
+otherwise|aks holda|иначе
+of|dan|от
+none in |ildiz yo'q: |нет корней в
+new|yangi|новое
+most frequent|eng ko'p uchraydigan|наиболее частое
+monotone/continuous/bounded|monoton/uzluksiz/chegaralangan|монотонна/непрерывна/ограничена
+mode|moda|мода
+midpoint of |o'rtasi: |середина
+median|mediana|медиана
+lengths|uzunliklar|длины
+last |oxirgi |последние
+labelled trees|belgilangan daraxt|помеченных деревьев
+items|narsa|предметов
+inscribed|ichki chizilgan|вписанный
+indep.|bog'liqsiz|независ.
+in rad|radianda|в радианах
+in general|umuman|в общем случае
+favourable|qulay|благоприятные
+even|juft|чётн.
+equality iff all equal|tenglik ⇔ hammasi teng|равенство ⇔ все равны
+directrix|direktrisa|директриса
+digit sum|raqamlar yig'indisi|сумма цифр
+diameter|diametr|диаметр
+diagonals|diagonallar|диагонали
+convex|qavariq|выпуклая
+converges|yaqinlashadi|сходится
+const|const|const
+connected and all degrees even|bog'liq va barcha darajalar juft|связный и все степени чётны
+concurrent|bir nuqtada|пересекаются в точке
+collinear|bir to'g'ri chiziqda|на одной прямой
+boxes|quti|ящиков
+box with|qutida|ящик, где
+avg|o'rt|ср
+asymptotes|asimptotalar|асимптоты
+areas|yuzlar|площади
+arc|yoy|дуга
+any order|ixtiyoriy tartib|любой порядок
+alternating sum|ishorali yig'indi|знакочеред. сумма
+all|barcha|все
+Euler circuit exists|Eyler sikli bor|есть эйлеров цикл
+Cayley: |Keli: |Кэли:
+-free|-siz|-free
+(with repeats)|(takrorli)|(с повторениями)
+(volumes)|(hajmlar)|(объёмы)
+(unique)|(yagona)|(единственно)
+(signed: |(ishorali: |(со знаком:
+(signed)|(ishorali)|(со знаком)
+(regular)|(muntazam)|(правильная)
+(odd |(toq |(нечётное
+(lengths)|(uzunliklar)|(длины)
+(areas)|(yuzlar)|(площади)
+ digits| raqam| цифр
+odd|toq|нечётно`.split('\n').map(r=>{const[en,uz,ru]=r.split('|');return[en,{en,uz,ru}]}));
+const loc=(s,l)=>s.replace(/\\text\{([^}]*)\}/g,(m,k)=>W[k]?'\\text{'+W[k][l]+'}':m);
+let lang='uz';try{const s=localStorage.getItem('mf-lang');if(LANGS.includes(s))lang=s}catch(e){}
+const on=new Set([1,2,3,4]);
+const $=id=>document.getElementById(id);
+const secs=[];
+for(const line of $('data').textContent.split('\n')){
+  const t=line.trim();if(!t)continue;
+  const p=t.replace(/^#\s*/,'').split('‖').map(x=>x.trim());
+  if(t[0]==='#')secs.push({id:p[0],lvl:+p[1],n:{uz:p[2],ru:p[3],en:p[4]},items:[]});
+  else secs[secs.length-1].items.push({n:{uz:p[0],ru:p[1],en:p[2]},tex:p[3],note:p[4]?{uz:p[4],ru:p[5],en:p[6]}:null});
+}
+const exm={};let cur=null;
+for(const line of $('ex').textContent.split('\n')){const t=line.trim();if(!t)continue;
+  if(t[0]==='#'){cur=exm[t.slice(1).trim()]=[];continue}
+  const p=t.split('‖').map(x=>x.trim());cur.push({q:{uz:p[0],ru:p[1],en:p[2]},sol:p[3],note:p[4]?{uz:p[4],ru:p[5],en:p[6]}:null})}
+const inl=(el,s)=>{el.replaceChildren();s.split('$').forEach((part,i)=>{if(!part)return;
+  if(i%2&&window.katex){const sp=document.createElement('span');try{katex.render(part,sp,{throwOnError:false})}catch(e){sp.textContent=part}el.append(sp)}
+  else el.append(i%2?part:part)})};
+const split=s=>{const out=[];let d=0,env=0,last=0;
+  for(let i=0;i<s.length;i++){const c=s[i];
+    if(c==='\\'){if(s.startsWith('\\begin',i))env++;else if(s.startsWith('\\end',i))env--;
+      const m=!d&&!env&&/^\\q?quad/.exec(s.slice(i));
+      if(m){let a=i;if(s[a-1]===','||s[a-1]===';')a--;const p=s.slice(last,a).trim();if(p)out.push(p);i+=m[0].length-1;last=i+1;continue}
+      i++;continue}
+    if(c==='{')d++;else if(c==='}')d--;}
+  const p=s.slice(last).trim();if(p)out.push(p);return out};
+const tex=(el,s)=>{if(window.katex){try{
+  {el.replaceChildren();for(const p of split(s)){const k=document.createElement('div');katex.render(p,k,{displayMode:true,throwOnError:false});el.append(k)}}
+  return}catch(e){}}const c=document.createElement('code');c.textContent=s;el.replaceChildren(c)};
+const blk=id=>{const o={};let c=null;for(const line of $(id).textContent.split('\n')){const t=line.trim();if(!t)continue;if(t[0]==='#'){c=o[t.slice(1).trim()]=[];continue}c.push(t.split('‖').map(x=>x.trim()))}return o};
+const thm=blk('th'),qzm=blk('qz');
+let QS={};try{QS=JSON.parse(localStorage.getItem('mf-qz')||'{}')}catch(e){}
+const saveQS=()=>{try{localStorage.setItem('mf-qz',JSON.stringify(QS))}catch(e){}};
+const host=$('secs'),toc=$('toc');
+for(const s of secs){
+  const sec=document.createElement('section');sec.id=s.id;sec.style.setProperty('--c',`var(--l${s.lvl})`);
+  const sh=document.createElement('div');sh.className='sh';
+  s.h=document.createElement('h2');s.tag=document.createElement('span');s.tag.className='tag';s.cnt=document.createElement('span');s.cnt.className='cnt';
+  sh.append(s.h,s.tag,s.cnt);
+  const g=document.createElement('div');g.className='grid';
+  for(const it of s.items){
+    const b=document.createElement('button');b.type='button';b.className='card';
+    it.nm=document.createElement('div');it.nm.className='nm';
+    const f=document.createElement('div');f.className='f';it.f=f;it.loc=it.tex.includes('\\text{');it.cur=loc(it.tex,lang);tex(f,it.cur);
+    b.append(it.nm,f);
+    if(it.note){it.nt=document.createElement('div');it.nt.className='nt';b.append(it.nt)}
+    b.addEventListener('click',()=>copy(it.cur));
+    it.el=b;it.hay=(it.n.uz+' '+it.n.ru+' '+it.n.en+' '+s.n.uz+' '+s.n.ru+' '+s.n.en+' '+it.tex).toLowerCase();
+    g.append(b);
+  }
+  const T=(thm[s.id]||[])[0];if(T){s.th={uz:T[0],ru:T[1],en:T[2]};const b=document.createElement('div');b.className='th';s.thh=document.createElement('h3');s.thp=document.createElement('div');b.append(s.thh,s.thp);sec.append(sh,b);s.thHay=(T.join(' ')).toLowerCase()}else sec.append(sh);
+  sec.append(g);
+  s.ex=(exm[s.id]||[]);if(s.ex.length){const box=document.createElement('div');box.className='ex';s.exh=document.createElement('h3');box.append(s.exh);
+    s.ex.forEach((e,i)=>{const d=document.createElement('details');const pb=document.createElement('div');pb.className='pb';
+      const no=document.createElement('span');no.className='no';no.textContent=(i+1)+'.';e.qt=document.createElement('div');pb.append(no,e.qt);
+      const sm=document.createElement('summary');e.sm=document.createElement('div');e.sm.className='hint';sm.append(pb,e.sm);
+      const so=document.createElement('div');so.className='sol';e.so=so;
+      d.append(sm,so);if(e.note){e.nt=document.createElement('div');e.nt.className='nt';d.append(e.nt)}
+      e.el=d;e.hay=(e.q.uz+' '+e.q.ru+' '+e.q.en+' '+e.sol+' '+(e.note?e.note.uz+' '+e.note.ru+' '+e.note.en+' ':'')+s.n.uz+' '+s.n.ru+' '+s.n.en).toLowerCase();box.append(d)});
+    sec.append(box)}
+  s.qs=(qzm[s.id]||[]).map((p,i)=>({key:s.id+i,q:{uz:p[0],ru:p[1],en:p[2]},o:p[3].split('¦').map(x=>x.trim()),a:+p[4]}));
+  if(s.qs.length){const box=document.createElement('div');box.className='qz';const hd=document.createElement('div');hd.className='qh';
+    s.qzh=document.createElement('h3');s.qzs=document.createElement('span');s.qzs.className='sc';s.qzr=document.createElement('button');s.qzr.type='button';
+    s.qzr.addEventListener('click',()=>{for(const q of s.qs)delete QS[q.key];saveQS();for(const q of s.qs)paintQ(q);score()});
+    hd.append(s.qzh,s.qzs,s.qzr);box.append(hd);
+    s.qs.forEach((q,i)=>{const d=document.createElement('div');d.className='qq';const pb=document.createElement('div');pb.className='pb';const no=document.createElement('span');no.className='no';no.textContent=(i+1)+'.';q.qt=document.createElement('div');pb.append(no,q.qt);
+      const ops=document.createElement('div');ops.className='ops';q.btn=q.o.map((o,j)=>{const b=document.createElement('button');b.type='button';const L=document.createElement('i');L.textContent='ABCD'[j];const v=document.createElement('span');inl(v,o);b.append(L,v);
+        b.addEventListener('click',()=>{if(QS[q.key]!==undefined)return;QS[q.key]=j;saveQS();paintQ(q);score();toast(j===q.a?UI[lang].ok:UI[lang].bad)});ops.append(b);return b});
+      d.append(pb,ops);box.append(d);q.el=d;q.hay=(q.q.uz+' '+q.q.ru+' '+q.q.en+' '+q.o.join(' ')).toLowerCase();paintQ(q)});
+    sec.append(box)}
+  host.append(sec);s.el=sec;
+  s.a=document.createElement('a');s.a.href='#'+s.id;s.a.style.setProperty('--c',`var(--l${s.lvl})`);toc.append(s.a);
+}
+const lvBox=$('lv');
+const lvBtns=[1,2,3,4].map(l=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',`var(--l${l})`);b.setAttribute('aria-pressed','true');
+  b.addEventListener('click',()=>{on.has(l)?on.delete(l):on.add(l);if(!on.size)[1,2,3,4].forEach(x=>on.add(x));filter()});lvBox.append(b);return b});
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1400)}
+function copy(s){try{navigator.clipboard.writeText(s).then(()=>toast(UI[lang].cp),()=>toast(UI[lang].cf))}catch(e){toast(UI[lang].cf)}}
+function paintQ(q){const c=QS[q.key];q.btn.forEach((b,j)=>{b.disabled=c!==undefined;b.classList.toggle('ok',c!==undefined&&j===q.a);b.classList.toggle('no',c!==undefined&&j===c&&c!==q.a)})}
+function score(){let ok=0,done=0,all=0;for(const s of secs){let so=0,sd=0;for(const q of s.qs){all++;if(QS[q.key]!==undefined){sd++;done++;if(QS[q.key]===q.a){so++;ok++}}}if(s.qzs)s.qzs.textContent=so+' / '+s.qs.length+(sd===s.qs.length?' ✓':'')}
+  $('score').innerHTML='';$('score').append(UI[lang].sc+': ');const b=document.createElement('b');b.textContent=ok;$('score').append(b,' / '+all+(done?'  ('+Math.round(100*ok/done)+'%)':''))}
+function setLang(l){
+  lang=l;const u=UI[l];document.documentElement.lang=l;try{localStorage.setItem('mf-lang',l)}catch(e){}
+  $('t1').innerHTML=u.t1;$('t2').textContent=u.t2;$('q').placeholder=u.q;$('empty').textContent=u.em;$('foot').textContent=u.ft;
+  document.title=$('t1').textContent;
+  for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===l);
+  lvBtns.forEach((b,i)=>{b.innerHTML='<i></i>';b.append(u.lv[i])});
+  for(const s of secs){s.h.textContent=s.n[l];s.tag.innerHTML='<i></i>';s.tag.append(u.lv[s.lvl-1]);
+    if(s.thh){s.thh.textContent=u.th;inl(s.thp,s.th[l])}
+    if(s.qzh){s.qzh.textContent=u.qz;s.qzr.textContent=u.again;for(const q of s.qs)inl(q.qt,q.q[l])}
+    if(s.exh){s.exh.textContent=u.ex;for(const e of s.ex){inl(e.qt,loc(e.q[l],l));e.sm.textContent=u.sh;const c=loc(e.sol,l);if(c!==e.cur){e.cur=c;tex(e.so,c)}if(e.nt)e.nt.textContent=e.note[l]}}
+    for(const it of s.items){it.nm.textContent=it.n[l];if(it.nt)it.nt.textContent=it.note[l];
+      if(it.loc){const c=loc(it.tex,l);if(c!==it.cur){it.cur=c;tex(it.f,c)}}}}
+  filter();
+}
+function filter(){
+  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);let total=0;const qw=h=>q.every(w=>h.includes(w));
+  lvBtns.forEach((b,i)=>b.setAttribute('aria-pressed',on.has(i+1)));
+  for(const s of secs){let n=0;
+    const lvOk=on.has(s.lvl);
+    for(const it of s.items){const v=lvOk&&q.every(w=>it.hay.includes(w));it.el.hidden=!v;if(v)n++}
+    let m=0;for(const e of s.ex){const v=lvOk&&q.every(w=>e.hay.includes(w));e.el.hidden=!v;if(v)m++}
+    if(s.exh)s.exh.parentElement.hidden=!m;
+    let z=0;for(const q of s.qs){const v=lvOk&&qw(q.hay);q.el.hidden=!v;if(v)z++}
+    if(s.qzh)s.qzh.parentElement.parentElement.hidden=!z;
+    const tv=lvOk&&!!s.thHay&&qw(s.thHay);if(s.thh)s.thh.parentElement.hidden=!tv;
+    s.el.hidden=!(n+m+z+(tv?1:0));total+=n+m+z;
+    s.cnt.textContent=n+' '+UI[lang].n;
+    s.a.innerHTML='';s.a.append(s.n[lang]);const sp=document.createElement('span');sp.textContent=n;s.a.append(sp);s.a.classList.toggle('off',s.el.hidden);
+  }
+  $('empty').style.display=total?'none':'block';
+  if(typeof fit==='function')fit();
+}
+$('q').addEventListener('input',filter);
+for(const b of $('lang').children)b.addEventListener('click',()=>setLang(b.dataset.l));
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}if(e.key==='Escape'&&document.activeElement===$('q')){$('q').value='';filter()}});
+tex($('hero'),$('hero').textContent);
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const s of secs)s.a.classList.toggle('on',s.el===e.target);
+  const a=secs.find(s=>s.el===e.target)?.a;if(a&&getComputedStyle(toc).display==='flex')a.scrollIntoView({block:'nearest',inline:'center'})}},{rootMargin:'-30% 0px -65% 0px'});
+secs.forEach(s=>spy.observe(s.el));
+const bh=new ResizeObserver(()=>document.documentElement.style.setProperty('--bh',$('bar').offsetHeight+'px'));bh.observe($('bar'));
+function fit(){const all=secs.flatMap(s=>s.items);all.forEach(it=>it.el.classList.remove('wide'));
+  const w=all.filter(it=>!it.el.hidden&&[...it.f.children].some(k=>k.scrollWidth>k.clientWidth+2));w.forEach(it=>it.el.classList.add('wide'))}
+let lastW=0;const fitRO=new ResizeObserver(()=>{const w=host.clientWidth;if(w!==lastW){lastW=w;fit()}});fitRO.observe(host);
+let SET={t:'auto',z:'1',y:'normal',e:'closed',v:'all'};try{Object.assign(SET,JSON.parse(localStorage.getItem('mf-set')||'{}'))}catch(e){}
+function applySet(){const r=document.documentElement;if(SET.t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',SET.t);
+  r.style.setProperty('--z',SET.z);document.body.classList.toggle('compact',SET.y==='compact');document.body.classList.toggle('focus',SET.y==='focus');document.body.dataset.view=SET.v;
+  document.querySelectorAll('.ex details').forEach(d=>d.open=SET.e==='open');
+  for(const[id,k,a]of[['theme','t','data-t'],['fs','z','data-z'],['ly','y','data-y'],['exo','e','data-e'],['view','v','data-v']])for(const b of $(id).children)b.setAttribute('aria-pressed',b.getAttribute(a)===SET[k]);
+  try{localStorage.setItem('mf-set',JSON.stringify(SET))}catch(e){}if(typeof fit==='function')requestAnimationFrame(fit)}
+for(const[id,k,a]of[['theme','t','data-t'],['fs','z','data-z'],['ly','y','data-y'],['exo','e','data-e'],['view','v','data-v']])for(const b of $(id).children)b.addEventListener('click',()=>{SET[k]=b.getAttribute(a);applySet()});
+$('rst').addEventListener('click',()=>{QS={};saveQS();for(const s of secs)for(const q of s.qs)paintQ(q);score()});
+document.addEventListener('click',e=>{const d=$('set');if(d.open&&!d.contains(e.target))d.open=false});
+const _setLang=setLang;setLang=function(l){_setLang(l);const u=UI[l];
+  [...$('view').children].forEach((b,i)=>b.textContent=u.v[i]);[...$('theme').children].forEach((b,i)=>b.textContent=u.thm[i]);
+  [...$('ly').children].forEach((b,i)=>b.textContent=u.ly[i]);[...$('exo').children].forEach((b,i)=>b.textContent=u.exo[i]);
+  $('setT').textContent=u.set;$('thT').textContent=u.tht;$('fsT').textContent=u.fst;$('lyT').textContent=u.lyt;$('exT').textContent=u.ext;$('rst').textContent=u.rst;score()};
+setLang(lang);applySet();
+requestAnimationFrame(()=>{if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}});
+}
+</script>
+<a href="../" id="portalHome" aria-label="Bosh sahifa" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#17191e;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);opacity:.88">&#8962; Bosh sahifa</a>
+</body>
+</html>

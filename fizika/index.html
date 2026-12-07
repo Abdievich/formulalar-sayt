@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fizika formulalari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+/* VOICE: calm, exact, like a well-made reference card - nothing shouts, formulas lead.
+   IDEA: a printed formula handbook with thumb-index tabs, set on graph paper.
+   PICTURE: the handbook itself - cards of typeset formulas, a graph-paper band behind the title.
+   COLOUR and TYPE: white paper, graphite ink, one teacher's-red accent; Manrope titles, Inter text, KaTeX math.
+   LAYOUT: sticky index column on wide screens, scrolling tab row on narrow; card grid per chapter. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#17191e,#e8e9ed);--mut:light-dark(#5d6270,#9aa0ad);
+--line:light-dark(#e3e6ec,#262a32);--card:light-dark(#ffffff,#171a20);--grid:light-dark(#e9eefb,#1b2130);--red:light-dark(#d1263a,#ff5c6e);
+--soft:light-dark(#f5f6f9,#1c2027);--l1:light-dark(#1f8a5b,#4fd197);--l2:light-dark(#1f5fd1,#7aa7ff);--l3:light-dark(#8a4bd1,#bb92ff);--l4:light-dark(#d1263a,#ff5c6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:150px}
+h1,h2{font-family:Manrope,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.top{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-bottom:1px solid var(--line);padding:clamp(22px,3.5vw,44px) max(5vw,16px) 18px}
+.head{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.02em}
+h1 b{color:var(--red)}
+.sub{color:var(--mut);margin:10px 0 0;max-width:60ch}
+.hero{font-size:clamp(18px,2.4vw,26px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ctl{max-width:1240px;margin:auto;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.q{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px}
+.q input{flex:1;border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;outline:none;min-height:42px}
+.q:focus-within{border-color:var(--red)}
+kbd{font:12px Inter;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button,.lv button{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--card);border:0;min-height:44px;padding:0 14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lv{display:flex;flex-wrap:wrap;gap:6px}
+.lv button{border:1px solid var(--line);border-radius:999px;display:flex;gap:7px;align-items:center;font-weight:500}
+.lv button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.lv button[aria-pressed=false]{opacity:.45}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:22px max(5vw,16px) 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px}
+nav.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+.toc a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px;border-left:3px solid transparent}
+.toc a span{color:var(--mut);font-variant-numeric:tabular-nums}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--soft);border-left-color:var(--red);font-weight:600}
+.toc a.off{display:none}
+section{margin-bottom:46px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.tag{font-size:13px;font-weight:600;color:var(--c);display:flex;gap:6px;align-items:center}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cnt{margin-left:auto;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));grid-auto-flow:dense;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;cursor:copy;transition:border-color .15s,transform .15s;display:flex;flex-direction:column;gap:8px;text-align:left;color:inherit;font:inherit}
+.card:hover{border-color:var(--red)}
+.card:active{transform:scale(.99)}
+.nm{font-weight:600;font-size:15px}
+.f{overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:17px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:1.1em}.f>div{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.f .katex-display{margin:.25em 0}
+.f code{font-size:14px;white-space:pre-wrap}
+.nt{font-size:14px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}
+.nt::before{content:"\2192  ";color:var(--red);font-weight:700}
+.wide{grid-column:1/-1}
+.ex{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.ex h3{font:800 18px Manrope,Inter,sans-serif;margin:0 0 10px}
+.ex details{background:var(--soft);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:12px 16px}
+.ex .pb{display:flex;gap:10px;align-items:baseline}.ex .no{flex:none;font-weight:800;color:var(--red)}
+.ex summary{cursor:pointer;list-style:none}
+.ex summary::-webkit-details-marker{display:none}
+.ex .hint{color:var(--red);font-weight:600;font-size:14px;margin-top:6px;min-height:32px;display:flex;align-items:center}
+.ex .hint::before{content:"\25B8\00a0"}.ex details[open] .hint::before{content:"\25BE\00a0"}
+.ex .sol{margin-top:4px}
+.ex .sol{overflow-x:auto;overflow-y:hidden;background:var(--card);border-radius:10px;padding:4px 12px;border:1px solid var(--line)}
+.ex .nt{margin-top:8px}
+:root[data-theme=sepia]{color-scheme:light;--bg:#f5eedd;--ink:#2b2418;--mut:#6b5e48;--line:#e0d3b8;--card:#fbf6ea;--soft:#efe5d0;--grid:#ebdfc4;--red:#b3261e}
+:root[data-theme=contrast]{color-scheme:light;--bg:#fff;--ink:#000;--mut:#000;--line:#000;--card:#fff;--soft:#f0f0f0;--grid:#ddd;--red:#c00000;--l1:#006b3c;--l2:#0038a8;--l3:#5b1a9e;--l4:#c00000}
+#main{zoom:var(--z,1)}
+.row2{padding-top:0}
+.vw{overflow-x:auto;scrollbar-width:none;flex:0 1 auto}.vw button{flex:none;white-space:nowrap}
+.score{font-weight:600;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.score b{color:var(--l1)}
+.set{position:relative;margin-left:auto}
+.set summary{list-style:none;cursor:pointer;font:600 14px Inter,sans-serif;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;display:flex;align-items:center;background:var(--card)}
+.set summary::-webkit-details-marker{display:none}
+.pop{position:absolute;right:0;top:52px;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45);width:min(92vw,420px);display:grid;gap:8px}
+.pop .seg{flex-wrap:wrap}.pop .seg button{flex:1 1 auto;padding:0 10px}
+.lbl{font-size:13px;color:var(--mut);font-weight:600;margin-top:4px}
+.rst{margin-top:6px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.th{background:var(--soft);border-left:4px solid var(--c);border-radius:0 14px 14px 0;padding:14px 18px;margin-bottom:16px;max-width:75ch;font-size:16px;line-height:1.65}
+.th h3,.qz h3{font:800 18px Manrope,Inter,sans-serif;margin:0 0 8px}
+.qz{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.qh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}.qh .sc{color:var(--mut);font-size:14px}.qh button{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:36px;padding:0 12px;font:600 13px Inter,sans-serif;cursor:pointer}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px}
+.qq .pb{display:flex;gap:10px;align-items:baseline;font-weight:500}.qq .no{flex:none;font-weight:800;color:var(--red)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px}
+.ops button{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:500 16px Inter,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center;padding:6px 12px;text-align:left}
+.ops button i{font-style:normal;font-weight:700;color:var(--mut)}
+.ops button:hover:not(:disabled){border-color:var(--ink)}
+.ops button:disabled{cursor:default}
+.ops button.ok{background:color-mix(in srgb,var(--l1) 18%,var(--card));border-color:var(--l1)}
+.ops button.no{background:color-mix(in srgb,var(--red) 15%,var(--card));border-color:var(--red)}
+body[data-view=th] .grid,body[data-view=th] .ex,body[data-view=th] .qz{display:none}
+body[data-view=f] .th,body[data-view=f] .ex,body[data-view=f] .qz{display:none}
+body[data-view=ex] .th,body[data-view=ex] .grid,body[data-view=ex] .qz{display:none}
+body[data-view=qz] .th,body[data-view=qz] .grid,body[data-view=qz] .ex{display:none}
+body[data-view=th] .grid,body[data-view=ex] .ex,body[data-view=qz] .qz{margin-top:0;border-top:0}
+body.compact .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+body.compact .card{padding:10px 12px 8px;gap:4px}body.compact .card .nt{display:none}body.compact section{margin-bottom:28px}
+body.focus .wrap{grid-template-columns:minmax(0,1fr);max-width:980px}body.focus nav.toc{display:none}body.focus .top{display:none}
+.empty{display:none;color:var(--mut);padding:40px 0;font-size:17px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;transition:.2s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:8px}
+nav.toc{position:sticky;top:var(--bh,118px);z-index:4;display:flex;gap:6px;overflow-x:auto;max-height:none;padding:8px 0;background:var(--bg);margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
+.toc a{flex:none;border:1px solid var(--line);border-left-width:1px;white-space:nowrap}.toc a.on{border-color:var(--red)}
+html{scroll-padding-top:190px}.hero{display:none}}
+@media(max-width:600px){.ctl{gap:8px;padding-block:8px}.q{flex-basis:100%}.lv{flex:1 1 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.lv button{flex:none;padding:0 10px;font-size:13px}.seg button{padding:0 11px}
+.f{font-size:15.5px;line-height:2.1;padding:6px 0}.top{padding-bottom:14px}.sub{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.card,.toast{transition:none}}
+@media print{.bar,nav.toc,.hero{display:none}.wrap{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="head">
+<div><h1 id="t1">Fizika <b>formulalari</b></h1><p class="sub" id="t2">Noldan xalqaro olimpiada darajasigacha.</p></div>
+<div class="hero" id="hero">E=mc^{2}</div>
+</div></header>
+<div class="bar" id="bar"><div class="ctl">
+<label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" aria-label="Search"><kbd>/</kbd></label>
+<div class="lv" id="lv"></div>
+<div class="seg" id="lang" role="group" aria-label="Language"><button data-l="uz">UZ</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+</div><div class="ctl row2">
+<div class="seg vw" id="view" role="group"><button data-v="all"></button><button data-v="th"></button><button data-v="f"></button><button data-v="ex"></button><button data-v="qz"></button></div>
+<span class="score" id="score"></span>
+<details class="set" id="set"><summary id="setT"></summary><div class="pop">
+<div class="lbl" id="thT"></div><div class="seg" id="theme"><button data-t="auto"></button><button data-t="light"></button><button data-t="dark"></button><button data-t="sepia"></button><button data-t="contrast"></button></div>
+<div class="lbl" id="fsT"></div><div class="seg" id="fs"><button data-z="0.9">A−</button><button data-z="1">A</button><button data-z="1.12">A+</button><button data-z="1.25">A++</button></div>
+<div class="lbl" id="lyT"></div><div class="seg" id="ly"><button data-y="normal"></button><button data-y="compact"></button><button data-y="focus"></button></div>
+<div class="lbl" id="exT"></div><div class="seg" id="exo"><button data-e="closed"></button><button data-e="open"></button></div>
+<button class="rst" id="rst" type="button"></button>
+</div></details>
+</div></div>
+<div class="wrap"><nav class="toc" id="toc" aria-label="Contents"></nav><main id="main"><p class="empty" id="empty"></p><div id="secs"></div><p class="foot" id="foot"></p></main></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="text/plain" id="data">
+# const ‖ 1 ‖ Doimiylar va birliklar ‖ Константы и единицы ‖ Constants and units
+Yorug'lik tezligi ‖ Скорость света ‖ Speed of light ‖ c=299\,792\,458\ \mathrm{m/s}\approx3\cdot10^{8}\ \mathrm{m/s}
+Gravitatsiya doimiysi ‖ Гравитационная постоянная ‖ Gravitational constant ‖ G\approx6.674\cdot10^{-11}\ \mathrm{N\,m^2/kg^2}
+Erkin tushish tezlanishi ‖ Ускорение свободного падения ‖ Standard gravity ‖ g\approx9.81\ \mathrm{m/s^2}
+Plank doimiysi ‖ Постоянная Планка ‖ Planck constant ‖ h=6.626\cdot10^{-34}\ \mathrm{J\,s},\qquad \hbar=\frac{h}{2\pi}
+Elementar zaryad ‖ Элементарный заряд ‖ Elementary charge ‖ e=1.602\cdot10^{-19}\ \mathrm{C}
+Elektron massasi ‖ Масса электрона ‖ Electron mass ‖ m_e=9.109\cdot10^{-31}\ \mathrm{kg},\qquad m_p\approx1836\,m_e
+Bolsman doimiysi ‖ Постоянная Больцмана ‖ Boltzmann constant ‖ k_B=1.381\cdot10^{-23}\ \mathrm{J/K}
+Avogadro soni ‖ Число Авогадро ‖ Avogadro constant ‖ N_A=6.022\cdot10^{23}\ \mathrm{mol^{-1}},\qquad R=N_Ak_B=8.314\ \mathrm{J/(mol\,K)}
+Elektr doimiysi ‖ Электрическая постоянная ‖ Vacuum permittivity ‖ \varepsilon_0=8.854\cdot10^{-12}\ \mathrm{F/m},\qquad k=\frac{1}{4\pi\varepsilon_0}\approx9\cdot10^{9}\ \mathrm{N\,m^2/C^2}
+Magnit doimiysi ‖ Магнитная постоянная ‖ Vacuum permeability ‖ \mu_0\approx4\pi\cdot10^{-7}\ \mathrm{H/m},\qquad c=\frac{1}{\sqrt{\varepsilon_0\mu_0}}
+Stefan–Bolsman doimiysi ‖ Постоянная Стефана–Больцмана ‖ Stefan–Boltzmann constant ‖ \sigma=5.670\cdot10^{-8}\ \mathrm{W/(m^2K^4)}
+Elektronvolt ‖ Электронвольт ‖ Electronvolt ‖ 1\ \mathrm{eV}=1.602\cdot10^{-19}\ \mathrm{J},\qquad hc\approx1240\ \mathrm{eV\,nm} ‖ hc ≈ 1240 eV·nm: foton energiyasi eV da = 1240 / λ(nm). ‖ hc ≈ 1240 эВ·нм: энергия фотона в эВ = 1240 / λ(нм). ‖ hc ≈ 1240 eV·nm: photon energy in eV = 1240 / λ(nm).
+SI asosiy birliklari ‖ Основные единицы СИ ‖ SI base units ‖ \mathrm{m,\ kg,\ s,\ A,\ K,\ mol,\ cd}
+Hosilaviy birliklar ‖ Производные единицы ‖ Derived units ‖ \mathrm{N=kg\,m/s^2,\ J=N\,m,\ W=J/s,\ Pa=N/m^2,\ C=A\,s,\ V=J/C,\ \Omega=V/A}
+Old qo'shimchalar ‖ Приставки ‖ Prefixes ‖ \mathrm{p}=10^{-12},\ \mathrm{n}=10^{-9},\ \mu=10^{-6},\ \mathrm{m}=10^{-3},\ \mathrm{k}=10^{3},\ \mathrm{M}=10^{6},\ \mathrm{G}=10^{9}
+
+# kin ‖ 1 ‖ Kinematika ‖ Кинематика ‖ Kinematics
+Tekis harakat ‖ Равномерное движение ‖ Uniform motion ‖ x=x_0+vt
+Tezlik va tezlanish ‖ Скорость и ускорение ‖ Velocity and acceleration ‖ \vec v=\frac{d\vec r}{dt},\qquad \vec a=\frac{d\vec v}{dt}
+Tekis tezlanuvchan harakat ‖ Равноускоренное движение ‖ Uniform acceleration ‖ v=v_0+at,\qquad x=x_0+v_0t+\frac{at^{2}}{2}
+Vaqtsiz formula ‖ Формула без времени ‖ Timeless equation ‖ v^{2}-v_0^{2}=2as ‖ Vaqt berilmagan bo'lsa — darhol shu formula. ‖ Время не дано — сразу эта формула. ‖ No time given — use this at once.
+O'rtacha tezlik orqali yo'l ‖ Путь через среднюю скорость ‖ Distance via mean velocity ‖ s=\frac{v_0+v}{2}\,t
+Erkin tushish ‖ Свободное падение ‖ Free fall ‖ h=\frac{gt^{2}}{2},\qquad v=gt=\sqrt{2gh}
+Gorizontga burchak ostida otish ‖ Бросок под углом ‖ Projectile motion ‖ x=v_0\cos\alpha\,t,\qquad y=v_0\sin\alpha\,t-\frac{gt^{2}}{2}
+Uchish uzoqligi va balandligi ‖ Дальность и высота ‖ Range and height ‖ L=\frac{v_0^{2}\sin2\alpha}{g},\qquad H=\frac{v_0^{2}\sin^{2}\alpha}{2g},\qquad T=\frac{2v_0\sin\alpha}{g} ‖ Maksimal uzoqlik 45° da (havo qarshiligisiz). ‖ Максимальная дальность при 45° (без сопротивления). ‖ Maximum range at 45° (no drag).
+Traektoriya tenglamasi ‖ Уравнение траектории ‖ Trajectory ‖ y=x\tan\alpha-\frac{gx^{2}}{2v_0^{2}\cos^{2}\alpha}
+Aylana bo'ylab tekis harakat ‖ Равномерное движение по окружности ‖ Uniform circular motion ‖ v=\omega R,\qquad a_c=\frac{v^{2}}{R}=\omega^{2}R,\qquad \omega=\frac{2\pi}{T}=2\pi\nu
+Tangensial va normal tezlanish ‖ Тангенциальное и нормальное ускорение ‖ Tangential and normal acceleration ‖ a=\sqrt{a_\tau^{2}+a_n^{2}},\qquad a_\tau=\frac{dv}{dt},\quad a_n=\frac{v^{2}}{R}
+Tezliklarni qo'shish ‖ Сложение скоростей ‖ Velocity addition ‖ \vec v=\vec v_{\text{rel}}+\vec v_{\text{frame}} ‖ Nisbiy harakatda bir jism bilan bog'liq sanoq sistemasini tanlang — masala ko'pincha og'zaki yechiladi. ‖ Перейдите в систему одного из тел — задача часто решается устно. ‖ Move to the frame of one body — the problem often becomes trivial.
+Egrilik radiusi ‖ Радиус кривизны ‖ Radius of curvature ‖ R=\frac{v^{3}}{|\vec v\times\vec a|}
+
+# din ‖ 1 ‖ Dinamika ‖ Динамика ‖ Dynamics
+Nyutonning II qonuni ‖ Второй закон Ньютона ‖ Newton's second law ‖ \sum\vec F=m\vec a,\qquad \vec F=\frac{d\vec p}{dt}
+Nyutonning III qonuni ‖ Третий закон Ньютона ‖ Newton's third law ‖ \vec F_{12}=-\vec F_{21}
+Og'irlik kuchi ‖ Сила тяжести ‖ Weight ‖ \vec F=m\vec g
+Ishqalanish kuchi ‖ Сила трения ‖ Friction ‖ F_{\text{fr}}=\mu N,\qquad F_{\text{static}}\le\mu_sN
+Elastiklik kuchi (Guk) ‖ Сила упругости (Гук) ‖ Hooke's law ‖ F=-kx,\qquad \sigma=E\varepsilon
+Prujinalar ulanishi ‖ Соединение пружин ‖ Springs combined ‖ k_{\parallel}=k_1+k_2,\qquad \frac{1}{k_{\text{series}}}=\frac1{k_1}+\frac1{k_2}
+Qiya tekislik ‖ Наклонная плоскость ‖ Inclined plane ‖ a=g(\sin\alpha-\mu\cos\alpha),\qquad \text{rest}\iff\tan\alpha\le\mu
+Liftdagi vazn ‖ Вес в лифте ‖ Apparent weight in a lift ‖ P=m(g+a)\ \ (a\uparrow),\qquad P=0\ \ (a=g\downarrow)
+Markazga intilma kuch ‖ Центростремительная сила ‖ Centripetal force ‖ F=\frac{mv^{2}}{R}=m\omega^{2}R
+Atvud mashinasi ‖ Машина Атвуда ‖ Atwood machine ‖ a=\frac{m_1-m_2}{m_1+m_2}\,g,\qquad T=\frac{2m_1m_2}{m_1+m_2}\,g
+Burilishdagi tezlik ‖ Скорость на повороте ‖ Speed on a curve ‖ v_{\max}=\sqrt{\mu gR}
+Qovushqoq qarshilik ‖ Вязкое сопротивление ‖ Viscous drag ‖ F=6\pi\eta rv\ \ (\text{Stokes}),\qquad v_{\text{term}}=\frac{2r^{2}(\rho-\rho_f)g}{9\eta}
+Inersiya kuchlari ‖ Силы инерции ‖ Inertial forces ‖ \vec F_{\text{in}}=-m\vec a_0,\quad \vec F_{\text{cf}}=m\omega^{2}\vec r_\perp,\quad \vec F_{\text{Cor}}=-2m\,\vec\omega\times\vec v
+O'zgaruvchan massa (Mesherskiy) ‖ Переменная масса (Мещерский) ‖ Variable mass (rocket) ‖ m\frac{d\vec v}{dt}=\vec F+\vec u\,\frac{dm}{dt},\qquad \Delta v=u\ln\frac{m_0}{m}\ \ \text{(Tsiolkovsky)}
+
+# energ ‖ 1 ‖ Ish, energiya, quvvat ‖ Работа, энергия, мощность ‖ Work, energy, power
+Ish ‖ Работа ‖ Work ‖ A=Fs\cos\alpha,\qquad A=\int\vec F\cdot d\vec r
+Quvvat ‖ Мощность ‖ Power ‖ P=\frac{A}{t}=Fv\cos\alpha
+Kinetik energiya ‖ Кинетическая энергия ‖ Kinetic energy ‖ E_k=\frac{mv^{2}}{2}=\frac{p^{2}}{2m}
+Potensial energiya ‖ Потенциальная энергия ‖ Potential energy ‖ E_p=mgh,\qquad E_p=\frac{kx^{2}}{2}
+Kinetik energiya teoremasi ‖ Теорема о кинетической энергии ‖ Work–energy theorem ‖ A_{\text{total}}=\Delta E_k ‖ Kuchlar va yo'l ma'lum, vaqt so'ralmagan bo'lsa — energiya orqali yeching. ‖ Если известны силы и путь, а время не нужно — решайте через энергию. ‖ Forces and distance known, time not needed — use energy.
+Mexanik energiyaning saqlanishi ‖ Сохранение механической энергии ‖ Conservation of energy ‖ E_k+E_p=\text{const}\quad(\text{conservative})
+Ishqalanishdagi yo'qotish ‖ Потери на трение ‖ Energy lost to friction ‖ \Delta E=-\mu N s=Q
+FIK ‖ КПД ‖ Efficiency ‖ \eta=\frac{A_{\text{useful}}}{A_{\text{total}}}\cdot100\%
+Kuch va potensial ‖ Сила и потенциал ‖ Force from potential ‖ \vec F=-\nabla E_p,\qquad F_x=-\frac{dE_p}{dx}
+Muvozanat turg'unligi ‖ Устойчивость равновесия ‖ Stability ‖ E_p'(x_0)=0,\qquad E_p''(x_0)>0\Rightarrow\text{stable}
+Vertikal aylana ‖ Вертикальная петля ‖ Vertical loop ‖ v_{\text{top}}\ge\sqrt{gR},\qquad h_{\min}=\frac52R ‖ Eng yuqori nuqtada faqat og'irlik markazga intilma kuchni beradi. ‖ В верхней точке центростремительную силу даёт только тяжесть. ‖ At the top only gravity supplies the centripetal force.
+
+# impuls ‖ 2 ‖ Impuls va to'qnashuvlar ‖ Импульс и столкновения ‖ Momentum and collisions
+Impuls ‖ Импульс ‖ Momentum ‖ \vec p=m\vec v,\qquad \vec F\Delta t=\Delta\vec p
+Impulsning saqlanishi ‖ Закон сохранения импульса ‖ Conservation of momentum ‖ \sum\vec p_{\text{before}}=\sum\vec p_{\text{after}}\quad(\sum\vec F_{\text{ext}}=0)
+Massa markazi ‖ Центр масс ‖ Centre of mass ‖ \vec r_c=\frac{\sum m_i\vec r_i}{\sum m_i},\qquad M\vec a_c=\sum\vec F_{\text{ext}}
+Noelastik to'qnashuv ‖ Неупругий удар ‖ Perfectly inelastic collision ‖ v=\frac{m_1v_1+m_2v_2}{m_1+m_2},\qquad Q=\frac{m_1m_2}{2(m_1+m_2)}(v_1-v_2)^{2}
+Elastik to'qnashuv (1D) ‖ Упругий удар (1D) ‖ Elastic collision (1D) ‖ v_1'=\frac{(m_1-m_2)v_1+2m_2v_2}{m_1+m_2},\qquad v_2'=\frac{(m_2-m_1)v_2+2m_1v_1}{m_1+m_2}
+Elastik urilish xossasi ‖ Свойство упругого удара ‖ Elastic collision trick ‖ v_1-v_2=-(v_1'-v_2') ‖ Teng massalar elastik urilsa tezliklarini almashadi. ‖ Равные массы при упругом ударе обмениваются скоростями. ‖ Equal masses swap velocities in an elastic hit.
+Tiklanish koeffitsiyenti ‖ Коэффициент восстановления ‖ Coefficient of restitution ‖ e=\frac{|v_2'-v_1'|}{|v_1-v_2|},\qquad 0\le e\le1
+Keltirilgan massa ‖ Приведённая масса ‖ Reduced mass ‖ \mu=\frac{m_1m_2}{m_1+m_2},\qquad E_{k,\text{rel}}=\frac{\mu v_{\text{rel}}^{2}}{2}
+Reaktiv kuch ‖ Реактивная сила ‖ Thrust ‖ F=u\,\frac{dm}{dt}
+
+# aylan ‖ 2 ‖ Aylanma harakat va qattiq jism ‖ Вращение и твёрдое тело ‖ Rotation and rigid bodies
+Burchak kattaliklari ‖ Угловые величины ‖ Angular kinematics ‖ \omega=\frac{d\varphi}{dt},\quad \varepsilon=\frac{d\omega}{dt},\quad \varphi=\omega_0t+\frac{\varepsilon t^{2}}{2}
+Kuch momenti ‖ Момент силы ‖ Torque ‖ \vec M=\vec r\times\vec F,\qquad M=Fd
+Aylanma harakat dinamikasi ‖ Динамика вращения ‖ Rotational second law ‖ M=I\varepsilon,\qquad \vec M=\frac{d\vec L}{dt}
+Impuls momenti ‖ Момент импульса ‖ Angular momentum ‖ \vec L=\vec r\times\vec p,\qquad L=I\omega=\text{const}\ \ (M=0)
+Inersiya momentlari ‖ Моменты инерции ‖ Moments of inertia ‖ I_{\text{ring}}=mR^{2},\ I_{\text{disk}}=\tfrac12mR^{2},\ I_{\text{ball}}=\tfrac25mR^{2},\ I_{\text{rod,c}}=\tfrac1{12}ml^{2},\ I_{\text{rod,end}}=\tfrac13ml^{2}
+Shteyner teoremasi ‖ Теорема Штейнера ‖ Parallel-axis theorem ‖ I=I_c+md^{2}
+Aylanish energiyasi ‖ Энергия вращения ‖ Rotational energy ‖ E=\frac{I\omega^{2}}{2},\qquad E_{\text{roll}}=\frac{mv^{2}}{2}+\frac{I_c\omega^{2}}{2}
+Dumalash ‖ Качение ‖ Rolling down a slope ‖ a=\frac{g\sin\alpha}{1+I_c/(mR^{2})},\qquad v=R\omega ‖ Shar silindrdan, silindr halqadan tezroq dumalaydi — massa va radiusga bog'liq emas. ‖ Шар быстрее цилиндра, цилиндр быстрее кольца — независимо от массы и радиуса. ‖ Ball beats cylinder beats ring — independent of mass and radius.
+Muvozanat shartlari ‖ Условия равновесия ‖ Equilibrium ‖ \sum\vec F=0,\qquad \sum\vec M=0
+Aylanish ishi va quvvati ‖ Работа и мощность вращения ‖ Rotational work and power ‖ A=M\varphi,\qquad P=M\omega
+Giroskop presessiyasi ‖ Прецессия гироскопа ‖ Gyroscope precession ‖ \Omega=\frac{mgd}{I\omega}
+
+# grav ‖ 2 ‖ Gravitatsiya va osmon mexanikasi ‖ Гравитация и небесная механика ‖ Gravitation and orbits
+Butun olam tortishish qonuni ‖ Закон всемирного тяготения ‖ Newton's law of gravitation ‖ F=G\frac{m_1m_2}{r^{2}}
+Erkin tushish tezlanishi ‖ Ускорение свободного падения ‖ Surface gravity ‖ g=\frac{GM}{R^{2}},\qquad g(h)=\frac{GM}{(R+h)^{2}}
+Gravitatsion potensial energiya ‖ Гравитационная энергия ‖ Gravitational potential energy ‖ E_p=-\frac{GMm}{r},\qquad \varphi=-\frac{GM}{r}
+Birinchi kosmik tezlik ‖ Первая космическая ‖ Orbital speed ‖ v_1=\sqrt{\frac{GM}{R}}=\sqrt{gR}\approx7.9\ \mathrm{km/s}
+Ikkinchi kosmik tezlik ‖ Вторая космическая ‖ Escape velocity ‖ v_2=\sqrt{\frac{2GM}{R}}=\sqrt2\,v_1\approx11.2\ \mathrm{km/s}
+Kepler III qonuni ‖ Третий закон Кеплера ‖ Kepler's third law ‖ \frac{T^{2}}{a^{3}}=\frac{4\pi^{2}}{GM}
+Kepler II qonuni ‖ Второй закон Кеплера ‖ Kepler's second law ‖ \frac{dS}{dt}=\frac{L}{2m}=\text{const}
+Orbita energiyasi ‖ Энергия орбиты ‖ Orbital energy ‖ E=-\frac{GMm}{2a},\qquad v^{2}=GM\left(\frac2r-\frac1a\right)\ \ \text{(vis-viva)}
+Geostatsionar orbita ‖ Геостационарная орбита ‖ Geostationary orbit ‖ r=\sqrt[3]{\frac{GMT^{2}}{4\pi^{2}}}\approx42\,200\ \mathrm{km}
+Shar ichidagi maydon ‖ Поле внутри шара ‖ Field inside a uniform ball ‖ g(r)=\frac{GM}{R^{3}}\,r\quad(r<R) ‖ Er orqali o'tgan tunnelda harakat — garmonik tebranish, T ≈ 84 min. ‖ Тоннель через Землю — гармонические колебания, T ≈ 84 мин. ‖ A tunnel through Earth gives SHM with T ≈ 84 min.
+Gauss teoremasi (gravitatsiya) ‖ Теорема Гаусса (гравитация) ‖ Gauss's law for gravity ‖ \oint\vec g\cdot d\vec S=-4\pi GM_{\text{in}}
+
+# gidro ‖ 2 ‖ Gidrostatika va gidrodinamika ‖ Гидростатика и гидродинамика ‖ Fluids
+Zichlik va bosim ‖ Плотность и давление ‖ Density and pressure ‖ \rho=\frac mV,\qquad p=\frac FS
+Gidrostatik bosim ‖ Гидростатическое давление ‖ Hydrostatic pressure ‖ p=p_0+\rho gh
+Paskal qonuni (press) ‖ Закон Паскаля (пресс) ‖ Pascal's law (press) ‖ \frac{F_1}{S_1}=\frac{F_2}{S_2}
+Arximed kuchi ‖ Сила Архимеда ‖ Buoyancy ‖ F_A=\rho_fgV_{\text{sub}}
+Suzish sharti ‖ Условие плавания ‖ Floating ‖ \frac{V_{\text{sub}}}{V}=\frac{\rho_{\text{body}}}{\rho_f} ‖ Muz suvda: 917/1000 ≈ 92% qismi suv ostida. ‖ Лёд в воде: ≈ 92% под водой. ‖ Ice in water: about 92% submerged.
+Uzluksizlik tenglamasi ‖ Уравнение неразрывности ‖ Continuity equation ‖ S_1v_1=S_2v_2
+Bernulli tenglamasi ‖ Уравнение Бернулли ‖ Bernoulli's equation ‖ p+\frac{\rho v^{2}}{2}+\rho gh=\text{const}
+Torrichelli formulasi ‖ Формула Торричелли ‖ Torricelli's law ‖ v=\sqrt{2gh}
+Puazeyl formulasi ‖ Формула Пуазейля ‖ Poiseuille's law ‖ Q=\frac{\pi r^{4}\Delta p}{8\eta l}
+Reynolds soni ‖ Число Рейнольдса ‖ Reynolds number ‖ Re=\frac{\rho vd}{\eta},\qquad Re\gtrsim2000\ \text{turbulent (pipe)}
+Sirt tarangligi ‖ Поверхностное натяжение ‖ Surface tension ‖ F=\sigma l,\qquad \Delta p=\frac{2\sigma}{R},\qquad h=\frac{2\sigma\cos\theta}{\rho gr}
+
+# tebr ‖ 2 ‖ Tebranishlar ‖ Колебания ‖ Oscillations
+Garmonik tebranish ‖ Гармонические колебания ‖ Simple harmonic motion ‖ x=A\cos(\omega t+\varphi_0),\qquad \ddot x+\omega^{2}x=0
+Tezlik va tezlanish ‖ Скорость и ускорение ‖ Velocity and acceleration ‖ v_{\max}=A\omega,\qquad a_{\max}=A\omega^{2}
+Prujinali mayatnik ‖ Пружинный маятник ‖ Mass on a spring ‖ T=2\pi\sqrt{\frac mk}
+Matematik mayatnik ‖ Математический маятник ‖ Simple pendulum ‖ T=2\pi\sqrt{\frac lg}
+Fizik mayatnik ‖ Физический маятник ‖ Physical pendulum ‖ T=2\pi\sqrt{\frac{I}{mgd}}
+Tebranish energiyasi ‖ Энергия колебаний ‖ Energy of oscillation ‖ E=\frac{kA^{2}}{2}=\frac{mv_{\max}^{2}}{2}
+So'nuvchi tebranish ‖ Затухающие колебания ‖ Damped oscillation ‖ x=A_0e^{-\beta t}\cos(\omega t+\varphi),\quad \omega=\sqrt{\omega_0^{2}-\beta^{2}},\quad Q=\frac{\omega_0}{2\beta}
+Majburiy tebranish va rezonans ‖ Вынужденные колебания и резонанс ‖ Driven oscillation ‖ A=\frac{F_0/m}{\sqrt{(\omega_0^{2}-\omega^{2})^{2}+4\beta^{2}\omega^{2}}}
+LC kontur ‖ Колебательный контур ‖ LC circuit ‖ T=2\pi\sqrt{LC}\ \ \text{(Thomson)},\qquad \frac{LI_{\max}^{2}}2=\frac{q_{\max}^{2}}{2C}
+Kichik tebranishlar ‖ Малые колебания ‖ Small oscillations ‖ \omega^{2}=\frac{U''(x_0)}{m} ‖ Har qanday potensial minimum atrofida tebranish chastotasi shu bilan topiladi. ‖ Частота колебаний около любого минимума потенциала. ‖ Frequency of small oscillations about any potential minimum.
+Tebranishlar qo'shilishi (tepkilar) ‖ Сложение колебаний (биения) ‖ Beats ‖ \nu_{\text{beat}}=|\nu_1-\nu_2|
+
+# tolq ‖ 2 ‖ To'lqinlar va akustika ‖ Волны и акустика ‖ Waves and sound
+To'lqin tenglamasi ‖ Уравнение волны ‖ Travelling wave ‖ y=A\cos(\omega t-kx),\qquad k=\frac{2\pi}{\lambda}
+To'lqin tezligi ‖ Скорость волны ‖ Wave speed ‖ v=\lambda\nu=\frac{\lambda}{T}=\frac\omega k
+Tordagi to'lqin ‖ Волна в струне ‖ Wave on a string ‖ v=\sqrt{\frac{F}{\mu}},\quad \mu=\frac ml
+Tovush tezligi ‖ Скорость звука ‖ Speed of sound ‖ v_{\text{gas}}=\sqrt{\frac{\gamma RT}{M}},\qquad v_{\text{solid}}=\sqrt{\frac E\rho}
+Turg'un to'lqin (tor) ‖ Стоячая волна (струна) ‖ Standing waves on a string ‖ \lambda_n=\frac{2L}{n},\qquad \nu_n=\frac{nv}{2L}
+Truba (bir uchi yopiq) ‖ Труба (один конец закрыт) ‖ Closed pipe ‖ \nu_n=\frac{(2n-1)v}{4L}
+Dopler effekti ‖ Эффект Доплера ‖ Doppler effect ‖ \nu'=\nu\,\frac{v\pm v_{\text{obs}}}{v\mp v_{\text{src}}} ‖ Yaqinlashish — chastota oshadi: suratda +, maxrajda −. ‖ Сближение — частота растёт: в числителе +, в знаменателе −. ‖ Approaching raises the pitch: + on top, − below.
+Intensivlik va tovush darajasi ‖ Интенсивность и уровень звука ‖ Intensity and sound level ‖ I=\frac{P}{4\pi r^{2}},\qquad L=10\lg\frac{I}{I_0}\ \mathrm{dB},\ I_0=10^{-12}\ \mathrm{W/m^2}
+Interferensiya sharti ‖ Условие интерференции ‖ Interference ‖ \Delta=k\lambda\ \ \max,\qquad \Delta=\left(k+\tfrac12\right)\lambda\ \ \min
+Dispersiya va guruh tezligi ‖ Дисперсия и групповая скорость ‖ Group velocity ‖ v_g=\frac{d\omega}{dk}
+To'lqin energiyasi oqimi ‖ Поток энергии волны ‖ Wave intensity ‖ I=\frac12\rho v\omega^{2}A^{2}
+
+# mkt ‖ 2 ‖ Molekulyar fizika ‖ Молекулярная физика ‖ Kinetic theory
+Modda miqdori ‖ Количество вещества ‖ Amount of substance ‖ \nu=\frac mM=\frac N{N_A}
+Ideal gaz holat tenglamasi ‖ Уравнение Менделеева–Клапейрона ‖ Ideal gas law ‖ pV=\nu RT=Nk_BT
+MKN asosiy tenglamasi ‖ Основное уравнение МКТ ‖ Kinetic-theory pressure ‖ p=\frac13nm_0\overline{v^{2}}=\frac23n\bar E_k
+O'rtacha kinetik energiya ‖ Средняя кинетическая энергия ‖ Mean kinetic energy ‖ \bar E_k=\frac32k_BT,\qquad \bar E=\frac i2k_BT
+O'rtacha kvadratik tezlik ‖ Среднеквадратичная скорость ‖ RMS speed ‖ v_{\text{rms}}=\sqrt{\frac{3RT}{M}},\quad \bar v=\sqrt{\frac{8RT}{\pi M}},\quad v_p=\sqrt{\frac{2RT}{M}}
+Izojarayonlar ‖ Изопроцессы ‖ Gas laws ‖ pV=\text{const}\ (T),\qquad \frac VT=\text{const}\ (p),\qquad \frac pT=\text{const}\ (V)
+Dalton qonuni ‖ Закон Дальтона ‖ Dalton's law ‖ p=p_1+p_2+\dots
+Erkin yugurish yo'li ‖ Длина свободного пробега ‖ Mean free path ‖ \lambda=\frac{1}{\sqrt2\,\pi d^{2}n}
+Barometrik formula ‖ Барометрическая формула ‖ Barometric formula ‖ p=p_0e^{-\frac{Mgh}{RT}}
+Nisbiy namlik ‖ Относительная влажность ‖ Relative humidity ‖ \varphi=\frac{p}{p_{\text{sat}}}\cdot100\%
+Van-der-Vaals tenglamasi ‖ Уравнение Ван-дер-Ваальса ‖ Van der Waals equation ‖ \left(p+\frac{a\nu^{2}}{V^{2}}\right)(V-\nu b)=\nu RT
+Issiqlik o'tkazuvchanlik (Furye) ‖ Теплопроводность (Фурье) ‖ Heat conduction (Fourier) ‖ P=\kappa S\frac{\Delta T}{d},\qquad R_{\text{th}}=\frac{d}{\kappa S}
+
+# termo ‖ 2 ‖ Termodinamika ‖ Термодинамика ‖ Thermodynamics
+Issiqlik miqdori ‖ Количество теплоты ‖ Heat ‖ Q=cm\Delta T,\qquad Q=\lambda m\ \ \text{(melt)},\qquad Q=Lm\ \ \text{(vapour)}
+Yoqilg'i yonishi ‖ Сгорание топлива ‖ Combustion ‖ Q=qm
+Issiqlik balansi ‖ Уравнение теплового баланса ‖ Heat balance ‖ \sum Q_i=0 ‖ Aralashmada avval "hammasi eriydimi?" deb tekshiring — energiyani hisoblab solishtiring. ‖ В смесях сначала проверьте, хватит ли тепла на плавление. ‖ In mixtures first check whether there is enough heat to melt everything.
+Termodinamikaning I qonuni ‖ Первое начало ‖ First law ‖ Q=\Delta U+A
+Ichki energiya ‖ Внутренняя энергия ‖ Internal energy ‖ U=\frac i2\nu RT\quad(i=3,5,6)
+Gaz ishi ‖ Работа газа ‖ Work by a gas ‖ A=p\Delta V,\qquad A=\int p\,dV,\qquad A_T=\nu RT\ln\frac{V_2}{V_1}
+Issiqlik sig'imlari ‖ Теплоёмкости ‖ Heat capacities ‖ C_V=\frac i2R,\quad C_p=C_V+R,\quad \gamma=\frac{C_p}{C_V}
+Adiabata ‖ Адиабата ‖ Adiabatic process ‖ pV^{\gamma}=\text{const},\qquad TV^{\gamma-1}=\text{const}
+Issiqlik mashinasi FIK ‖ КПД тепловой машины ‖ Heat engine efficiency ‖ \eta=\frac{A}{Q_1}=1-\frac{Q_2}{Q_1}
+Karno sikli ‖ Цикл Карно ‖ Carnot efficiency ‖ \eta_{\max}=1-\frac{T_2}{T_1} ‖ Har qanday real mashina FIK i bundan kichik. ‖ КПД любой реальной машины меньше. ‖ Every real engine does worse.
+Sovutkich va issiqlik nasosi ‖ Холодильник и тепловой насос ‖ Refrigerator and heat pump ‖ K=\frac{Q_2}{A}\le\frac{T_2}{T_1-T_2},\qquad K_{\text{hp}}=\frac{Q_1}{A}\le\frac{T_1}{T_1-T_2}
+Entropiya ‖ Энтропия ‖ Entropy ‖ dS=\frac{\delta Q}{T},\qquad \Delta S\ge0\ \text{(isolated)},\qquad S=k_B\ln\Omega
+Stefan–Bolsman qonuni ‖ Закон Стефана–Больцмана ‖ Stefan–Boltzmann law ‖ P=\sigma ST^{4}
+Vin siljish qonuni ‖ Закон смещения Вина ‖ Wien's law ‖ \lambda_{\max}T=b\approx2.898\cdot10^{-3}\ \mathrm{m\,K}
+Issiqlikdan kengayish ‖ Тепловое расширение ‖ Thermal expansion ‖ \Delta l=\alpha l_0\Delta T,\qquad \Delta V=\beta V_0\Delta T,\ \ \beta\approx3\alpha
+Klapeyron–Klauzius ‖ Клапейрон–Клаузиус ‖ Clausius–Clapeyron ‖ \frac{dp}{dT}=\frac{L}{T\,\Delta v}
+
+# elstat ‖ 2 ‖ Elektrostatika ‖ Электростатика ‖ Electrostatics
+Kulon qonuni ‖ Закон Кулона ‖ Coulomb's law ‖ F=k\frac{|q_1q_2|}{\varepsilon r^{2}}
+Maydon kuchlanganligi ‖ Напряжённость поля ‖ Electric field ‖ \vec E=\frac{\vec F}{q},\qquad E=k\frac{|Q|}{r^{2}}
+Potensial ‖ Потенциал ‖ Potential ‖ \varphi=k\frac Qr,\qquad U=\varphi_1-\varphi_2=Ed
+Maydon va potensial ‖ Поле и потенциал ‖ Field from potential ‖ \vec E=-\nabla\varphi
+Superpozitsiya ‖ Суперпозиция ‖ Superposition ‖ \vec E=\sum\vec E_i,\qquad \varphi=\sum\varphi_i
+Gauss teoremasi ‖ Теорема Гаусса ‖ Gauss's law ‖ \oint\vec E\cdot d\vec S=\frac{Q_{\text{in}}}{\varepsilon_0} ‖ Simmetriya (shar, silindr, tekislik) bo'lsa maydonni bir qatorda beradi. ‖ При симметрии (сфера, цилиндр, плоскость) поле находится в одну строку. ‖ With symmetry (sphere, cylinder, plane) it gives the field in one line.
+Cheksiz tekislik va ip ‖ Плоскость и нить ‖ Plane and line charge ‖ E_{\text{plane}}=\frac{\sigma}{2\varepsilon_0},\qquad E_{\text{line}}=\frac{\lambda}{2\pi\varepsilon_0r}
+Zaryadning ishi ‖ Работа поля ‖ Work of the field ‖ A=q(\varphi_1-\varphi_2)=qU
+Kondensator sig'imi ‖ Ёмкость конденсатора ‖ Capacitance ‖ C=\frac qU,\qquad C=\frac{\varepsilon\varepsilon_0S}{d}
+Kondensatorlar ulanishi ‖ Соединение конденсаторов ‖ Capacitors combined ‖ C_{\parallel}=C_1+C_2,\qquad \frac1{C_{\text{series}}}=\frac1{C_1}+\frac1{C_2}
+Kondensator energiyasi ‖ Энергия конденсатора ‖ Capacitor energy ‖ W=\frac{CU^{2}}2=\frac{q^{2}}{2C}=\frac{qU}2
+Maydon energiya zichligi ‖ Плотность энергии поля ‖ Energy density ‖ w=\frac{\varepsilon\varepsilon_0E^{2}}{2}
+Shar sig'imi ‖ Ёмкость шара ‖ Sphere capacitance ‖ C=4\pi\varepsilon\varepsilon_0R
+Dipol ‖ Диполь ‖ Dipole ‖ \vec p=q\vec l,\qquad \vec M=\vec p\times\vec E,\qquad W=-\vec p\cdot\vec E
+Tasvirlar usuli ‖ Метод изображений ‖ Method of images ‖ q\ \text{at}\ h\ \text{above grounded plane}\Rightarrow F=\frac{kq^{2}}{(2h)^{2}}
+
+# tok ‖ 1 ‖ O'zgarmas tok ‖ Постоянный ток ‖ Direct current
+Tok kuchi ‖ Сила тока ‖ Current ‖ I=\frac{q}{t},\qquad I=nqvS
+Om qonuni (qism) ‖ Закон Ома (участок) ‖ Ohm's law ‖ I=\frac UR
+Qarshilik ‖ Сопротивление ‖ Resistance ‖ R=\rho\frac lS,\qquad \rho=\rho_0(1+\alpha\Delta T)
+Ketma-ket ulanish ‖ Последовательное соединение ‖ Series ‖ R=R_1+R_2,\quad I=\text{const},\quad U=U_1+U_2
+Parallel ulanish ‖ Параллельное соединение ‖ Parallel ‖ \frac1R=\frac1{R_1}+\frac1{R_2},\quad R=\frac{R_1R_2}{R_1+R_2},\quad U=\text{const}
+To'liq zanjir uchun Om qonuni ‖ Закон Ома для полной цепи ‖ EMF and internal resistance ‖ I=\frac{\mathcal E}{R+r},\qquad I_{\text{sc}}=\frac{\mathcal E}{r}
+Joul–Lens qonuni ‖ Закон Джоуля–Ленца ‖ Joule heating ‖ Q=I^{2}Rt,\qquad P=UI=I^{2}R=\frac{U^{2}}R
+Maksimal foydali quvvat ‖ Максимальная полезная мощность ‖ Maximum power transfer ‖ R=r\ \Rightarrow\ P_{\max}=\frac{\mathcal E^{2}}{4r},\ \ \eta=50\%
+Kirxgof qoidalari ‖ Правила Кирхгофа ‖ Kirchhoff's rules ‖ \sum I_{\text{node}}=0,\qquad \sum IR=\sum\mathcal E\ \ \text{(loop)} ‖ Simmetrik zanjirlarda teng potensialli tugunlarni birlashtiring — Kirxgofsiz yechiladi. ‖ В симметричных схемах объединяйте узлы равного потенциала. ‖ In symmetric circuits merge equal-potential nodes.
+Shunt va qo'shimcha qarshilik ‖ Шунт и добавочное сопротивление ‖ Shunt and multiplier ‖ R_{\text{sh}}=\frac{R_A}{n-1},\qquad R_{\text{add}}=R_V(n-1)
+Elektroliz (Faradey) ‖ Электролиз (Фарадей) ‖ Faraday's law of electrolysis ‖ m=kIt=\frac{M}{zF}It,\quad F=96\,485\ \mathrm{C/mol}
+Yulduz–uchburchak ‖ Звезда–треугольник ‖ Star–delta ‖ R_a=\frac{R_{ab}R_{ac}}{R_{ab}+R_{bc}+R_{ac}}
+RC zanjir ‖ RC-цепь ‖ RC circuit ‖ q=q_0e^{-t/RC},\qquad \tau=RC
+
+# magnit ‖ 2 ‖ Magnit maydon ‖ Магнитное поле ‖ Magnetism
+Amper kuchi ‖ Сила Ампера ‖ Force on a wire ‖ F=BIl\sin\alpha,\qquad d\vec F=I\,d\vec l\times\vec B
+Lorens kuchi ‖ Сила Лоренца ‖ Lorentz force ‖ \vec F=q\vec E+q\vec v\times\vec B
+Zaryadning aylana bo'ylab harakati ‖ Движение по окружности ‖ Cyclotron motion ‖ R=\frac{mv}{|q|B},\qquad T=\frac{2\pi m}{|q|B}\ \ (\text{no }v)
+Bio–Savar–Laplas ‖ Био–Савар–Лаплас ‖ Biot–Savart law ‖ d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\vec r}{r^{3}}
+To'g'ri tok maydoni ‖ Поле прямого тока ‖ Field of a long wire ‖ B=\frac{\mu_0I}{2\pi r}
+Halqa markazidagi maydon ‖ Поле в центре витка ‖ Centre of a loop ‖ B=\frac{\mu_0I}{2R}
+Solenoid ‖ Соленоид ‖ Solenoid ‖ B=\mu_0nI,\qquad n=\frac Nl
+Amper teoremasi ‖ Теорема о циркуляции ‖ Ampère's law ‖ \oint\vec B\cdot d\vec l=\mu_0I_{\text{in}}
+Parallel toklar ‖ Параллельные токи ‖ Parallel currents ‖ \frac Fl=\frac{\mu_0I_1I_2}{2\pi d}
+Ramkadagi moment ‖ Момент на рамку ‖ Torque on a loop ‖ M=NBIS\sin\alpha,\qquad \vec p_m=NIS\vec n
+Magnit oqimi ‖ Магнитный поток ‖ Magnetic flux ‖ \Phi=BS\cos\alpha
+Xoll effekti ‖ Эффект Холла ‖ Hall effect ‖ U_H=\frac{IB}{nqd}
+Tezlik selektori ‖ Селектор скоростей ‖ Velocity selector ‖ v=\frac EB
+
+# induk ‖ 3 ‖ Induksiya va o'zgaruvchan tok ‖ Индукция и переменный ток ‖ Induction and AC
+Faradey qonuni ‖ Закон Фарадея ‖ Faraday's law ‖ \mathcal E=-N\frac{d\Phi}{dt} ‖ Minus — Lens qoidasi: induksion tok o'zgarishga qarshilik qiladi. ‖ Минус — правило Ленца: индукционный ток препятствует изменению. ‖ The minus is Lenz's rule: the induced current opposes the change.
+Harakatlanuvchi o'tkazgich ‖ Движущийся проводник ‖ Motional EMF ‖ \mathcal E=Blv\sin\alpha
+Aylanuvchi ramka ‖ Вращающаяся рамка ‖ Rotating coil (generator) ‖ \mathcal E=NBS\omega\sin\omega t
+O'zinduksiya ‖ Самоиндукция ‖ Self-inductance ‖ \Phi=LI,\qquad \mathcal E=-L\frac{dI}{dt},\qquad L_{\text{sol}}=\mu_0n^{2}V
+Magnit maydon energiyasi ‖ Энергия магнитного поля ‖ Magnetic energy ‖ W=\frac{LI^{2}}{2},\qquad w=\frac{B^{2}}{2\mu_0}
+RL zanjir ‖ RL-цепь ‖ RL circuit ‖ I=\frac{\mathcal E}R\left(1-e^{-t/\tau}\right),\qquad \tau=\frac LR
+Effektiv qiymatlar ‖ Действующие значения ‖ RMS values ‖ I=\frac{I_0}{\sqrt2},\qquad U=\frac{U_0}{\sqrt2}
+Reaktiv qarshiliklar ‖ Реактивные сопротивления ‖ Reactances ‖ X_L=\omega L,\qquad X_C=\frac{1}{\omega C}
+Impedans ‖ Импеданс ‖ Impedance ‖ Z=\sqrt{R^{2}+(X_L-X_C)^{2}},\qquad \tan\varphi=\frac{X_L-X_C}{R}
+O'zgaruvchan tok quvvati ‖ Мощность переменного тока ‖ AC power ‖ P=UI\cos\varphi
+Rezonans ‖ Резонанс ‖ Resonance ‖ \omega_0=\frac1{\sqrt{LC}},\qquad Z_{\min}=R
+Transformator ‖ Трансформатор ‖ Transformer ‖ \frac{U_1}{U_2}=\frac{N_1}{N_2}=\frac{I_2}{I_1}
+Kompleks impedans ‖ Комплексный импеданс ‖ Complex impedance ‖ Z_R=R,\quad Z_L=i\omega L,\quad Z_C=\frac{1}{i\omega C}
+O'zaro induktivlik ‖ Взаимная индуктивность ‖ Mutual inductance ‖ \mathcal E_2=-M\frac{dI_1}{dt},\qquad M\le\sqrt{L_1L_2}
+
+# geoopt ‖ 2 ‖ Geometrik optika ‖ Геометрическая оптика ‖ Geometric optics
+Qaytish qonuni ‖ Закон отражения ‖ Reflection ‖ \alpha=\beta
+Sinish qonuni (Snell) ‖ Закон преломления ‖ Snell's law ‖ n_1\sin\alpha=n_2\sin\gamma,\qquad n=\frac cv
+To'liq ichki qaytish ‖ Полное внутреннее отражение ‖ Total internal reflection ‖ \sin\alpha_0=\frac{n_2}{n_1}\quad(n_1>n_2)
+Yupqa linza formulasi ‖ Формула тонкой линзы ‖ Thin lens equation ‖ \frac1F=\frac1d+\frac1f,\qquad D=\frac1F ‖ Ishoralar: yig'uvchi F>0, sochuvchi F<0, mavhum tasvir f<0. ‖ Знаки: собирающая F>0, рассеивающая F<0, мнимое изображение f<0. ‖ Signs: converging F>0, diverging F<0, virtual image f<0.
+Kattalashtirish ‖ Увеличение ‖ Magnification ‖ \Gamma=\frac Hh=\frac fd
+Linza optik kuchi ‖ Оптическая сила линзы ‖ Lensmaker's equation ‖ D=(n-1)\left(\frac1{R_1}+\frac1{R_2}\right)
+Linzalar tizimi ‖ Система линз ‖ Lenses in contact ‖ D=D_1+D_2
+Sferik ko'zgu ‖ Сферическое зеркало ‖ Spherical mirror ‖ F=\frac R2,\qquad \frac1d+\frac1f=\frac1F
+Yassi plastinka siljishi ‖ Смещение в пластинке ‖ Slab displacement ‖ x=d\,\frac{\sin(\alpha-\gamma)}{\cos\gamma}
+Ko'rinma chuqurlik ‖ Кажущаяся глубина ‖ Apparent depth ‖ h'=\frac hn
+Prizma og'ishi ‖ Отклонение призмой ‖ Prism deviation ‖ \delta\approx(n-1)\varphi\quad(\text{thin})
+Lupa va mikroskop ‖ Лупа и микроскоп ‖ Magnifier and microscope ‖ \Gamma_{\text{lupa}}=\frac{d_0}F,\qquad \Gamma_{\text{mic}}=\frac{\Delta\,d_0}{F_1F_2},\quad d_0=25\ \mathrm{cm}
+Teleskop ‖ Телескоп ‖ Telescope ‖ \Gamma=\frac{F_1}{F_2}
+Ferma prinsipi ‖ Принцип Ферма ‖ Fermat's principle ‖ \delta\int n\,dl=0
+
+# tolopt ‖ 3 ‖ To'lqin optikasi ‖ Волновая оптика ‖ Wave optics
+Yung tajribasi ‖ Опыт Юнга ‖ Young's double slit ‖ x_k=\frac{kL\lambda}{d},\qquad \Delta x=\frac{L\lambda}{d}
+Yupqa plyonka ‖ Тонкая плёнка ‖ Thin film ‖ 2dn\cos\gamma=\left(k+\tfrac12\right)\lambda\ \ \max\ (\text{reflected, one }\pi\text{ shift})
+Nyuton halqalari ‖ Кольца Ньютона ‖ Newton's rings ‖ r_k=\sqrt{kR\lambda}\ \ \text{(dark, reflected)}
+Difraksion panjara ‖ Дифракционная решётка ‖ Diffraction grating ‖ d\sin\varphi=k\lambda,\qquad R=\frac{\lambda}{\Delta\lambda}=kN
+Bitta tirqish ‖ Одна щель ‖ Single slit ‖ a\sin\varphi=k\lambda\ \ \text{(minima)}
+Ajrata olish chegarasi (Reley) ‖ Предел разрешения (Рэлей) ‖ Rayleigh criterion ‖ \theta_{\min}=1.22\frac{\lambda}{D}
+Brewster burchagi ‖ Угол Брюстера ‖ Brewster angle ‖ \tan\theta_B=\frac{n_2}{n_1}
+Malyus qonuni ‖ Закон Малюса ‖ Malus's law ‖ I=I_0\cos^{2}\varphi ‖ Qutblanmagan nur birinchi polyarizatordan keyin I₀/2 bo'ladi. ‖ Неполяризованный свет после первого поляроида — I₀/2. ‖ Unpolarised light drops to I₀/2 after the first polariser.
+Bregg sharti ‖ Условие Брэгга ‖ Bragg's law ‖ 2d\sin\theta=k\lambda
+Kogerentlik uzunligi ‖ Длина когерентности ‖ Coherence length ‖ l_c\approx\frac{\lambda^{2}}{\Delta\lambda}
+Frenel zonalari ‖ Зоны Френеля ‖ Fresnel zones ‖ r_m=\sqrt{mb\lambda}\quad(\text{plane wave})
+
+# nisbiy ‖ 3 ‖ Maxsus nisbiylik nazariyasi ‖ Специальная теория относительности ‖ Special relativity
+Lorens faktori ‖ Лоренц-фактор ‖ Lorentz factor ‖ \gamma=\frac{1}{\sqrt{1-v^{2}/c^{2}}},\qquad \beta=\frac vc
+Vaqt sekinlashuvi ‖ Замедление времени ‖ Time dilation ‖ \Delta t=\gamma\,\Delta t_0
+Uzunlik qisqarishi ‖ Сокращение длины ‖ Length contraction ‖ l=\frac{l_0}{\gamma}
+Lorens almashtirishlari ‖ Преобразования Лоренца ‖ Lorentz transformation ‖ x'=\gamma(x-vt),\qquad t'=\gamma\left(t-\frac{vx}{c^{2}}\right)
+Tezliklarni qo'shish ‖ Сложение скоростей ‖ Velocity addition ‖ u=\frac{u'+v}{1+u'v/c^{2}}
+Relyativistik impuls va energiya ‖ Релятивистские импульс и энергия ‖ Momentum and energy ‖ p=\gamma mv,\qquad E=\gamma mc^{2},\qquad E_k=(\gamma-1)mc^{2}
+Tinchlikdagi energiya ‖ Энергия покоя ‖ Rest energy ‖ E_0=mc^{2}
+Energiya–impuls bog'lanishi ‖ Связь энергии и импульса ‖ Energy–momentum relation ‖ E^{2}=(pc)^{2}+(mc^{2})^{2} ‖ Invariant: to'qnashuv va yemirilish masalalarining eng qisqa kaliti. ‖ Инвариант — самый короткий ключ к задачам о распадах и столкновениях. ‖ This invariant is the shortest key to decay and collision problems.
+Relyativistik Dopler ‖ Релятивистский Доплер ‖ Relativistic Doppler ‖ \nu'=\nu\sqrt{\frac{1+\beta}{1-\beta}}\ \ \text{(approach)}
+Interval ‖ Интервал ‖ Spacetime interval ‖ s^{2}=c^{2}t^{2}-x^{2}-y^{2}-z^{2}=\text{inv}
+Rapidity ‖ Быстрота ‖ Rapidity ‖ \tanh\theta=\beta,\qquad \theta_{1+2}=\theta_1+\theta_2
+
+# kvant ‖ 3 ‖ Kvant fizikasi ‖ Квантовая физика ‖ Quantum physics
+Foton energiyasi ‖ Энергия фотона ‖ Photon energy ‖ E=h\nu=\frac{hc}{\lambda},\qquad p=\frac h\lambda
+Fotoeffekt (Eynshteyn) ‖ Фотоэффект (Эйнштейн) ‖ Photoelectric effect ‖ h\nu=A_{\text{out}}+\frac{mv_{\max}^{2}}2,\qquad eU_{\text{stop}}=h\nu-A
+Qizil chegara ‖ Красная граница ‖ Threshold ‖ \nu_{\min}=\frac Ah,\qquad \lambda_{\max}=\frac{hc}A
+De-Broyl to'lqin uzunligi ‖ Длина волны де Бройля ‖ de Broglie wavelength ‖ \lambda=\frac hp=\frac{h}{\sqrt{2meU}}
+Kompton effekti ‖ Эффект Комптона ‖ Compton scattering ‖ \Delta\lambda=\frac{h}{mc}(1-\cos\theta),\quad \frac{h}{m_ec}=2.43\ \mathrm{pm}
+Noaniqlik munosabati ‖ Соотношение неопределённостей ‖ Uncertainty principle ‖ \Delta x\,\Delta p\ge\frac\hbar2,\qquad \Delta E\,\Delta t\gtrsim\hbar ‖ Minimal energiyani baholash: p ~ ħ/Δx qo'ying. ‖ Оценка минимальной энергии: p ~ ħ/Δx. ‖ Estimate the ground energy with p ~ ħ/Δx.
+Shryodinger tenglamasi ‖ Уравнение Шрёдингера ‖ Schrödinger equation ‖ -\frac{\hbar^{2}}{2m}\psi''+U\psi=E\psi
+Potensial o'ra ‖ Потенциальная яма ‖ Particle in a box ‖ E_n=\frac{\pi^{2}\hbar^{2}n^{2}}{2mL^{2}}=\frac{h^{2}n^{2}}{8mL^{2}}
+Kvant ossillyator ‖ Квантовый осциллятор ‖ Quantum oscillator ‖ E_n=\hbar\omega\left(n+\tfrac12\right)
+Tunnel effekti ‖ Туннельный эффект ‖ Tunnelling ‖ T\approx e^{-2\kappa a},\qquad \kappa=\frac{\sqrt{2m(U-E)}}{\hbar}
+Yorug'lik bosimi ‖ Давление света ‖ Radiation pressure ‖ p=\frac Ic(1+\rho)
+Plank formulasi ‖ Формула Планка ‖ Planck's law ‖ u(\nu,T)=\frac{8\pi h\nu^{3}}{c^{3}}\frac{1}{e^{h\nu/k_BT}-1}
+
+# atom ‖ 3 ‖ Atom va yadro fizikasi ‖ Атомная и ядерная физика ‖ Atomic and nuclear physics
+Bor modeli energiyasi ‖ Энергия в модели Бора ‖ Bohr energy levels ‖ E_n=-\frac{13.6\ \mathrm{eV}}{n^{2}}\,Z^{2}
+Bor radiusi ‖ Радиус Бора ‖ Bohr radius ‖ r_n=a_0\frac{n^{2}}Z,\qquad a_0=0.529\ \text{Å}
+Ridberg formulasi ‖ Формула Ридберга ‖ Rydberg formula ‖ \frac1\lambda=RZ^{2}\left(\frac1{n_1^{2}}-\frac1{n_2^{2}}\right),\quad R=1.097\cdot10^{7}\ \mathrm{m^{-1}}
+Impuls momentini kvantlash ‖ Квантование момента ‖ Angular momentum quantisation ‖ mvr=n\hbar
+Yadro tarkibi ‖ Состав ядра ‖ Nucleus ‖ A=Z+N,\qquad R\approx1.2\,A^{1/3}\ \mathrm{fm}
+Bog'lanish energiyasi ‖ Энергия связи ‖ Binding energy ‖ E_b=\left(Zm_p+Nm_n-M_{\text{nuc}}\right)c^{2},\quad 1\ \mathrm{u}\,c^{2}=931.5\ \mathrm{MeV}
+Radioaktiv yemirilish ‖ Радиоактивный распад ‖ Radioactive decay ‖ N=N_0\,2^{-t/T_{1/2}}=N_0e^{-\lambda t},\qquad T_{1/2}=\frac{\ln2}{\lambda}
+Aktivlik ‖ Активность ‖ Activity ‖ A=\lambda N,\qquad 1\ \mathrm{Bq}=1\ \mathrm{s^{-1}}
+Alfa va beta yemirilish ‖ Альфа- и бета-распад ‖ Alpha and beta decay ‖ {}^{A}_{Z}X\to{}^{A-4}_{Z-2}Y+{}^{4}_{2}\mathrm{He},\qquad {}^{A}_{Z}X\to{}^{A}_{Z+1}Y+e^{-}+\bar\nu_e
+Reaksiya energiyasi ‖ Энергия реакции ‖ Q-value ‖ Q=\left(\sum m_{\text{in}}-\sum m_{\text{out}}\right)c^{2}
+Yutilgan doza ‖ Поглощённая доза ‖ Absorbed dose ‖ D=\frac Em\ \ (\mathrm{Gy}),\qquad H=w_RD\ \ (\mathrm{Sv})
+Qatlam yutilishi ‖ Ослабление в слое ‖ Attenuation ‖ I=I_0e^{-\mu x}
+Mozli qonuni ‖ Закон Мозли ‖ Moseley's law ‖ \sqrt\nu\propto(Z-1)\quad(K_\alpha)
+
+# nazmex ‖ 4 ‖ Nazariy mexanika ‖ Теоретическая механика ‖ Analytical mechanics
+Lagranj funksiyasi ‖ Функция Лагранжа ‖ Lagrangian ‖ L=T-U
+Eyler–Lagranj tenglamalari ‖ Уравнения Эйлера–Лагранжа ‖ Euler–Lagrange equations ‖ \frac{d}{dt}\frac{\partial L}{\partial\dot q_i}-\frac{\partial L}{\partial q_i}=0 ‖ Murakkab bog'lanishli tizimlarda kuchlarsiz, faqat energiya orqali. ‖ Для систем со связями — без сил, только через энергию. ‖ Constrained systems without forces — energy only.
+Ta'sir prinsipi ‖ Принцип наименьшего действия ‖ Least action ‖ S=\int L\,dt,\qquad \delta S=0
+Umumlashgan impuls ‖ Обобщённый импульс ‖ Generalised momentum ‖ p_i=\frac{\partial L}{\partial\dot q_i},\qquad \frac{\partial L}{\partial q_i}=0\Rightarrow p_i=\text{const}
+Gamilton funksiyasi ‖ Функция Гамильтона ‖ Hamiltonian ‖ H=\sum p_i\dot q_i-L
+Gamilton tenglamalari ‖ Уравнения Гамильтона ‖ Hamilton's equations ‖ \dot q=\frac{\partial H}{\partial p},\qquad \dot p=-\frac{\partial H}{\partial q}
+Puasson qavslari ‖ Скобки Пуассона ‖ Poisson brackets ‖ \frac{df}{dt}=\{f,H\}+\frac{\partial f}{\partial t}
+Nyoter teoremasi ‖ Теорема Нётер ‖ Noether's theorem ‖ \text{symmetry}\iff\text{conserved quantity}
+Markaziy maydon ‖ Центральное поле ‖ Central force ‖ U_{\text{eff}}=U(r)+\frac{L^{2}}{2mr^{2}}
+Virial teoremasi ‖ Теорема о вириале ‖ Virial theorem ‖ U\propto r^{n}\Rightarrow2\langle T\rangle=n\langle U\rangle
+Adiabatik invariant ‖ Адиабатический инвариант ‖ Adiabatic invariant ‖ \oint p\,dq=\frac{E}{\nu}=\text{const}
+Normal modalar ‖ Нормальные моды ‖ Normal modes ‖ \det(K-\omega^{2}M)=0
+
+# maxwell ‖ 4 ‖ Elektrodinamika ‖ Электродинамика ‖ Electrodynamics
+Maksvell I (Gauss) ‖ Максвелл I (Гаусс) ‖ Maxwell I (Gauss) ‖ \nabla\cdot\vec E=\frac{\rho}{\varepsilon_0}
+Maksvell II ‖ Максвелл II ‖ Maxwell II ‖ \nabla\cdot\vec B=0
+Maksvell III (Faradey) ‖ Максвелл III (Фарадей) ‖ Maxwell III (Faraday) ‖ \nabla\times\vec E=-\frac{\partial\vec B}{\partial t}
+Maksvell IV (Amper–Maksvell) ‖ Максвелл IV (Ампер–Максвелл) ‖ Maxwell IV (Ampère–Maxwell) ‖ \nabla\times\vec B=\mu_0\vec j+\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}
+Uzluksizlik tenglamasi ‖ Уравнение непрерывности ‖ Charge continuity ‖ \frac{\partial\rho}{\partial t}+\nabla\cdot\vec j=0
+Potensiallar ‖ Потенциалы ‖ Potentials ‖ \vec B=\nabla\times\vec A,\qquad \vec E=-\nabla\varphi-\frac{\partial\vec A}{\partial t}
+To'lqin tenglamasi ‖ Волновое уравнение ‖ Wave equation ‖ \nabla^{2}\vec E=\frac{1}{c^{2}}\frac{\partial^{2}\vec E}{\partial t^{2}},\qquad E=cB
+Poynting vektori ‖ Вектор Пойнтинга ‖ Poynting vector ‖ \vec S=\frac{1}{\mu_0}\vec E\times\vec B,\qquad I=\langle S\rangle=\frac12c\varepsilon_0E_0^{2}
+Energiya zichligi ‖ Плотность энергии ‖ Field energy density ‖ w=\frac{\varepsilon_0E^{2}}2+\frac{B^{2}}{2\mu_0}
+Larmor formulasi ‖ Формула Лармора ‖ Larmor formula ‖ P=\frac{q^{2}a^{2}}{6\pi\varepsilon_0c^{3}}
+Dielektrikda maydon ‖ Поле в диэлектрике ‖ Fields in matter ‖ \vec D=\varepsilon_0\vec E+\vec P=\varepsilon\varepsilon_0\vec E,\qquad \vec B=\mu_0(\vec H+\vec M)
+Teri effekti ‖ Скин-эффект ‖ Skin depth ‖ \delta=\sqrt{\frac{2}{\mu_0\mu\sigma\omega}}
+
+# statfiz ‖ 4 ‖ Statistik fizika ‖ Статистическая физика ‖ Statistical physics
+Bolsman taqsimoti ‖ Распределение Больцмана ‖ Boltzmann distribution ‖ \frac{N_2}{N_1}=\frac{g_2}{g_1}e^{-\Delta E/k_BT}
+Statistik yig'indi ‖ Статистическая сумма ‖ Partition function ‖ Z=\sum_ie^{-E_i/k_BT},\qquad F=-k_BT\ln Z
+O'rtacha energiya ‖ Средняя энергия ‖ Mean energy ‖ \langle E\rangle=-\frac{\partial\ln Z}{\partial\beta},\qquad \beta=\frac1{k_BT}
+Teng taqsimot ‖ Равнораспределение ‖ Equipartition ‖ \langle E\rangle=\frac12k_BT\ \text{per quadratic term}
+Maksvell taqsimoti ‖ Распределение Максвелла ‖ Maxwell distribution ‖ f(v)=4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^{2}e^{-mv^{2}/2k_BT}
+Fermi–Dirak ‖ Ферми–Дирак ‖ Fermi–Dirac ‖ \langle n\rangle=\frac{1}{e^{(E-\mu)/k_BT}+1}
+Boze–Eynshteyn ‖ Бозе–Эйнштейн ‖ Bose–Einstein ‖ \langle n\rangle=\frac{1}{e^{(E-\mu)/k_BT}-1}
+Termodinamik potensiallar ‖ Термодинамические потенциалы ‖ Thermodynamic potentials ‖ F=U-TS,\qquad G=U-TS+pV,\qquad dG=-S\,dT+V\,dp
+Maksvell munosabati ‖ Соотношение Максвелла ‖ Maxwell relation ‖ \left(\frac{\partial S}{\partial V}\right)_T=\left(\frac{\partial p}{\partial T}\right)_V
+Fluktuatsiyalar ‖ Флуктуации ‖ Fluctuations ‖ \langle\Delta E^{2}\rangle=k_BT^{2}C_V,\qquad \frac{\Delta N}{N}\sim\frac{1}{\sqrt N}
+Diffuziya (Eynshteyn) ‖ Диффузия (Эйнштейн) ‖ Diffusion ‖ \langle x^{2}\rangle=2Dt,\qquad D=\frac{k_BT}{6\pi\eta r}
+Debay T³ qonuni ‖ Закон Дебая T³ ‖ Debye T³ law ‖ C_V\propto T^{3}\quad(T\ll\Theta_D)
+
+# olimp ‖ 4 ‖ Olimpiada usullari ‖ Олимпиадные методы ‖ Olympiad techniques
+O'lchamlar tahlili ‖ Анализ размерностей ‖ Dimensional analysis ‖ T=C\,l^{a}m^{b}g^{c}\ \Rightarrow\ T=C\sqrt{l/g} ‖ Javob formulasini topishning eng tez yo'li; o'lchamsiz koeffitsiyent C qoladi. ‖ Самый быстрый путь к формуле ответа; остаётся безразмерный C. ‖ The fastest route to the answer's form; only a dimensionless C remains.
+Kichik parametrlar ‖ Малые параметры ‖ Small-parameter expansions ‖ (1+x)^{n}\approx1+nx,\quad \sin x\approx x,\quad \cos x\approx1-\frac{x^{2}}2,\quad e^{x}\approx1+x
+Tekshirish: chegaraviy holatlar ‖ Проверка предельными случаями ‖ Limiting cases ‖ m_2\to0,\ \alpha\to0,\ \mu\to\infty\ \Rightarrow\ \text{known answer?}
+Sanoq sistemasini tanlash ‖ Выбор системы отсчёта ‖ Choosing the frame ‖ \text{CM frame}:\ \sum\vec p=0
+Simmetriya va superpozitsiya ‖ Симметрия и суперпозиция ‖ Symmetry and superposition ‖ \text{hole}=\text{full}+(\text{negative piece})
+Virtual ko'chish prinsipi ‖ Принцип виртуальных перемещений ‖ Virtual work ‖ \sum\vec F_i\cdot\delta\vec r_i=0
+Cheksiz zanjir ‖ Бесконечная цепочка ‖ Infinite ladder ‖ R=R_1+\frac{R_2R}{R_2+R}\Rightarrow R=\frac{R_1+\sqrt{R_1^{2}+4R_1R_2}}{2} ‖ Bitta bo'g'inni olib tashlash zanjirni o'zgartirmaydi. ‖ Отбрасывание одного звена цепь не меняет. ‖ Removing one link leaves the chain unchanged.
+Xatoliklar ‖ Погрешности ‖ Error propagation ‖ \frac{\Delta f}{f}=\sqrt{\sum\left(n_i\frac{\Delta x_i}{x_i}\right)^{2}}\quad(f=\prod x_i^{n_i})
+Chiziqlashtirish ‖ Линеаризация ‖ Linearising data ‖ y=ax^{n}\Rightarrow\ln y=\ln a+n\ln x
+Eng kichik kvadratlar ‖ Метод наименьших квадратов ‖ Least squares ‖ a=\frac{\overline{xy}-\bar x\bar y}{\overline{x^{2}}-\bar x^{2}},\qquad b=\bar y-a\bar x
+Tartib bo'yicha baholash ‖ Оценки по порядку величины ‖ Fermi estimates ‖ \text{round to }10^{n},\ \text{multiply exponents}
+</script>
+<script type="text/plain" id="th">
+# const
+Fizik kattalik = son × birlik. Hisobni boshlashdan oldin hammasini SI ga o'tkazing, javobni esa o'lchami bo'yicha tekshiring: tenglikning ikki tomoni bir xil birlikda bo'lishi shart. Doimiylarni yodlashning eng foydali usuli — tartibini bilish: $c\sim10^{8}$, $G\sim10^{-10}$, $h\sim10^{-33}$, $e\sim10^{-19}$, $k_B\sim10^{-23}$, $N_A\sim10^{24}$. ‖ Физическая величина = число × единица. Перед расчётом переведите всё в СИ, а ответ проверьте по размерности: обе части равенства должны иметь одинаковые единицы. Полезнее всего помнить порядки констант: $c\sim10^{8}$, $G\sim10^{-10}$, $h\sim10^{-33}$, $e\sim10^{-19}$, $k_B\sim10^{-23}$, $N_A\sim10^{24}$. ‖ A physical quantity is a number times a unit. Convert everything to SI before calculating and check the answer's dimensions: both sides of an equation must carry the same units. The most useful thing to memorise is the order of each constant: $c\sim10^{8}$, $G\sim10^{-10}$, $h\sim10^{-33}$, $e\sim10^{-19}$, $k_B\sim10^{-23}$, $N_A\sim10^{24}$.
+# kin
+Kinematika harakatni sababsiz tavsiflaydi: koordinata, tezlik, tezlanish. Tezlik — koordinataning vaqt bo'yicha hosilasi, tezlanish — tezlikning hosilasi; grafikda tezlik og'ish, yo'l esa $v(t)$ ostidagi yuz. Gorizontal va vertikal harakatlar bir-biridan mustaqil — otilgan jism masalasini ikkita oddiy masalaga ajrating. Nisbiy harakatda qulay sanoq sistemasini tanlash ko'pincha butun yechim. ‖ Кинематика описывает движение без причин: координата, скорость, ускорение. Скорость — производная координаты, ускорение — производная скорости; на графике скорость — наклон, путь — площадь под $v(t)$. Горизонтальное и вертикальное движения независимы — бросок раскладывается на две простые задачи. В задачах на относительное движение удачная система отсчёта часто и есть решение. ‖ Kinematics describes motion without causes: position, velocity, acceleration. Velocity is the time derivative of position, acceleration of velocity; on a graph velocity is a slope and distance is the area under $v(t)$. Horizontal and vertical motions are independent, so a projectile splits into two easy problems. In relative-motion problems the right frame of reference is often the whole solution.
+# din
+Nyuton qonunlari harakat sababini — kuchni beradi. Algoritm: har bir jism uchun rasm chizing, barcha kuchlarni belgilang, o'qlarni tezlanish bo'ylab tanlang, har o'qqa $\sum F=ma$ yozing. Ip va blok masalalarida bog'lanish tenglamalarini (tezlanishlar orasidagi munosabat) unutmang. Ishqalanish: tinch holatda $F\le\mu N$, sirpanishda $F=\mu N$ — avval jism qo'zg'aladimi, tekshiring. ‖ Законы Ньютона дают причину движения — силу. Алгоритм: рисунок для каждого тела, все силы, оси вдоль ускорения, для каждой оси $\sum F=ma$. В задачах с нитями и блоками не забывайте уравнения связей (соотношения ускорений). Трение: в покое $F\le\mu N$, при скольжении $F=\mu N$ — сначала проверьте, сдвинется ли тело. ‖ Newton's laws give the cause of motion — force. Method: a sketch for each body, every force, axes along the acceleration, $\sum F=ma$ on each axis. With strings and pulleys don't forget the constraint equations linking accelerations. Friction: at rest $F\le\mu N$, sliding $F=\mu N$ — first check whether the body moves at all.
+# energ
+Energiya usuli vaqtni chetlab o'tadi: boshlang'ich va oxirgi holatni solishtiring. Faqat konservativ kuchlar (og'irlik, elastiklik) ishlasa mexanik energiya saqlanadi; ishqalanish uni issiqlikka aylantiradi. Ish — kuch va ko'chish skalyar ko'paytmasi, quvvat — ish tezligi. Egri yo'l bo'ylab harakatda kuchlarni emas, energiyani hisoblash ancha oson. ‖ Энергетический метод обходит время: сравните начальное и конечное состояния. Если работают только консервативные силы (тяжесть, упругость), механическая энергия сохраняется; трение переводит её в тепло. Работа — скалярное произведение силы на перемещение, мощность — скорость совершения работы. При движении по криволинейному пути считать энергию гораздо проще, чем силы. ‖ The energy method skips time: compare the initial and final states. If only conservative forces (gravity, springs) do work, mechanical energy is conserved; friction turns it into heat. Work is the dot product of force and displacement; power is the rate of doing work. On curved paths energy is far easier than forces.
+# impuls
+Impuls tashqi kuchlar yig'indisi nolga teng bo'lgan har qanday tizimda saqlanadi — hatto ichki kuchlar juda katta bo'lsa ham (portlash, to'qnashuv). Energiya esa faqat elastik urilishda saqlanadi. Massa markazi tizim go'yo bitta zarrachadek harakatlanadi. To'qnashuvni massa markazi sistemasida ko'rish eng toza yechimni beradi. ‖ Импульс сохраняется в любой системе с нулевой суммой внешних сил — даже при огромных внутренних силах (взрыв, удар). Энергия же сохраняется только при упругом ударе. Центр масс движется как одна частица. Удар проще всего рассматривать в системе центра масс. ‖ Momentum is conserved whenever the net external force is zero — even with huge internal forces (explosions, collisions). Kinetic energy is conserved only in elastic collisions. The centre of mass moves like a single particle. Collisions look cleanest in the centre-of-mass frame.
+# aylan
+Aylanma harakat ilgarilanma harakatning to'liq o'xshashi: $x\to\varphi$, $v\to\omega$, $m\to I$, $F\to M$, $p\to L$. Inersiya momenti massaning o'qdan qanday uzoqlikda taqsimlanganiga bog'liq. Dumalashda ham ilgarilanma, ham aylanma energiya bor, sirpanishsiz shart $v=\omega R$. Muvozanat masalalarida moment o'qini noma'lum kuchlar qo'yilgan nuqtadan oling — ular tenglamadan chiqib ketadi. ‖ Вращение — полный аналог поступательного движения: $x\to\varphi$, $v\to\omega$, $m\to I$, $F\to M$, $p\to L$. Момент инерции зависит от того, как далеко от оси распределена масса. При качении есть и поступательная, и вращательная энергия, условие без проскальзывания $v=\omega R$. В задачах на равновесие берите ось моментов в точке приложения неизвестных сил — они выпадут из уравнения. ‖ Rotation mirrors translation exactly: $x\to\varphi$, $v\to\omega$, $m\to I$, $F\to M$, $p\to L$. The moment of inertia depends on how far from the axis the mass sits. Rolling carries both translational and rotational energy, with $v=\omega R$ for no slipping. In equilibrium problems take torques about the point where unknown forces act — they drop out.
+# grav
+Tortishish kuchi masofa kvadratiga teskari proporsional. Shar simmetrik jism tashqarisida butun massasi markazga to'plangandek tortadi. Orbitadagi harakatda tortishish markazga intilma kuchni beradi; energiya va impuls momentining saqlanishi Kepler qonunlarini beradi. Bog'langan orbitada umumiy energiya manfiy, qochish uchun u nolga yetishi kerak. ‖ Сила тяготения обратно пропорциональна квадрату расстояния. Сферически симметричное тело снаружи притягивает так, будто вся масса в центре. На орбите тяготение даёт центростремительную силу; сохранение энергии и момента импульса даёт законы Кеплера. На связанной орбите полная энергия отрицательна, для ухода она должна дойти до нуля. ‖ Gravity falls off as the inverse square of distance. Outside a spherically symmetric body it pulls as if all the mass were at the centre. In orbit, gravity provides the centripetal force; conservation of energy and angular momentum gives Kepler's laws. A bound orbit has negative total energy; escape needs it to reach zero.
+# gidro
+Suyuqlik bosimi faqat chuqurlikka bog'liq, idish shakliga emas. Arximed kuchi — siqib chiqarilgan suyuqlik og'irligi; jism o'rtacha zichligi suyuqlikdan kichik bo'lsa suzadi. Oqayotgan suyuqlikda energiya saqlanishi Bernulli tenglamasini beradi: tezlik oshgan joyda bosim kamayadi. Qovushqoqlik va turbulentlikni Reynolds soni belgilaydi. ‖ Давление жидкости зависит только от глубины, а не от формы сосуда. Сила Архимеда — вес вытесненной жидкости; тело плавает, если его средняя плотность меньше плотности жидкости. Сохранение энергии в потоке даёт уравнение Бернулли: где скорость больше, давление меньше. Вязкость и турбулентность определяются числом Рейнольдса. ‖ Fluid pressure depends only on depth, not on the vessel's shape. Buoyancy equals the weight of displaced fluid; a body floats if its mean density is below the fluid's. Energy conservation in a flow gives Bernoulli's equation: where speed is higher, pressure is lower. Viscosity and turbulence are governed by the Reynolds number.
+# tebr
+Muvozanatdan siljishga proporsional qaytaruvchi kuch har doim garmonik tebranish beradi: $\ddot x+\omega^{2}x=0$. Davrni topish uchun tenglamani shu ko'rinishga keltiring — $\omega^{2}$ oldidagi koeffitsiyent javob. Tebranish energiyasi kinetik va potensial o'rtasida almashinadi. Ishqalanish so'nishga, tashqi davriy kuch esa rezonansga olib keladi. ‖ Возвращающая сила, пропорциональная смещению, всегда даёт гармонические колебания: $\ddot x+\omega^{2}x=0$. Чтобы найти период, приведите уравнение к этому виду — коэффициент при $x$ и есть $\omega^{2}$. Энергия колебаний переходит из кинетической в потенциальную и обратно. Трение приводит к затуханию, внешняя периодическая сила — к резонансу. ‖ A restoring force proportional to displacement always gives simple harmonic motion: $\ddot x+\omega^{2}x=0$. To find the period, bring the equation into this form — the coefficient of $x$ is $\omega^{2}$. Energy swaps between kinetic and potential. Friction causes damping; a periodic driving force causes resonance.
+# tolq
+To'lqin — tebranishning fazoda tarqalishi; modda emas, energiya ko'chadi. Tezlik muhitga bog'liq, chastota esa manbaga: muhit almashganda chastota saqlanadi, to'lqin uzunligi o'zgaradi. Ikki to'lqin uchrashganda yo'l farqi interferensiyani belgilaydi. Turg'un to'lqinda chegaralarda tugun yoki do'nglik bo'ladi — shundan tor va trubalarning chastotalari kelib chiqadi. ‖ Волна — распространение колебаний в пространстве; переносится энергия, а не вещество. Скорость зависит от среды, частота — от источника: при переходе в другую среду частота сохраняется, длина волны меняется. При встрече волн разность хода определяет интерференцию. В стоячей волне на границах узлы или пучности — отсюда частоты струн и труб. ‖ A wave is an oscillation travelling through space; it carries energy, not matter. Speed depends on the medium, frequency on the source: entering a new medium keeps the frequency and changes the wavelength. Where waves meet, the path difference decides interference. A standing wave has nodes or antinodes at the boundaries — that sets the frequencies of strings and pipes.
+# mkt
+Gaz bosimi molekulalarning devorga urilishidan kelib chiqadi. Harorat — molekulalar o'rtacha kinetik energiyasining o'lchovi: $\bar E_k=\frac32k_BT$. Ideal gaz holat tenglamasi barcha izojarayonlarni o'z ichiga oladi — bitta kattalik o'zgarmas bo'lsa, qolgan ikkitasi orasidagi bog'lanish chiqadi. Haroratni har doim kelvinda oling. ‖ Давление газа создают удары молекул о стенки. Температура — мера средней кинетической энергии молекул: $\bar E_k=\frac32k_BT$. Уравнение состояния идеального газа содержит все изопроцессы — фиксируя одну величину, получаем связь двух других. Температуру всегда берите в кельвинах. ‖ Gas pressure comes from molecules hitting the walls. Temperature measures the mean kinetic energy of molecules: $\bar E_k=\frac32k_BT$. The ideal gas law contains every special process — fix one quantity and get the relation between the other two. Always use kelvins.
+# termo
+Birinchi qonun — energiya saqlanishi: berilgan issiqlik ichki energiyani oshiradi va ish bajaradi. Ikkinchi qonun yo'nalishni belgilaydi: issiqlik o'z-o'zidan sovuqdan issiqqa o'tmaydi, izolyatsiyalangan tizim entropiyasi kamaymaydi. Shundan Karno chegarasi kelib chiqadi. $pV$ diagrammada ish — egri chiziq ostidagi yuz, siklda — sikl ichidagi yuz. ‖ Первое начало — сохранение энергии: подведённое тепло увеличивает внутреннюю энергию и совершает работу. Второе начало задаёт направление: тепло само не переходит от холодного к горячему, энтропия изолированной системы не убывает. Отсюда предел Карно. На диаграмме $pV$ работа — площадь под кривой, за цикл — площадь цикла. ‖ The first law is energy conservation: heat supplied raises internal energy and does work. The second law sets the direction: heat does not flow by itself from cold to hot, and an isolated system's entropy never decreases. That gives the Carnot limit. On a $pV$ diagram, work is the area under the curve; per cycle, the area enclosed.
+# elstat
+Zaryadlar maydon hosil qiladi, maydon boshqa zaryadlarga kuch bilan ta'sir qiladi. Maydon — vektor, potensial — skalyar; potensiallarni qo'shish ancha oson. Simmetrik taqsimotlarda Gauss teoremasi maydonni darhol beradi. O'tkazgich ichida maydon nol, zaryad sirtda. Kondensator — energiya saqlovchi; manbadan uzilganda zaryad, ulangan holda kuchlanish o'zgarmaydi. ‖ Заряды создают поле, поле действует на другие заряды. Поле — вектор, потенциал — скаляр; потенциалы складывать гораздо проще. При симметричном распределении теорема Гаусса сразу даёт поле. Внутри проводника поле равно нулю, заряд на поверхности. Конденсатор хранит энергию; отключённый от источника сохраняет заряд, подключённый — напряжение. ‖ Charges create fields; fields push on other charges. The field is a vector, the potential a scalar — potentials are much easier to add. For symmetric distributions Gauss's law gives the field at once. Inside a conductor the field is zero and charge sits on the surface. A capacitor stores energy; disconnected it keeps its charge, connected it keeps its voltage.
+# tok
+Tok — zaryadlarning tartibli harakati. Om qonuni zanjirning har bir qismiga, Kirxgof qoidalari esa butun zanjirga qo'llanadi (zaryad va energiya saqlanishi). Murakkab zanjirni avval soddalashtiring: ketma-ket va parallel qismlar, simmetriya, teng potensialli nuqtalar. Manbaning ichki qarshiligi kuchlanishni tok oshgani sari kamaytiradi. ‖ Ток — упорядоченное движение зарядов. Закон Ома применяется к участку, правила Кирхгофа — ко всей цепи (сохранение заряда и энергии). Сложную цепь сначала упростите: последовательные и параллельные участки, симметрия, точки равного потенциала. Внутреннее сопротивление источника снижает напряжение с ростом тока. ‖ Current is the ordered flow of charge. Ohm's law applies to a section, Kirchhoff's rules to the whole circuit (conservation of charge and energy). Simplify a complex circuit first: series and parallel parts, symmetry, points at equal potential. A source's internal resistance lowers the terminal voltage as current rises.
+# magnit
+Magnit maydon harakatdagi zaryadlarga ta'sir qiladi va o'zi toklardan hosil bo'ladi. Lorens kuchi tezlikka perpendikulyar — u ish bajarmaydi, faqat yo'nalishni buradi, shuning uchun zarracha aylana yoki vint chiziq bo'ylab harakatlanadi. Yo'nalishlarni o'ng qo'l qoidasi bilan toping. Simmetrik toklar uchun Amper teoremasi maydonni bir qatorda beradi. ‖ Магнитное поле действует на движущиеся заряды и само создаётся токами. Сила Лоренца перпендикулярна скорости — она не совершает работы, а только поворачивает, поэтому частица движется по окружности или винтовой линии. Направления — по правилу правой руки. Для симметричных токов теорема о циркуляции даёт поле в одну строку. ‖ A magnetic field acts on moving charges and is itself made by currents. The Lorentz force is perpendicular to velocity — it does no work, only turns the path, so particles move in circles or helices. Find directions with the right-hand rule. For symmetric currents Ampère's law gives the field in one line.
+# induk
+Magnit oqimi o'zgarsa EYuK paydo bo'ladi — oqim maydon, yuz yoki burchak hisobiga o'zgarishi mumkin. Lens qoidasi yo'nalishni beradi: induksion tok o'zgarishga qarshilik qiladi. Induktivlik tokning keskin o'zgarishiga to'sqinlik qiladi, kondensator — kuchlanishning. O'zgaruvchan tokda $L$ va $C$ chastotaga bog'liq qarshilik ko'rsatadi; ular teng bo'lganda rezonans. ‖ Изменение магнитного потока создаёт ЭДС — поток меняется за счёт поля, площади или угла. Правило Ленца даёт направление: индукционный ток препятствует изменению. Индуктивность мешает резкому изменению тока, ёмкость — напряжения. В цепи переменного тока $L$ и $C$ дают сопротивление, зависящее от частоты; при их равенстве — резонанс. ‖ A changing magnetic flux induces an EMF — via the field, the area or the angle. Lenz's rule gives the direction: the induced current opposes the change. An inductor resists sudden changes of current, a capacitor of voltage. In AC circuits $L$ and $C$ give frequency-dependent opposition; when they cancel you get resonance.
+# geoopt
+Yorug'lik to'g'ri chiziq bo'ylab tarqaladi va chegarada qaytadi yoki sinadi. Zichroq muhitga (n katta) o'tganda nur normalga yaqinlashadi. Linza va ko'zgu masalalarida avval chizma chizing: uchta xarakterli nur tasvirni beradi, so'ng formula bilan tekshiring. Ishoralar qoidasini bitta tizimda ushlang. ‖ Свет распространяется прямолинейно и на границе отражается или преломляется. При переходе в оптически более плотную среду (больше n) луч приближается к нормали. В задачах о линзах и зеркалах сначала постройте чертёж: три характерных луча дают изображение, затем проверьте формулой. Придерживайтесь одного правила знаков. ‖ Light travels in straight lines and reflects or refracts at boundaries. Entering a denser medium (larger n), the ray bends toward the normal. For lenses and mirrors draw first: three standard rays give the image, then check with the formula. Keep one sign convention throughout.
+# tolopt
+Yorug'lik to'lqin bo'lgani uchun interferensiya, difraksiya va qutblanish kuzatiladi. Interferensiyada kalit — optik yo'l farqi ($n$ × geometrik yo'l) va qaytishdagi yarim to'lqin yo'qolishi. Difraksiya to'siq o'lchami to'lqin uzunligiga yaqin bo'lganda sezilarli va asboblarning ajrata olish chegarasini belgilaydi. ‖ Поскольку свет — волна, наблюдаются интерференция, дифракция и поляризация. Ключ интерференции — оптическая разность хода ($n$ × геометрический путь) и потеря полуволны при отражении. Дифракция заметна, когда размер препятствия близок к длине волны, и ограничивает разрешение приборов. ‖ Because light is a wave, it interferes, diffracts and polarises. The key to interference is the optical path difference ($n$ × geometric path) and the half-wave loss on reflection. Diffraction matters when obstacles are near the wavelength in size and limits the resolution of instruments.
+# nisbiy
+Ikki postulat: fizika qonunlari barcha inersial sistemalarda bir xil, yorug'lik tezligi hamma uchun $c$. Shundan vaqt sekinlashadi, uzunlik qisqaradi, bir vaqtlilik nisbiy bo'ladi. Massa — energiya shakli: $E_0=mc^{2}$. Masalalarda $E^{2}-(pc)^{2}$ invariantidan foydalaning; $\gamma$ ni avval hisoblab oling. ‖ Два постулата: законы физики одинаковы во всех инерциальных системах, скорость света для всех равна $c$. Отсюда замедление времени, сокращение длины, относительность одновременности. Масса — форма энергии: $E_0=mc^{2}$. В задачах используйте инвариант $E^{2}-(pc)^{2}$; сначала найдите $\gamma$. ‖ Two postulates: the laws of physics are the same in every inertial frame, and light has speed $c$ for everyone. Hence time dilation, length contraction and relative simultaneity. Mass is a form of energy: $E_0=mc^{2}$. In problems use the invariant $E^{2}-(pc)^{2}$ and compute $\gamma$ first.
+# kvant
+Energiya va boshqa kattaliklar porsiyalar (kvantlar) bilan almashinadi. Yorug'lik zarracha (foton) xossasini, zarrachalar esa to'lqin xossasini namoyon qiladi. Fotoeffektda elektron energiyasi intensivlikka emas, chastotaga bog'liq. Noaniqlik munosabati tartibli baholar beradi; aniq javob uchun Shryodinger tenglamasi kerak. ‖ Энергия и другие величины передаются порциями (квантами). Свет проявляет свойства частиц (фотонов), частицы — свойства волн. При фотоэффекте энергия электрона зависит от частоты, а не от интенсивности. Соотношение неопределённостей даёт оценки порядка величины; точный ответ — из уравнения Шрёдингера. ‖ Energy and other quantities are exchanged in lumps (quanta). Light shows particle properties (photons), particles show wave properties. In the photoelectric effect the electron's energy depends on frequency, not intensity. The uncertainty principle gives order-of-magnitude estimates; exact answers need the Schrödinger equation.
+# atom
+Atomda elektronlar faqat ruxsat etilgan energiya sathlarida bo'ladi; sathlar orasidagi o'tish ma'lum to'lqin uzunlikdagi foton chiqaradi yoki yutadi. Yadro proton va neytronlardan iborat, ularni kuchli o'zaro ta'sir bog'laydi; massa defekti bog'lanish energiyasiga teng. Radioaktiv yemirilish tasodifiy, lekin ko'p yadrolar uchun eksponensial qonunga bo'ysunadi. Reaksiyalarda zaryad va massa soni saqlanadi. ‖ Электроны в атоме находятся только на разрешённых уровнях; переход между ними излучает или поглощает фотон определённой длины волны. Ядро состоит из протонов и нейтронов, связанных сильным взаимодействием; дефект масс равен энергии связи. Радиоактивный распад случаен, но для многих ядер подчиняется экспоненциальному закону. В реакциях сохраняются заряд и массовое число. ‖ Electrons in atoms occupy only allowed energy levels; a jump between levels emits or absorbs a photon of definite wavelength. The nucleus is made of protons and neutrons held by the strong force; the mass defect equals the binding energy. Radioactive decay is random but for many nuclei follows an exponential law. Reactions conserve charge and mass number.
+# nazmex
+Lagranj usuli kuchlar o'rniga energiyalar bilan ishlaydi va bog'lanishlarni avtomatik hisobga oladi: umumlashgan koordinatalarni tanlang, $T$ va $U$ ni yozing, Eyler–Lagranj tenglamalarini oling. Simmetriyalar saqlanuvchi kattaliklarni beradi (Nyoter). Gamilton usuli fazaviy fazoda ishlaydi va kvant mexanikasiga ko'prik. ‖ Метод Лагранжа работает с энергиями вместо сил и сам учитывает связи: выберите обобщённые координаты, запишите $T$ и $U$, получите уравнения Эйлера–Лагранжа. Симметрии дают сохраняющиеся величины (Нётер). Метод Гамильтона работает в фазовом пространстве и ведёт к квантовой механике. ‖ The Lagrangian method uses energies instead of forces and handles constraints automatically: choose generalised coordinates, write $T$ and $U$, derive the Euler–Lagrange equations. Symmetries give conserved quantities (Noether). The Hamiltonian method works in phase space and leads to quantum mechanics.
+# maxwell
+To'rt Maksvell tenglamasi butun klassik elektromagnetizmni o'z ichiga oladi: zaryad maydon manbai, magnit zaryad yo'q, o'zgaruvchan magnit maydon elektr maydon hosil qiladi va aksincha. Ulardan yorug'lik tezligida tarqaladigan elektromagnit to'lqinlar kelib chiqadi. Tezlanuvchi zaryad nurlanadi. ‖ Четыре уравнения Максвелла содержат всю классическую электродинамику: заряд — источник поля, магнитных зарядов нет, переменное магнитное поле порождает электрическое и наоборот. Из них следуют электромагнитные волны, бегущие со скоростью света. Ускоренный заряд излучает. ‖ Maxwell's four equations contain all of classical electromagnetism: charge sources the field, there are no magnetic charges, a changing magnetic field makes an electric one and vice versa. They predict electromagnetic waves travelling at the speed of light. Accelerated charges radiate.
+# statfiz
+Makroskopik xossalar juda ko'p zarrachalarning o'rtacha xatti-harakatidan kelib chiqadi. Asosiy vosita — Bolsman ko'paytuvchisi $e^{-E/k_BT}$ va statistik yig'indi $Z$: undan erkin energiya, o'rtacha energiya va issiqlik sig'imi hosil bo'ladi. Kvant zarrachalar Fermi–Dirak (fermionlar) yoki Boze–Eynshteyn (bozonlar) statistikasiga bo'ysunadi. ‖ Макроскопические свойства следуют из среднего поведения огромного числа частиц. Главный инструмент — больцмановский множитель $e^{-E/k_BT}$ и статсумма $Z$: из неё получаются свободная энергия, средняя энергия и теплоёмкость. Квантовые частицы подчиняются статистике Ферми–Дирака (фермионы) или Бозе–Эйнштейна (бозоны). ‖ Macroscopic properties emerge from the average behaviour of huge numbers of particles. The main tool is the Boltzmann factor $e^{-E/k_BT}$ and the partition function $Z$, which yields the free energy, mean energy and heat capacity. Quantum particles follow Fermi–Dirac (fermions) or Bose–Einstein (bosons) statistics.
+# olimp
+Olimpiada masalasi formulani eslash emas, modelni qurishdir. Tartib: hodisani tushuning → muhim va ahamiyatsiz omillarni ajrating → o'lchamlar tahlili bilan javob ko'rinishini taxmin qiling → tenglama yozing → chegaraviy holatlarda tekshiring. Kichik parametr bo'yicha yoyish, simmetriya, qulay sanoq sistemasi va saqlanish qonunlari — eng kuchli qurollar. Eksperimental turda: chiziqlashtirish, grafik, xatolik. ‖ Олимпиадная задача — это построение модели, а не вспоминание формулы. Порядок: понять явление → отделить важное от несущественного → оценить вид ответа анализом размерностей → записать уравнения → проверить предельными случаями. Разложение по малому параметру, симметрия, удобная система отсчёта и законы сохранения — самые сильные приёмы. В эксперименте: линеаризация, график, погрешность. ‖ An olympiad problem is about building a model, not recalling a formula. Order: understand the phenomenon → separate what matters → guess the answer's form by dimensional analysis → write the equations → check limiting cases. Small-parameter expansion, symmetry, a convenient frame and conservation laws are the strongest tools. In the experimental round: linearise, plot, estimate errors.
+</script>
+<script type="text/plain" id="qz">
+# const
+Yorug'lik tezligi taxminan? ‖ Скорость света примерно? ‖ Speed of light is about? ‖ $3\cdot10^{8}$ m/s ¦ $3\cdot10^{6}$ m/s ¦ $3\cdot10^{5}$ m/s ¦ $340$ m/s ‖ 0
+1 eV necha joul? ‖ 1 эВ — сколько джоулей? ‖ 1 eV in joules? ‖ $1.6\cdot10^{-31}$ ¦ $1.6\cdot10^{-19}$ ¦ $9.1\cdot10^{-19}$ ¦ $6.6\cdot10^{-34}$ ‖ 1
+36 km/soat = ? ‖ 36 км/ч = ? ‖ 36 km/h = ? ‖ $3.6$ m/s ¦ $36$ m/s ¦ $10$ m/s ¦ $100$ m/s ‖ 2
+# kin
+Tinch holatdan $a=3\ \mathrm{m/s^2}$, 4 s dan keyin tezlik? ‖ Из покоя $a=3$ м/с², скорость через 4 с? ‖ From rest, $a=3\ \mathrm{m/s^2}$, speed after 4 s? ‖ $7$ m/s ¦ $24$ m/s ¦ $1.33$ m/s ¦ $12$ m/s ‖ 3
+Qaysi burchakda otish uzoqligi maksimal (havosiz)? ‖ При каком угле дальность максимальна (без воздуха)? ‖ Which launch angle gives maximum range (no air)? ‖ $45^\circ$ ¦ $30^\circ$ ¦ $60^\circ$ ¦ $90^\circ$ ‖ 0
+45 m dan erkin tushish vaqti ($g=10$)? ‖ Время свободного падения с 45 м ($g=10$)? ‖ Free-fall time from 45 m ($g=10$)? ‖ $4.5$ s ¦ $3$ s ¦ $9$ s ¦ $2$ s ‖ 1
+# din
+5 kg jismga 20 N kuch. Tezlanish? ‖ На тело 5 кг действует 20 Н. Ускорение? ‖ 20 N on a 5 kg body. Acceleration? ‖ $100\ \mathrm{m/s^2}$ ¦ $0.25\ \mathrm{m/s^2}$ ¦ $4\ \mathrm{m/s^2}$ ¦ $15\ \mathrm{m/s^2}$ ‖ 2
+Tik yuqoriga $a=2$ bilan ko'tarilayotgan liftda 50 kg odam og'irligi ($g=10$)? ‖ Вес человека 50 кг в лифте, поднимающемся с $a=2$ ($g=10$)? ‖ Weight of a 50 kg person in a lift accelerating up at $a=2$ ($g=10$)? ‖ $400$ N ¦ $500$ N ¦ $100$ N ¦ $600$ N ‖ 3
+Prujina $k=200$ N/m 5 cm cho'zilgan. Kuch? ‖ Пружина $k=200$ Н/м растянута на 5 см. Сила? ‖ Spring $k=200$ N/m stretched 5 cm. Force? ‖ $10$ N ¦ $1000$ N ¦ $40$ N ¦ $0.25$ N ‖ 0
+# energ
+2 kg jism 3 m/s da. Kinetik energiya? ‖ Тело 2 кг при 3 м/с. Кинетическая энергия? ‖ 2 kg at 3 m/s. Kinetic energy? ‖ $6$ J ¦ $9$ J ¦ $18$ J ¦ $3$ J ‖ 1
+Tezlik 3 marta oshsa, kinetik energiya? ‖ Скорость выросла в 3 раза — кинетическая энергия? ‖ Speed tripled — kinetic energy? ‖ $\times3$ ¦ $\times6$ ¦ $\times9$ ¦ $\times27$ ‖ 2
+Gorizontal 10 N kuch jismni 5 m ga, kuchga $60^\circ$ burchak ostida siljitdi. Ish? ‖ Сила 10 Н, перемещение 5 м под углом $60^\circ$. Работа? ‖ 10 N, displacement 5 m at $60^\circ$ to the force. Work? ‖ $50$ J ¦ $43.3$ J ¦ $0$ J ¦ $25$ J ‖ 3
+# impuls
+3 kg jism 4 m/s da. Impuls? ‖ Тело 3 кг при 4 м/с. Импульс? ‖ 3 kg at 4 m/s. Momentum? ‖ $12\ \mathrm{kg\,m/s}$ ¦ $24\ \mathrm{kg\,m/s}$ ¦ $0.75\ \mathrm{kg\,m/s}$ ¦ $7\ \mathrm{kg\,m/s}$ ‖ 0
+Teng massali sharlar markaziy elastik urilishida nima bo'ladi? ‖ Равные массы, центральный упругий удар: что происходит? ‖ Equal masses, head-on elastic collision: what happens? ‖ Ikkalasi to'xtaydi / Оба останавливаются / Both stop ¦ Tezliklar almashadi / Обмен скоростями / They swap velocities ¦ Yopishadi / Слипаются / They stick ¦ Ikkalasi qaytadi / Оба отскакивают / Both bounce back ‖ 1
+5 N kuch 0.2 s ta'sir qildi. Impuls o'zgarishi? ‖ Сила 5 Н действует 0.2 с. Изменение импульса? ‖ 5 N acts for 0.2 s. Change in momentum? ‖ $25\ \mathrm{N\,s}$ ¦ $0.04\ \mathrm{N\,s}$ ¦ $1\ \mathrm{N\,s}$ ¦ $5.2\ \mathrm{N\,s}$ ‖ 2
+# aylan
+Yupqa halqaning (massa $m$, radius $R$) o'q atrofidagi inersiya momenti? ‖ Момент инерции тонкого кольца ($m$, $R$)? ‖ Moment of inertia of a thin ring ($m$, $R$) about its axis? ‖ $\frac12mR^{2}$ ¦ $\frac25mR^{2}$ ¦ $\frac13mR^{2}$ ¦ $mR^{2}$ ‖ 3
+2 m richag uchiga 30 N perpendikulyar kuch. Moment? ‖ Сила 30 Н перпендикулярно на конце рычага 2 м. Момент? ‖ 30 N perpendicular at the end of a 2 m lever. Torque? ‖ $60\ \mathrm{N\,m}$ ¦ $15\ \mathrm{N\,m}$ ¦ $32\ \mathrm{N\,m}$ ¦ $120\ \mathrm{N\,m}$ ‖ 0
+Bir xil balandlikdan qaysi biri birinchi tushadi? ‖ Что скатится первым с одной высоты? ‖ Which rolls down first from the same height? ‖ Halqa / Кольцо / Ring ¦ Yaxlit shar / Сплошной шар / Solid ball ¦ Disk / Диск / Disk ¦ Bir vaqtda / Одновременно / Same time ‖ 1
+# grav
+Yer sirtidan $R$ balandlikda $g$ necha marta kamayadi? ‖ Во сколько раз меньше $g$ на высоте $R$ над Землёй? ‖ By what factor is $g$ smaller at height $R$ above Earth? ‖ $2$ ¦ $\sqrt2$ ¦ $4$ ¦ $8$ ‖ 2
+Ikkinchi kosmik tezlik birinchisidan necha marta katta? ‖ Во сколько раз вторая космическая больше первой? ‖ Escape speed / orbital speed = ? ‖ $2$ ¦ $\sqrt2$ ¦ $\sqrt3$ ¦ $1.5$ ‖ 1
+Masofa 2 marta ortsa, tortishish kuchi? ‖ Расстояние вдвое больше — сила тяготения? ‖ Distance doubled — gravitational force? ‖ $\times2$ ¦ $\times\frac12$ ¦ $\times4$ ¦ $\times\frac14$ ‖ 3
+# gidro
+Arximed kuchi nimaga bog'liq EMAS? ‖ От чего НЕ зависит сила Архимеда? ‖ The buoyant force does NOT depend on? ‖ Jism zichligi / Плотность тела / Body density ¦ Suyuqlik zichligi / Плотность жидкости / Liquid density ¦ Botgan hajm / Погружённый объём / Submerged volume ¦ $g$ ‖ 0
+Gidravlik press: $S_2/S_1=50$, $F_1=20$ N. $F_2$? ‖ Гидропресс: $S_2/S_1=50$, $F_1=20$ Н. $F_2$? ‖ Hydraulic press $S_2/S_1=50$, $F_1=20$ N. $F_2$? ‖ $70$ N ¦ $0.4$ N ¦ $1000$ N ¦ $2500$ N ‖ 2
+Teshikdan oqib chiqish tezligi, suv sathi 5 m yuqori ($g=10$)? ‖ Скорость истечения, уровень на 5 м выше ($g=10$)? ‖ Efflux speed with water 5 m above the hole ($g=10$)? ‖ $5$ m/s ¦ $10$ m/s ¦ $50$ m/s ¦ $7.1$ m/s ‖ 1
+# tebr
+Prujinali mayatnik massasi 4 marta oshsa, davr? ‖ Масса груза на пружине ×4 — период? ‖ Mass on a spring ×4 — period? ‖ $\times4$ ¦ $\times16$ ¦ $\times\frac12$ ¦ $\times2$ ‖ 3
+Matematik mayatnik davri nimaga bog'liq emas (kichik amplituda)? ‖ От чего не зависит период маятника (малые колебания)? ‖ The period of a small-amplitude pendulum is independent of? ‖ Massa / Масса / Mass ¦ Uzunlik / Длина / Length ¦ $g$ ¦ Hech biri / Ни от чего / None ‖ 0
+Garmonik tebranishda qayerda tezlik maksimal? ‖ Где скорость максимальна при гармонических колебаниях? ‖ Where is the speed maximal in SHM? ‖ Chetki nuqtada / В крайней точке / At the extremes ¦ Hamma joyda bir xil / Везде одинакова / Everywhere equal ¦ Muvozanatda / В равновесии / At equilibrium ¦ $x=A/2$ da / При $x=A/2$ / At $x=A/2$ ‖ 2
+# tolq
+Tovush intensivligi 100 marta oshsa, daraja qancha oshadi? ‖ Интенсивность ×100 — на сколько растёт уровень? ‖ Intensity ×100 — level increase? ‖ $20$ dB ¦ $100$ dB ¦ $2$ dB ¦ $10$ dB ‖ 0
+Bir uchi yopiq truba, $L=0.85$ m, $v=340$. Asosiy chastota? ‖ Труба закрыта с одного конца, $L=0.85$ м, $v=340$. Основная частота? ‖ Closed-open pipe, $L=0.85$ m, $v=340$. Fundamental? ‖ $200$ Hz ¦ $100$ Hz ¦ $400$ Hz ¦ $50$ Hz ‖ 1
+Ko'ndalang to'lqin qayerda tarqala olmaydi? ‖ Где не распространяется поперечная волна? ‖ Where can a transverse wave not travel? ‖ Qattiq jismda / В твёрдом теле / In a solid ¦ Torda / В струне / On a string ¦ Gaz ichida / Внутри газа / Inside a gas ¦ Suv sirtida / На поверхности воды / On a water surface ‖ 2
+# mkt
+Harorat (K) 4 marta oshsa, $v_{\text{rms}}$? ‖ Температура (К) ×4 — $v_{\text{rms}}$? ‖ Temperature (K) ×4 — $v_{\text{rms}}$? ‖ $\times4$ ¦ $\times16$ ¦ $\times\sqrt2$ ¦ $\times2$ ‖ 3
+Izoxorik jarayonda $T$ 2 marta oshdi. Bosim? ‖ Изохорно $T$ выросла вдвое. Давление? ‖ Isochoric: $T$ doubled. Pressure? ‖ $\times2$ ¦ $\times\frac12$ ¦ $\times4$ ¦ O'zgarmaydi / Не меняется / Unchanged ‖ 0
+$27^\circ$C necha kelvin? ‖ $27^\circ$C — сколько кельвинов? ‖ $27^\circ$C in kelvin? ‖ $246$ K ¦ $300$ K ¦ $327$ K ¦ $273$ K ‖ 1
+# termo
+Adiabatik jarayonda nima nolga teng? ‖ Что равно нулю в адиабатном процессе? ‖ What is zero in an adiabatic process? ‖ $A$ ¦ $\Delta U$ ¦ $Q$ ¦ $\Delta T$ ‖ 2
+Izotermik jarayonda ideal gaz uchun? ‖ Изотермический процесс идеального газа? ‖ Isothermal process of an ideal gas? ‖ $Q=0$ ¦ $A=0$ ¦ $p=\text{const}$ ¦ $\Delta U=0$ ‖ 3
+Ikki atomli gaz uchun $\gamma=C_p/C_V$? ‖ $\gamma=C_p/C_V$ для двухатомного газа? ‖ $\gamma=C_p/C_V$ for a diatomic gas? ‖ $1.4$ ¦ $1.67$ ¦ $1.33$ ¦ $1$ ‖ 0
+# elstat
+Zaryadlar orasidagi masofa 3 marta oshsa, kuch? ‖ Расстояние между зарядами ×3 — сила? ‖ Distance between charges ×3 — force? ‖ $\times\frac13$ ¦ $\times\frac19$ ¦ $\times3$ ¦ $\times9$ ‖ 1
+Zaryadlangan o'tkazgich ichida maydon? ‖ Поле внутри заряженного проводника? ‖ Field inside a charged conductor? ‖ Maksimal / Максимально / Maximal ¦ Sirtdagidek / Как на поверхности / As at surface ¦ Nol / Ноль / Zero ¦ $\sigma/\varepsilon_0$ ‖ 2
+2 µF va 3 µF ketma-ket ulangan. Umumiy sig'im? ‖ 2 мкФ и 3 мкФ последовательно. Общая ёмкость? ‖ 2 µF and 3 µF in series. Total capacitance? ‖ $5$ µF ¦ $6$ µF ¦ $2.5$ µF ¦ $1.2$ µF ‖ 3
+# tok
+Uchta 6 Ω parallel. Umumiy qarshilik? ‖ Три по 6 Ом параллельно. Общее сопротивление? ‖ Three 6 Ω in parallel. Total? ‖ $2\ \Omega$ ¦ $18\ \Omega$ ¦ $3\ \Omega$ ¦ $6\ \Omega$ ‖ 0
+Simning uzunligi 2 marta oshsa va kesimi 2 marta kamaysa, qarshilik? ‖ Длина ×2, сечение ÷2 — сопротивление? ‖ Wire length ×2, area ÷2 — resistance? ‖ O'zgarmaydi / Не меняется / Same ¦ $\times4$ ¦ $\times2$ ¦ $\times\frac14$ ‖ 1
+2 A tok 5 Ω da 10 s. Issiqlik? ‖ Ток 2 А через 5 Ом за 10 с. Теплота? ‖ 2 A through 5 Ω for 10 s. Heat? ‖ $100$ J ¦ $20$ J ¦ $200$ J ¦ $50$ J ‖ 2
+# magnit
+Lorents kuchi zarracha ustida ish bajaradimi? ‖ Совершает ли сила Лоренца работу? ‖ Does the magnetic Lorentz force do work? ‖ Ha, doim / Да, всегда / Yes, always ¦ Faqat tezlanishda / Только при ускорении / Only when accelerating ¦ Zaryadga bog'liq / Зависит от заряда / Depends on charge ¦ Yo'q / Нет / No ‖ 3
+Siklotron chastotasi tezlikka bog'liqmi (norelyativistik)? ‖ Зависит ли циклотронная частота от скорости (нерелятивистски)? ‖ Does the cyclotron frequency depend on speed (non-relativistic)? ‖ Yo'q / Нет / No ¦ Ha, $\propto v$ / Да, $\propto v$ / Yes, $\propto v$ ¦ Ha, $\propto v^{2}$ / Да, $\propto v^{2}$ / Yes, $\propto v^{2}$ ¦ Ha, $\propto1/v$ / Да, $\propto1/v$ / Yes, $\propto1/v$ ‖ 0
+Bir yo'nalishdagi tokli parallel simlar? ‖ Параллельные провода с токами в одну сторону? ‖ Parallel wires with currents in the same direction? ‖ Itarishadi / Отталкиваются / Repel ¦ Tortishadi / Притягиваются / Attract ¦ Ta'sirlashmaydi / Не взаимодействуют / No force ¦ Aylanadi / Поворачиваются / Rotate ‖ 1
+# induk
+Lens qoidasi qaysi saqlanish qonunining natijasi? ‖ Правило Ленца — следствие какого закона сохранения? ‖ Lenz's law follows from conservation of? ‖ Zaryad / Заряда / Charge ¦ Impuls / Импульса / Momentum ¦ Energiya / Энергии / Energy ¦ Massa / Массы / Mass ‖ 2
+$L=1$ mH, $C=1$ µF. Rezonans siklik chastota? ‖ $L=1$ мГн, $C=1$ мкФ. Резонансная циклическая частота? ‖ $L=1$ mH, $C=1$ µF. Resonant angular frequency? ‖ $10^{3}$ rad/s ¦ $10^{6}$ rad/s ¦ $10^{9}$ rad/s ¦ $3.16\cdot10^{4}$ rad/s ‖ 3
+Transformator: $N_1=100$, $N_2=2000$, $U_1=10$ V. $U_2$? ‖ Трансформатор: $N_1=100$, $N_2=2000$, $U_1=10$ В. $U_2$? ‖ Transformer $N_1=100$, $N_2=2000$, $U_1=10$ V. $U_2$? ‖ $200$ V ¦ $0.5$ V ¦ $20$ V ¦ $2000$ V ‖ 0
+# geoopt
+Yassi ko'zguga 2 m yaqinlashsangiz, tasvir sizga qancha yaqinlashadi? ‖ Вы приблизились к зеркалу на 2 м. Насколько ближе изображение к вам? ‖ You move 2 m toward a plane mirror. How much closer is your image to you? ‖ $2$ m ¦ $4$ m ¦ $1$ m ¦ $0$ m ‖ 1
+$F=20$ cm linzaning optik kuchi? ‖ Оптическая сила линзы $F=20$ см? ‖ Power of a lens with $F=20$ cm? ‖ $20$ D ¦ $0.2$ D ¦ $5$ D ¦ $2$ D ‖ 2
+Buyum yig'uvchi linzaning fokusida. Tasvir qayerda? ‖ Предмет в фокусе собирающей линзы. Где изображение? ‖ Object at the focus of a converging lens. Image? ‖ $2F$ da / В $2F$ / At $2F$ ¦ Fokusda / В фокусе / At focus ¦ Linzada / На линзе / At the lens ¦ Cheksizlikda / На бесконечности / At infinity ‖ 3
+# tolopt
+Yung tajribasida $d$ 2 marta kamaysa, polosa kengligi? ‖ В опыте Юнга $d$ уменьшили вдвое. Ширина полосы? ‖ Young: slit spacing halved. Fringe spacing? ‖ $\times2$ ¦ $\times\frac12$ ¦ $\times4$ ¦ O'zgarmaydi / Не меняется / Same ‖ 0
+Malyus: polaroidlar orasida $60^\circ$. O'tgan ulush? ‖ Малюс: между поляроидами $60^\circ$. Доля прошедшего? ‖ Malus: $60^\circ$ between polarizers. Fraction transmitted? ‖ $\frac12$ ¦ $\frac14$ ¦ $\frac34$ ¦ $\frac{\sqrt3}2$ ‖ 1
+Osmon nima uchun ko'k? ‖ Почему небо голубое? ‖ Why is the sky blue? ‖ Qaytish / Отражение / Reflection ¦ Dispersiya prizmada / Дисперсия в призме / Prism dispersion ¦ Reley sochilishi $\propto\lambda^{-4}$ / Рэлеевское рассеяние $\propto\lambda^{-4}$ / Rayleigh scattering $\propto\lambda^{-4}$ ¦ Difraksiya / Дифракция / Diffraction ‖ 2
+# nisbiy
+$v=0.8c$ da $\gamma$? ‖ $\gamma$ при $v=0.8c$? ‖ $\gamma$ at $v=0.8c$? ‖ $1.25$ ¦ $1.67$ ¦ $0.6$ ¦ $2$ ‖ 1
+1 kg massaning tinchlik energiyasi? ‖ Энергия покоя 1 кг? ‖ Rest energy of 1 kg? ‖ $3\cdot10^{8}$ J ¦ $9\cdot10^{8}$ J ¦ $9\cdot10^{16}$ J ¦ $1.5\cdot10^{16}$ J ‖ 2
+$0.6c$ dagi 1 m sterjenning kuzatiladigan uzunligi? ‖ Наблюдаемая длина стержня 1 м при $0.6c$? ‖ Observed length of a 1 m rod at $0.6c$? ‖ $0.6$ m ¦ $1.25$ m ¦ $0.36$ m ¦ $0.8$ m ‖ 3
+# kvant
+Foton chastotasi 2 marta oshsa, impulsi? ‖ Частота фотона ×2 — импульс? ‖ Photon frequency ×2 — momentum? ‖ $\times2$ ¦ $\times4$ ¦ $\times\frac12$ ¦ O'zgarmaydi / Не меняется / Same ‖ 0
+Fotoeffektda yorug'lik intensivligi oshsa nima oshadi? ‖ Что растёт при увеличении интенсивности света в фотоэффекте? ‖ In the photoelectric effect, higher intensity increases? ‖ $E_{k,\max}$ ¦ Fototok / Фототок / Photocurrent ¦ Qizil chegara / Красная граница / Threshold ¦ Chiqish ishi / Работа выхода / Work function ‖ 1
+Cheksiz chuqurlikdagi o'rada $E_n$ ning $n$ ga bog'liqligi? ‖ Зависимость $E_n$ от $n$ в бесконечной яме? ‖ $E_n$ versus $n$ in an infinite well? ‖ $\propto n$ ¦ $\propto1/n^{2}$ ¦ $\propto n^{2}$ ¦ $\propto\sqrt n$ ‖ 2
+# atom
+Vodorodni ionlash energiyasi (asosiy holat)? ‖ Энергия ионизации водорода (основное состояние)? ‖ Ionisation energy of hydrogen (ground state)? ‖ $3.4$ eV ¦ $10.2$ eV ¦ $1$ eV ¦ $13.6$ eV ‖ 3
+Alfa-yemirilishda $Z$ va $A$? ‖ Альфа-распад: $Z$ и $A$? ‖ Alpha decay changes $Z$ and $A$ by? ‖ $Z-2$, $A-4$ ¦ $Z+1$, $A$ ¦ $Z-1$, $A$ ¦ $Z$, $A-1$ ‖ 0
+Ikki yarim yemirilish davridan keyin qolgan ulush? ‖ Доля после двух периодов полураспада? ‖ Fraction left after two half-lives? ‖ $\frac12$ ¦ $\frac14$ ¦ $\frac18$ ¦ $0$ ‖ 1
+# nazmex
+Vaqtga oshkor bog'liq bo'lmagan $L$ uchun nima saqlanadi? ‖ Что сохраняется, если $L$ явно не зависит от времени? ‖ What is conserved if $L$ has no explicit time dependence? ‖ Impuls / Импульс / Momentum ¦ Impuls momenti / Момент импульса / Angular momentum ¦ Energiya / Энергия / Energy ¦ Hech narsa / Ничего / Nothing ‖ 2
+Gamilton funksiyasi odatda nimaga teng? ‖ Чему обычно равен гамильтониан? ‖ The Hamiltonian usually equals? ‖ $T-U$ ¦ $T\cdot U$ ¦ $U-T$ ¦ $T+U$ ‖ 3
+Markaziy kuch maydonida nima saqlanadi? ‖ Что сохраняется в центральном поле? ‖ What is conserved in a central field? ‖ Impuls momenti / Момент импульса / Angular momentum ¦ Impuls / Импульс / Linear momentum ¦ Tezlik / Скорость / Speed ¦ Tezlanish / Ускорение / Acceleration ‖ 0
+# maxwell
+Qaysi tenglama magnit monopollar yo'qligini bildiradi? ‖ Какое уравнение означает отсутствие магнитных монополей? ‖ Which equation says there are no magnetic monopoles? ‖ $\nabla\cdot\mathbf E=\rho/\varepsilon_0$ ¦ $\nabla\cdot\mathbf B=0$ ¦ $\nabla\times\mathbf E=-\partial_t\mathbf B$ ¦ $\nabla\times\mathbf B=\mu_0\mathbf J$ ‖ 1
+EM to'lqin vakuumdagi tezligi? ‖ Скорость ЭМ-волны в вакууме? ‖ Speed of an EM wave in vacuum? ‖ $\mu_0\varepsilon_0$ ¦ $\sqrt{\mu_0\varepsilon_0}$ ¦ $1/\sqrt{\mu_0\varepsilon_0}$ ¦ $\mu_0/\varepsilon_0$ ‖ 2
+Poynting vektori nimani ifodalaydi? ‖ Что выражает вектор Пойнтинга? ‖ What does the Poynting vector give? ‖ Zaryad zichligi / Плотность заряда / Charge density ¦ Tok zichligi / Плотность тока / Current density ¦ Potensial / Потенциал / Potential ¦ Energiya oqimi zichligi / Плотность потока энергии / Energy flux ‖ 3
+# statfiz
+Bitta kvadratik erkinlik darajasiga to'g'ri keladigan o'rtacha energiya? ‖ Средняя энергия на одну квадратичную степень свободы? ‖ Mean energy per quadratic degree of freedom? ‖ $\frac12k_BT$ ¦ $k_BT$ ¦ $\frac32k_BT$ ¦ $2k_BT$ ‖ 0
+Fermionlar qaysi statistikaga bo'ysunadi? ‖ Какой статистике подчиняются фермионы? ‖ Fermions obey which statistics? ‖ Boze–Eynshteyn / Бозе–Эйнштейн / Bose–Einstein ¦ Fermi–Dirak / Ферми–Дирак / Fermi–Dirac ¦ Maksvell / Максвелл / Maxwell ¦ Puasson / Пуассон / Poisson ‖ 1
+Absolyut qora jism harorati 2 marta oshsa, nurlanish quvvati? ‖ Температура абсолютно чёрного тела ×2 — мощность излучения? ‖ Blackbody temperature ×2 — radiated power? ‖ $\times2$ ¦ $\times4$ ¦ $\times16$ ¦ $\times8$ ‖ 2
+# olimp
+$[\hbar]$ o'lchamligi? ‖ Размерность $[\hbar]$? ‖ Dimension of $[\hbar]$? ‖ J ¦ J/s ¦ W ¦ J·s ‖ 3
+Kichik tebranishlar uchun $\sin\theta\approx$? ‖ Для малых углов $\sin\theta\approx$? ‖ For small angles $\sin\theta\approx$? ‖ $\theta$ ¦ $1$ ¦ $\theta^{2}$ ¦ $0$ ‖ 0
+$f=xy$, ikkala o'lchov xatoligi 3%. $f$ xatoligi (kvadratik)? ‖ $f=xy$, обе погрешности 3%. Погрешность $f$ (квадратично)? ‖ $f=xy$, both errors 3%. Error of $f$ (in quadrature)? ‖ $6\%$ ¦ $4.2\%$ ¦ $3\%$ ¦ $9\%$ ‖ 1
+</script>
+<script type="text/plain" id="ex">
+# const
+72 km/soat necha m/s? ‖ 72 км/ч — сколько м/с? ‖ 72 km/h in m/s? ‖ \frac{72\cdot1000\ \mathrm{m}}{3600\ \mathrm{s}}=\frac{72}{3.6}=20\ \mathrm{m/s} ‖ km/soat → m/s: 3.6 ga bo'ling. ‖ км/ч → м/с: делите на 3.6. ‖ km/h → m/s: divide by 3.6.
+$\lambda=500$ nm foton energiyasi necha eV? ‖ Энергия фотона $\lambda=500$ нм в эВ? ‖ Energy of a $\lambda=500$ nm photon in eV? ‖ E=\frac{hc}{\lambda}=\frac{1240\ \mathrm{eV\,nm}}{500\ \mathrm{nm}}=2.48\ \mathrm{eV}
+1 mol ideal gaz $0^\circ$C va $101\,325$ Pa da qancha hajm egallaydi? ‖ Какой объём занимает 1 моль идеального газа при $0^\circ$C и $101\,325$ Па? ‖ Volume of 1 mol of ideal gas at $0^\circ$C and $101\,325$ Pa? ‖ V=\frac{RT}{p}=\frac{8.314\cdot273.15}{101\,325}=0.0224\ \mathrm{m^3}=22.4\ \mathrm{L}
+# kin
+Mashina tinch holatdan $a=2\ \mathrm{m/s^2}$ bilan 5 s harakatlandi. $v$ va $s$? ‖ Машина из покоя с $a=2$ м/с² движется 5 с. $v$ и $s$? ‖ A car starts from rest with $a=2\ \mathrm{m/s^2}$ for 5 s. Find $v$ and $s$ ‖ v=at=10\ \mathrm{m/s},\qquad s=\frac{at^{2}}2=25\ \mathrm{m}
+20 m balandlikdan 15 m/s tezlikda gorizontal otildi ($g=10$). Uchish vaqti va uzoqligi? ‖ С высоты 20 м горизонтально бросили со скоростью 15 м/с ($g=10$). Время и дальность? ‖ Thrown horizontally at 15 m/s from 20 m ($g=10$). Time and range? ‖ t=\sqrt{\frac{2h}g}=2\ \mathrm{s},\qquad L=v_0t=30\ \mathrm{m} ‖ Gorizontal tezlik tushish vaqtiga ta'sir qilmaydi. ‖ Горизонтальная скорость не влияет на время падения. ‖ Horizontal speed does not change the fall time.
+$v_0=20$ m/s, $\alpha=30^\circ$, $g=10$. $H$ va $L$? ‖ $v_0=20$ м/с, $\alpha=30^\circ$, $g=10$. $H$ и $L$? ‖ $v_0=20$ m/s, $\alpha=30^\circ$, $g=10$. Find $H$ and $L$ ‖ H=\frac{400\cdot0.25}{20}=5\ \mathrm{m},\qquad L=\frac{400\sin60^\circ}{10}=20\sqrt3\approx34.6\ \mathrm{m}
+20 m/s tezlikdagi mashina $5\ \mathrm{m/s^2}$ bilan tormozlandi. Tormoz yo'li? ‖ Машина 20 м/с тормозит с 5 м/с². Тормозной путь? ‖ A car at 20 m/s brakes at $5\ \mathrm{m/s^2}$. Stopping distance? ‖ s=\frac{v_0^{2}}{2a}=\frac{400}{10}=40\ \mathrm{m} ‖ Tezlik 2 marta oshsa, tormoz yo'li 4 marta oshadi. ‖ Скорость вдвое больше — путь вчетверо больше. ‖ Double the speed, four times the distance.
+# din
+2 kg jism 10 N gorizontal kuch bilan tortiladi, $\mu=0.2$, $g=10$. Tezlanish? ‖ Тело 2 кг тянут силой 10 Н, $\mu=0.2$, $g=10$. Ускорение? ‖ A 2 kg block is pulled by 10 N, $\mu=0.2$, $g=10$. Acceleration? ‖ a=\frac{F-\mu mg}{m}=\frac{10-4}{2}=3\ \mathrm{m/s^2}
+Atvud mashinasi: 3 kg va 2 kg, $g=10$. $a$ va $T$? ‖ Машина Атвуда: 3 кг и 2 кг, $g=10$. $a$ и $T$? ‖ Atwood machine: 3 kg and 2 kg, $g=10$. Find $a$, $T$ ‖ a=\frac{3-2}{5}\cdot10=2\ \mathrm{m/s^2},\qquad T=\frac{2\cdot3\cdot2}{5}\cdot10=24\ \mathrm{N}
+$30^\circ$ qiya tekislik, $\mu=0.1$, $g=10$. Sirpanish tezlanishi? ‖ Наклон $30^\circ$, $\mu=0.1$, $g=10$. Ускорение? ‖ Slope $30^\circ$, $\mu=0.1$, $g=10$. Acceleration? ‖ a=10\left(0.5-0.1\cdot0.866\right)\approx4.13\ \mathrm{m/s^2}
+# energ
+5 m balandlikdan tushgan jism yerga qanday tezlikda uriladi ($g=10$)? ‖ С какой скоростью тело, падая с 5 м, ударится о землю ($g=10$)? ‖ Speed after falling 5 m ($g=10$)? ‖ v=\sqrt{2gh}=\sqrt{100}=10\ \mathrm{m/s} ‖ Massa kerak emas — energiya usuli. ‖ Масса не нужна — метод энергии. ‖ No mass needed — energy method.
+Kran 500 kg yukni 20 s da 10 m ga ko'tardi ($g=10$). Quvvat? ‖ Кран поднял 500 кг на 10 м за 20 с ($g=10$). Мощность? ‖ A crane lifts 500 kg by 10 m in 20 s ($g=10$). Power? ‖ P=\frac{mgh}{t}=\frac{500\cdot10\cdot10}{20}=2500\ \mathrm{W}
+Prujina $k=400$ N/m, 0.1 m siqilgan, 0.1 kg sharchani otadi. Tezlik? ‖ Пружина $k=400$ Н/м сжата на 0.1 м, выталкивает шарик 0.1 кг. Скорость? ‖ Spring $k=400$ N/m compressed 0.1 m launches 0.1 kg. Speed? ‖ \frac{kx^{2}}2=\frac{mv^{2}}2\Rightarrow v=x\sqrt{\frac km}=0.1\sqrt{4000}\approx6.32\ \mathrm{m/s}
+# impuls
+3 m/s dagi 2 kg jism tinch turgan 1 kg ga yopishadi. Tezlik va issiqlik? ‖ Тело 2 кг (3 м/с) слипается с покоящимся 1 кг. Скорость и тепло? ‖ 2 kg at 3 m/s sticks to 1 kg at rest. Speed and heat? ‖ v=\frac{2\cdot3}{3}=2\ \mathrm{m/s},\qquad Q=9-6=3\ \mathrm{J}
+1 kg (4 m/s) tinch turgan 3 kg ga elastik uriladi. Tezliklar? ‖ 1 кг (4 м/с) упруго ударяет покоящийся 3 кг. Скорости? ‖ 1 kg at 4 m/s hits 3 kg at rest elastically. Velocities? ‖ v_1'=\frac{1-3}{4}\cdot4=-2\ \mathrm{m/s},\qquad v_2'=\frac{2\cdot1}{4}\cdot4=2\ \mathrm{m/s} ‖ Tekshiruv: energiya 8 J = 2 + 6 J. ‖ Проверка: энергия 8 Дж = 2 + 6 Дж. ‖ Check: energy 8 J = 2 + 6 J.
+4 kg miltiqdan 10 g o'q 800 m/s da otildi. Tepki tezligi? ‖ Из ружья 4 кг вылетает пуля 10 г со скоростью 800 м/с. Скорость отдачи? ‖ A 4 kg rifle fires a 10 g bullet at 800 m/s. Recoil speed? ‖ V=\frac{0.01\cdot800}{4}=2\ \mathrm{m/s}
+# aylan
+Disk $m=2$ kg, $R=0.5$ m, $\omega=10$ rad/s. Aylanish energiyasi? ‖ Диск $m=2$ кг, $R=0.5$ м, $\omega=10$ рад/с. Энергия вращения? ‖ Disk $m=2$ kg, $R=0.5$ m, $\omega=10$ rad/s. Rotational energy? ‖ I=\frac12\cdot2\cdot0.25=0.25,\qquad E=\frac{0.25\cdot100}2=12.5\ \mathrm{J}
+Yaxlit shar 7 m balandlikdan sirpanmasdan dumalaydi ($g=10$). Pastdagi tezlik? ‖ Сплошной шар скатывается без проскальзывания с высоты 7 м ($g=10$). Скорость внизу? ‖ A solid ball rolls without slipping down 7 m ($g=10$). Speed at the bottom? ‖ mgh=\frac{mv^{2}}2\left(1+\frac25\right)\Rightarrow v=\sqrt{\frac{10gh}{7}}=10\ \mathrm{m/s}
+Konkida uchuvchi qo'llarini yig'ib $I$ ni 4 dan 2 ga kamaytirdi, $\omega_0=3$ rad/s. Yangi $\omega$? ‖ Фигурист уменьшил $I$ с 4 до 2, $\omega_0=3$ рад/с. Новая $\omega$? ‖ A skater reduces $I$ from 4 to 2 with $\omega_0=3$ rad/s. New $\omega$? ‖ I_1\omega_1=I_2\omega_2\Rightarrow\omega_2=\frac{4\cdot3}{2}=6\ \mathrm{rad/s}
+# grav
+Sayyora massasi Yernikidan 2, radiusi 2 marta katta. $g$ ($g_E=10$)? ‖ Масса планеты в 2 раза, радиус в 2 раза больше земных. $g$ ($g=10$)? ‖ A planet has 2× Earth's mass and 2× its radius. $g$ ($g_E=10$)? ‖ g=g_E\cdot\frac{2}{2^{2}}=5\ \mathrm{m/s^2}
+Sayyora orbitasi katta yarim o'qi 4 a.b. Davr necha yil? ‖ Большая полуось орбиты 4 а.е. Период в годах? ‖ Semi-major axis 4 AU. Period in years? ‖ T^{2}=a^{3}=64\Rightarrow T=8\ \text{yr}
+$R=6400$ km, $g=10$. Birinchi kosmik tezlik? ‖ $R=6400$ км, $g=10$. Первая космическая? ‖ $R=6400$ km, $g=10$. First cosmic velocity? ‖ v_1=\sqrt{gR}=\sqrt{6.4\cdot10^{7}}=8000\ \mathrm{m/s}
+# gidro
+10 m chuqurlikda suvning qo'shimcha bosimi ($g=10$)? ‖ Избыточное давление воды на глубине 10 м ($g=10$)? ‖ Gauge pressure 10 m under water ($g=10$)? ‖ p=\rho gh=1000\cdot10\cdot10=10^{5}\ \mathrm{Pa}\approx1\ \mathrm{atm}
+Zichligi 600 kg/m³ yog'och suvda qancha qismi botadi? ‖ Какая часть дерева (600 кг/м³) погружена в воду? ‖ What fraction of wood (600 kg/m³) is submerged in water? ‖ \frac{V_{\text{sub}}}{V}=\frac{600}{1000}=0.6=60\%
+Trubada kesim 4 marta kichrayadi, $v_1=2$ m/s. $v_2$ va bosim pasayishi? ‖ Сечение трубы уменьшается в 4 раза, $v_1=2$ м/с. $v_2$ и падение давления? ‖ Pipe area drops 4×, $v_1=2$ m/s. Find $v_2$ and the pressure drop ‖ v_2=8\ \mathrm{m/s},\qquad \Delta p=\frac{1000}{2}(64-4)=30\,000\ \mathrm{Pa}
+# tebr
+$m=0.1$ kg, $k=10$ N/m. Davr? ‖ $m=0.1$ кг, $k=10$ Н/м. Период? ‖ $m=0.1$ kg, $k=10$ N/m. Period? ‖ T=2\pi\sqrt{0.01}=0.2\pi\approx0.628\ \mathrm{s}
+Mayatnik $l=2.5$ m, $g=10$. Davr? ‖ Маятник $l=2.5$ м, $g=10$. Период? ‖ Pendulum $l=2.5$ m, $g=10$. Period? ‖ T=2\pi\sqrt{0.25}=\pi\approx3.14\ \mathrm{s}
+$A=0.05$ m, $\omega=4$ rad/s. $v_{\max}$, $a_{\max}$? ‖ $A=0.05$ м, $\omega=4$ рад/с. $v_{\max}$, $a_{\max}$? ‖ $A=0.05$ m, $\omega=4$ rad/s. $v_{\max}$, $a_{\max}$? ‖ v_{\max}=0.2\ \mathrm{m/s},\qquad a_{\max}=0.8\ \mathrm{m/s^2}
+# tolq
+440 Hz tovush havoda ($v=340$ m/s). To'lqin uzunligi? ‖ Звук 440 Гц в воздухе ($v=340$ м/с). Длина волны? ‖ 440 Hz in air ($v=340$ m/s). Wavelength? ‖ \lambda=\frac{340}{440}\approx0.773\ \mathrm{m}
+Tor $L=0.5$ m, to'lqin tezligi 200 m/s. Asosiy chastota? ‖ Струна $L=0.5$ м, скорость волны 200 м/с. Основная частота? ‖ String $L=0.5$ m, wave speed 200 m/s. Fundamental? ‖ \nu_1=\frac{v}{2L}=200\ \mathrm{Hz}
+500 Hz manba 34 m/s tezlikda yaqinlashmoqda ($v=340$). Eshitiladigan chastota? ‖ Источник 500 Гц приближается со скоростью 34 м/с ($v=340$). Частота? ‖ A 500 Hz source approaches at 34 m/s ($v=340$). Heard frequency? ‖ \nu'=500\cdot\frac{340}{340-34}\approx555.6\ \mathrm{Hz}
+# mkt
+300 K da azot ($M=0.028$) molekulalarining o'rtacha kvadratik tezligi? ‖ Среднеквадратичная скорость азота ($M=0.028$) при 300 К? ‖ RMS speed of nitrogen ($M=0.028$) at 300 K? ‖ v=\sqrt{\frac{3\cdot8.314\cdot300}{0.028}}\approx517\ \mathrm{m/s}
+Izotermik siqishda hajm 2 L dan 1 L ga, $p_1=10^{5}$ Pa. $p_2$? ‖ Изотермически объём 2 л → 1 л, $p_1=10^{5}$ Па. $p_2$? ‖ Isothermal compression 2 L → 1 L, $p_1=10^{5}$ Pa. $p_2$? ‖ p_2=p_1\frac{V_1}{V_2}=2\cdot10^{5}\ \mathrm{Pa}
+300 K da molekulaning o'rtacha ilgarilanma kinetik energiyasi? ‖ Средняя поступательная кинетическая энергия молекулы при 300 К? ‖ Mean translational KE of a molecule at 300 K? ‖ \bar E=\frac32\cdot1.381\cdot10^{-23}\cdot300\approx6.21\cdot10^{-21}\ \mathrm{J}
+# termo
+2 kg suvni 20°C dan 100°C gacha isitish ($c=4200$)? ‖ Нагреть 2 кг воды от 20 до 100 °C ($c=4200$)? ‖ Heat 2 kg of water from 20 to 100 °C ($c=4200$)? ‖ Q=4200\cdot2\cdot80=672\,000\ \mathrm{J}
+Karno mashinasi: $T_1=500$ K, $T_2=300$ K. Maksimal FIK? ‖ Машина Карно: $T_1=500$ К, $T_2=300$ К. Максимальный КПД? ‖ Carnot engine: $T_1=500$ K, $T_2=300$ K. Maximum efficiency? ‖ \eta=1-\frac{300}{500}=40\%
+Bir atomli gaz $10^{5}$ Pa da izobarik kengayadi, $\Delta V=2$ L. $A$, $\Delta U$, $Q$? ‖ Одноатомный газ изобарно расширяется при $10^{5}$ Па, $\Delta V=2$ л. $A$, $\Delta U$, $Q$? ‖ A monatomic gas expands isobarically at $10^{5}$ Pa by 2 L. $A$, $\Delta U$, $Q$? ‖ A=p\Delta V=200\ \mathrm{J},\quad \Delta U=\frac32p\Delta V=300\ \mathrm{J},\quad Q=500\ \mathrm{J} ‖ Izobarada bir atomli gaz uchun Q = 2.5·A. ‖ При изобаре для одноатомного газа Q = 2.5·A. ‖ Isobaric, monatomic: Q = 2.5·A.
+# elstat
+Ikkita 1 µC zaryad 0.1 m masofada. Kuch? ‖ Два заряда по 1 мкКл на расстоянии 0.1 м. Сила? ‖ Two 1 µC charges 0.1 m apart. Force? ‖ F=9\cdot10^{9}\cdot\frac{10^{-12}}{0.01}=0.9\ \mathrm{N}
+10 µF kondensator 100 V ga ulangan. Zaryad va energiya? ‖ Конденсатор 10 мкФ при 100 В. Заряд и энергия? ‖ A 10 µF capacitor at 100 V. Charge and energy? ‖ q=CU=10^{-3}\ \mathrm{C},\qquad W=\frac{CU^{2}}2=0.05\ \mathrm{J}
+2 nC nuqtaviy zaryaddan 0.3 m da maydon? ‖ Поле точечного заряда 2 нКл на 0.3 м? ‖ Field 0.3 m from a 2 nC point charge? ‖ E=9\cdot10^{9}\cdot\frac{2\cdot10^{-9}}{0.09}=200\ \mathrm{V/m}
+# tok
+2 Ω va 3 Ω parallel, ularga 1.8 Ω ketma-ket; $\mathcal E=12$ V, $r=1$ Ω. Tok? ‖ 2 Ом и 3 Ом параллельно, последовательно 1.8 Ом; $\mathcal E=12$ В, $r=1$ Ом. Ток? ‖ 2 Ω ∥ 3 Ω, in series with 1.8 Ω; $\mathcal E=12$ V, $r=1$ Ω. Current? ‖ R=\frac{2\cdot3}{5}+1.8=3\ \Omega,\qquad I=\frac{12}{3+1}=3\ \mathrm{A}
+220 V, 100 W lampaning qarshiligi va toki? ‖ Сопротивление и ток лампы 220 В, 100 Вт? ‖ Resistance and current of a 220 V, 100 W lamp? ‖ R=\frac{U^{2}}{P}=484\ \Omega,\qquad I=\frac PU\approx0.455\ \mathrm{A}
+$\mathcal E=12$ V, $r=2$ Ω. Tashqi zanjirdagi maksimal quvvat? ‖ $\mathcal E=12$ В, $r=2$ Ом. Максимальная внешняя мощность? ‖ $\mathcal E=12$ V, $r=2$ Ω. Maximum external power? ‖ R=r:\ P_{\max}=\frac{144}{8}=18\ \mathrm{W}
+# magnit
+10 A tokli uzun simdan 2 cm da maydon? ‖ Поле длинного провода с током 10 А на расстоянии 2 см? ‖ Field 2 cm from a long wire carrying 10 A? ‖ B=\frac{4\pi\cdot10^{-7}\cdot10}{2\pi\cdot0.02}=10^{-4}\ \mathrm{T}
+Elektron $10^{6}$ m/s tezlikda $B=0.01$ T maydonga perpendikulyar kiradi. Radius? ‖ Электрон $10^{6}$ м/с влетает перпендикулярно в $B=0.01$ Тл. Радиус? ‖ An electron at $10^{6}$ m/s enters $B=0.01$ T perpendicularly. Radius? ‖ R=\frac{9.109\cdot10^{-31}\cdot10^{6}}{1.602\cdot10^{-19}\cdot0.01}\approx0.57\ \mathrm{mm}
+0.5 m sim, 2 A, $B=0.4$ T, $90^\circ$. Kuch? ‖ Провод 0.5 м, 2 А, $B=0.4$ Тл, $90^\circ$. Сила? ‖ 0.5 m wire, 2 A, $B=0.4$ T at $90^\circ$. Force? ‖ F=BIl=0.4\cdot2\cdot0.5=0.4\ \mathrm{N}
+# induk
+0.5 m sterjen 4 m/s bilan $B=0.2$ T da harakatlanadi. EYuK? ‖ Стержень 0.5 м движется со скоростью 4 м/с в $B=0.2$ Тл. ЭДС? ‖ A 0.5 m rod moves at 4 m/s in $B=0.2$ T. EMF? ‖ \mathcal E=Blv=0.2\cdot0.5\cdot4=0.4\ \mathrm{V}
+$L=0.2$ H g'altakda tok 0.1 s da 0 dan 3 A gacha o'sdi. O'zinduksiya EYuK? ‖ В катушке $L=0.2$ Гн ток вырос от 0 до 3 А за 0.1 с. ЭДС? ‖ In $L=0.2$ H the current rises 0 → 3 A in 0.1 s. Self-induced EMF? ‖ |\mathcal E|=L\frac{\Delta I}{\Delta t}=0.2\cdot30=6\ \mathrm{V}
+$R=30$, $X_L=80$, $X_C=40$ Ω. $Z$ va $\cos\varphi$? ‖ $R=30$, $X_L=80$, $X_C=40$ Ом. $Z$ и $\cos\varphi$? ‖ $R=30$, $X_L=80$, $X_C=40$ Ω. $Z$ and $\cos\varphi$? ‖ Z=\sqrt{30^{2}+40^{2}}=50\ \Omega,\qquad \cos\varphi=\frac{30}{50}=0.6
+# geoopt
+Yig'uvchi linza $F=10$ cm, buyum $d=15$ cm. Tasvir va kattalashtirish? ‖ Собирающая линза $F=10$ см, предмет $d=15$ см. Изображение и увеличение? ‖ Converging lens $F=10$ cm, object at 15 cm. Image and magnification? ‖ \frac1f=\frac1{10}-\frac1{15}\Rightarrow f=30\ \mathrm{cm},\qquad \Gamma=\frac{30}{15}=2
+Shisha ($n=1.5$) – havo chegarasi uchun to'liq qaytish burchagi? ‖ Предельный угол стекло ($n=1.5$) – воздух? ‖ Critical angle glass ($n=1.5$) to air? ‖ \sin\alpha_0=\frac{1}{1.5}\Rightarrow\alpha_0\approx41.8^\circ
+$+5$ D va $-2$ D linzalar tutashgan. Fokus masofasi? ‖ Линзы $+5$ и $-2$ дптр вплотную. Фокусное расстояние? ‖ Lenses of $+5$ D and $-2$ D in contact. Focal length? ‖ D=3\ \mathrm{D}\Rightarrow F=\frac13\ \mathrm{m}\approx33\ \mathrm{cm}
+# tolopt
+Yung: $d=0.5$ mm, $L=1$ m, $\lambda=500$ nm. Polosalar orasidagi masofa? ‖ Юнг: $d=0.5$ мм, $L=1$ м, $\lambda=500$ нм. Ширина полосы? ‖ Young: $d=0.5$ mm, $L=1$ m, $\lambda=500$ nm. Fringe spacing? ‖ \Delta x=\frac{1\cdot5\cdot10^{-7}}{5\cdot10^{-4}}=10^{-3}\ \mathrm{m}=1\ \mathrm{mm}
+Panjara 500 chiziq/mm, $\lambda=600$ nm. Eng katta tartib? ‖ Решётка 500 штрихов/мм, $\lambda=600$ нм. Наибольший порядок? ‖ Grating 500 lines/mm, $\lambda=600$ nm. Highest order? ‖ d=2\ \mu\mathrm m,\qquad k\le\frac d\lambda=3.33\Rightarrow k_{\max}=3
+Shisha $n=1.5$ uchun Bryuster burchagi? ‖ Угол Брюстера для стекла $n=1.5$? ‖ Brewster angle for glass $n=1.5$? ‖ \theta_B=\arctan1.5\approx56.3^\circ
+# nisbiy
+Myuon $0.6c$ tezlikda, xususiy umri 2.2 µs. Laboratoriyadagi umri? ‖ Мюон движется со скоростью $0.6c$, собственное время жизни 2.2 мкс. В лаборатории? ‖ A muon at $0.6c$ has proper lifetime 2.2 µs. Lab lifetime? ‖ \gamma=\frac1{\sqrt{1-0.36}}=1.25,\qquad \Delta t=2.75\ \mu\mathrm s
+$0.8c$ va $0.8c$ tezliklarni qo'shing ‖ Сложите скорости $0.8c$ и $0.8c$ ‖ Add $0.8c$ and $0.8c$ ‖ u=\frac{1.6c}{1+0.64}\approx0.976c ‖ Natija hech qachon c dan oshmaydi. ‖ Результат никогда не превышает c. ‖ The result never exceeds c.
+Elektron ($mc^{2}=0.511$ MeV) uchun $\gamma=2$. Kinetik energiya? ‖ Для электрона ($mc^{2}=0.511$ МэВ) $\gamma=2$. Кинетическая энергия? ‖ Electron ($mc^{2}=0.511$ MeV) with $\gamma=2$. Kinetic energy? ‖ E_k=(\gamma-1)mc^{2}=0.511\ \mathrm{MeV}
+# kvant
+Chiqish ishi 2 eV, $\lambda=400$ nm. $E_{k,\max}$ va to'xtatuvchi kuchlanish? ‖ Работа выхода 2 эВ, $\lambda=400$ нм. $E_{k,\max}$ и задерживающее напряжение? ‖ Work function 2 eV, $\lambda=400$ nm. Max KE and stopping voltage? ‖ E=\frac{1240}{400}=3.1\ \mathrm{eV},\qquad E_k=1.1\ \mathrm{eV},\qquad U=1.1\ \mathrm{V}
+100 V da tezlatilgan elektronning de-Broyl to'lqin uzunligi? ‖ Длина волны де Бройля электрона, ускоренного 100 В? ‖ de Broglie wavelength of an electron accelerated through 100 V? ‖ \lambda=\frac{h}{\sqrt{2meU}}=\frac{6.626\cdot10^{-34}}{\sqrt{2\cdot9.109\cdot10^{-31}\cdot1.602\cdot10^{-17}}}\approx0.123\ \mathrm{nm}
+$90^\circ$ da Kompton sochilishida to'lqin uzunligi o'zgarishi? ‖ Изменение длины волны при комптоновском рассеянии на $90^\circ$? ‖ Compton shift at $90^\circ$? ‖ \Delta\lambda=\frac h{m_ec}(1-0)\approx2.43\ \mathrm{pm}
+# atom
+Vodorodda $3\to2$ o'tish to'lqin uzunligi? ‖ Длина волны перехода $3\to2$ в водороде? ‖ Wavelength of the hydrogen $3\to2$ transition? ‖ \frac1\lambda=R\left(\frac14-\frac19\right)=\frac{5R}{36}\Rightarrow\lambda\approx656\ \mathrm{nm}\ \ (H_\alpha) ‖ Bu — vodorodning qizil chizig'i. ‖ Это красная линия водорода. ‖ This is hydrogen's red line.
+Yarim yemirilish davri 8 kun. 24 kundan keyin qancha qoladi? ‖ Период полураспада 8 суток. Сколько останется через 24 суток? ‖ Half-life 8 days. What remains after 24 days? ‖ \frac{N}{N_0}=2^{-24/8}=\frac18
+$\mathrm{He}^{+}$ ionining asosiy holat energiyasi? ‖ Энергия основного состояния иона $\mathrm{He}^{+}$? ‖ Ground-state energy of $\mathrm{He}^{+}$? ‖ E_1=-13.6\cdot2^{2}=-54.4\ \mathrm{eV}
+# nazmex
+Matematik mayatnik uchun Lagranj tenglamasini yozing ‖ Запишите уравнение Лагранжа для маятника ‖ Derive the pendulum equation by Lagrange ‖ L=\frac12ml^{2}\dot\theta^{2}+mgl\cos\theta\Rightarrow ml^{2}\ddot\theta=-mgl\sin\theta\Rightarrow\ddot\theta=-\frac gl\sin\theta
+Erkin zarracha: $L=\frac m2\dot x^{2}$. Nima saqlanadi? ‖ Свободная частица: $L=\frac m2\dot x^{2}$. Что сохраняется? ‖ Free particle $L=\frac m2\dot x^{2}$. What is conserved? ‖ \frac{\partial L}{\partial x}=0\Rightarrow p=m\dot x=\text{const} ‖ x tsiklik koordinata — impuls saqlanadi. ‖ x — циклическая координата, импульс сохраняется. ‖ x is cyclic, so momentum is conserved.
+Gravitatsion orbitada ($U\propto r^{-1}$) $E$ va $T$ bog'lanishi? ‖ На гравитационной орбите ($U\propto r^{-1}$) связь $E$ и $T$? ‖ Gravitational orbit ($U\propto r^{-1}$): relation of $E$ and $T$? ‖ 2\langle T\rangle=-\langle U\rangle\Rightarrow E=-\langle T\rangle
+# maxwell
+To'lqin amplitudasi $E_0=100$ V/m. Intensivlik? ‖ Амплитуда волны $E_0=100$ В/м. Интенсивность? ‖ Wave amplitude $E_0=100$ V/m. Intensity? ‖ I=\frac12\cdot3\cdot10^{8}\cdot8.854\cdot10^{-12}\cdot10^{4}\approx13.3\ \mathrm{W/m^2}
+To'lqinda $E=300$ V/m. $B$? ‖ В волне $E=300$ В/м. $B$? ‖ In a wave $E=300$ V/m. Find $B$ ‖ B=\frac Ec=10^{-6}\ \mathrm{T}
+Mis ($\sigma=5.8\cdot10^{7}$ S/m) da 50 Hz uchun teri qalinligi? ‖ Скин-слой в меди ($\sigma=5.8\cdot10^{7}$ См/м) при 50 Гц? ‖ Skin depth in copper ($\sigma=5.8\cdot10^{7}$ S/m) at 50 Hz? ‖ \delta=\sqrt{\frac{2}{4\pi\cdot10^{-7}\cdot5.8\cdot10^{7}\cdot2\pi\cdot50}}\approx9.3\ \mathrm{mm}
+# statfiz
+Ikki sathli tizim, $g_1=g_2$, $\Delta E=k_BT$. Bandlik nisbati? ‖ Двухуровневая система, $g_1=g_2$, $\Delta E=k_BT$. Отношение заселённостей? ‖ Two levels, $g_1=g_2$, $\Delta E=k_BT$. Population ratio? ‖ \frac{N_2}{N_1}=e^{-1}\approx0.368
+Ikki atomli gaz molekulasining o'rtacha energiyasi (xona harorati)? ‖ Средняя энергия молекулы двухатомного газа (комнатная температура)? ‖ Mean energy of a diatomic molecule at room temperature? ‖ \langle E\rangle=\frac52k_BT\quad(3\ \text{trans}+2\ \text{rot}) ‖ Tebranma erkinlik darajalari xona haroratida "muzlagan". ‖ Колебательные степени при комнатной температуре «заморожены». ‖ Vibrational modes are frozen at room temperature.
+$D=10^{-12}$ m²/s, $t=100$ s. Bir o'qdagi o'rtacha kvadratik siljish? ‖ $D=10^{-12}$ м²/с, $t=100$ с. Среднеквадратичное смещение вдоль оси? ‖ $D=10^{-12}$ m²/s, $t=100$ s. RMS displacement along one axis? ‖ \sqrt{2Dt}=\sqrt{2\cdot10^{-10}}\approx1.41\cdot10^{-5}\ \mathrm{m}
+# olimp
+Tomchi tebranish davri: $r$, $\rho$, $\sigma$ ga bog'liq. O'lchamlar tahlili? ‖ Период колебаний капли зависит от $r$, $\rho$, $\sigma$. Анализ размерностей? ‖ Drop oscillation period depends on $r$, $\rho$, $\sigma$. Dimensional analysis? ‖ [\sigma]=\mathrm{kg/s^2}\Rightarrow T=C\sqrt{\frac{\rho r^{3}}{\sigma}}
+Cheksiz zanjir: $R_1=R_2=1$ Ω. Kirish qarshiligi? ‖ Бесконечная цепочка: $R_1=R_2=1$ Ом. Входное сопротивление? ‖ Infinite ladder, $R_1=R_2=1$ Ω. Input resistance? ‖ R=1+\frac{R}{1+R}\Rightarrow R^{2}-R-1=0\Rightarrow R=\frac{1+\sqrt5}2\approx1.618\ \Omega ‖ Oltin kesim chiqdi! ‖ Получилось золотое сечение! ‖ The golden ratio appears!
+$f=x^{2}y$, $\frac{\Delta x}x=1\%$, $\frac{\Delta y}y=2\%$. Nisbiy xatolik? ‖ $f=x^{2}y$, $\frac{\Delta x}x=1\%$, $\frac{\Delta y}y=2\%$. Относительная погрешность? ‖ $f=x^{2}y$, $\frac{\Delta x}x=1\%$, $\frac{\Delta y}y=2\%$. Relative error? ‖ \frac{\Delta f}f=\sqrt{(2\cdot1)^{2}+2^{2}}\%=\sqrt8\%\approx2.8\%
+</script>
+
+<script src="../vendor/katex/katex.min.js"></script>
+<script>
+{
+const UI={
+uz:{t1:'Fizika <b>formulalari</b>',t2:'Noldan xalqaro olimpiada darajasigacha: mexanika, termodinamika, elektromagnetizm, optika, zamonaviy va nazariy fizika bir joyda.',q:'Formula yoki mavzu qidiring…',lv:['Asos','Maktab','Oliy','Olimpiada'],cp:'LaTeX nusxalandi',cf:'Nusxalab bo‘lmadi',em:'Hech narsa topilmadi. Boshqa so‘z yoki darajani tanlang.',n:'ta formula',v:['Hammasi','Nazariya','Formulalar','Misollar','Test'],th:'Nazariya',qz:'Test savollari',set:'Ko‘rinish',tht:'Rang mavzusi',thm:['Avto','Yorug‘','Tungi','Sepiya','Kontrast'],fst:'Shrift o‘lchami',lyt:'Joylashuv',ly:['Oddiy','Ixcham','Fokus'],ext:'Yechimlar',exo:['Yopiq','Hammasi ochiq'],rst:'Test natijalarini tozalash',sc:'Test',again:'Qayta yechish',ok:'To‘g‘ri!',bad:'Noto‘g‘ri — to‘g‘ri javob belgilandi.',ex:'Misollar va yechimlar',sh:'Yechimni ko‘rsatish',ft:'Formulani bossangiz LaTeX kodi nusxalanadi. Qidiruv uchun / tugmasi. Formulalar KaTeX bilan chiziladi (internetsiz ham ishlaydi).'},
+ru:{t1:'Физические <b>формулы</b>',t2:'От нуля до уровня международных олимпиад: механика, термодинамика, электромагнетизм, оптика, современная и теоретическая физика в одном месте.',q:'Найти формулу или тему…',lv:['Основы','Школа','ВУЗ','Олимпиада'],cp:'LaTeX скопирован',cf:'Не удалось скопировать',em:'Ничего не найдено. Попробуйте другое слово или уровень.',n:'формул',v:['Всё','Теория','Формулы','Примеры','Тест'],th:'Теория',qz:'Тестовые вопросы',set:'Вид',tht:'Цветовая тема',thm:['Авто','Светлая','Тёмная','Сепия','Контраст'],fst:'Размер шрифта',lyt:'Раскладка',ly:['Обычная','Компактная','Фокус'],ext:'Решения',exo:['Свёрнуты','Все открыты'],rst:'Сбросить результаты теста',sc:'Тест',again:'Пройти заново',ok:'Верно!',bad:'Неверно — правильный ответ отмечен.',ex:'Примеры с решениями',sh:'Показать решение',ft:'Нажмите на формулу — скопируется код LaTeX. Клавиша / — поиск. Формулы отрисовывает KaTeX через интернет.'},
+en:{t1:'Physics <b>formulas</b>',t2:'From zero to international olympiad level: mechanics, thermodynamics, electromagnetism, optics, modern and theoretical physics in one place.',q:'Search a formula or topic…',lv:['Basics','School','University','Olympiad'],cp:'LaTeX copied',cf:'Could not copy',em:'Nothing found. Try another word or level.',n:'formulas',v:['All','Theory','Formulas','Examples','Quiz'],th:'Theory',qz:'Quiz questions',set:'View',tht:'Colour theme',thm:['Auto','Light','Dark','Sepia','Contrast'],fst:'Font size',lyt:'Layout',ly:['Normal','Compact','Focus'],ext:'Solutions',exo:['Collapsed','All open'],rst:'Reset quiz results',sc:'Quiz',again:'Retry',ok:'Correct!',bad:'Wrong — the right answer is marked.',ex:'Worked examples',sh:'Show solution',ft:'Click a formula to copy its LaTeX. Press / to search. Formulas are typeset by KaTeX over the internet.'}};
+const LANGS=['uz','ru','en'];
+const W=Object.fromEntries(`rel|nisbiy|отн
+frame|sanoq tizimi|система отсчёта
+fr|ishq|тр
+static|tinch|покоя
+series|ketma-ket|послед.
+rest|tinch|покоя
+Stokes|Stoks|Стокс
+term|had|член
+in|kirish|вход
+cf|markazdan qochma|центробеж
+Cor|Koriolis|Кориолис
+Tsiolkovsky|Tsiolkovskiy|Циолковский
+useful|foydali|полезн
+conservative|konservativ|консервативн
+stable|turg'un|устойчиво
+top|yuqori|верх
+before|oldin|до
+after|keyin|после
+ext|tashqi|внеш
+sub|botgan|погр
+body|jism|тело
+turbulent (pipe)|turbulent (truba)|турбулентное (труба)
+melt|erish|плавл
+vapour|bug'lanish|парообр
+isolated|yopiq|замкн
+sc|qisqa tutashuv|кз
+sh|shunt|шунт
+add|qo'shimcha|доб
+lupa|lupa|лупа
+mic|mikroskop|микроскоп
+approach|yaqinlashish|приближение
+out|chiqish|выход
+stop|to'xtatuvchi|задерж
+nuc|yadro|ядро
+roll|dumalash|качение
+ring|halqa|кольцо
+disk|disk|диск
+ball|shar|шар
+rod,c|sterjen,m|стержень,ц
+rod,end|sterjen,uch|стержень,край
+gas|gaz|газ
+solid|qattiq|тв
+obs|kuzatuvchi|набл
+src|manba|ист
+beat|tepish|биения
+sat|to'yingan|нас
+hp|issiqlik nasosi|тепл. насос
+no |yo'q |нет
+inv|teskari|обр
+symmetry|simmetriya|симметрия
+conserved quantity|saqlanuvchi kattalik|сохраняющаяся величина
+per quadratic term|har kvadratik hadga|на квадратичный член
+CM frame|MM tizimi|система ЦМ
+hole|teshik|отверстие
+full|to'liq|полный
+negative piece|manfiy qism|отрицательная часть
+known answer?|ma'lum javob?|известный ответ?
+round to |yaxlitlash: |округлить до
+multiply exponents|darajalarni ko'paytirish|умножить показатели
+at|da|при
+above grounded plane|yerlangan tekislik ustida|над заземлённой плоскостью
+reflected, one |qaytgan, bitta |отражённый, один
+ shift| siljish| сдвиг
+dark, reflected|qorong'i, qaytgan|тёмные, отражённые
+plane wave|yassi to'lqin|плоская волна
+thin|yupqa|тонк
+minima|minimumlar|минимумы
+loop|kontur|контур
+node|tugun|узел
+(no |(yo'q |(нет
+yr|yil|лет
+trans|ilg'.|пост.
+rot|aylan.|вращ.
+lat|yon|бок
+or|yoki|или
+total|umumiy|общ
+sym|sym|sym
+rad|rad|рад
+old|eski|старое
+odd|toq|нечёт.
+base|asos|осн
+(odd)|(toq)|(нечётная)
+(even)|(juft)|(чётная)
+(cyclic)|(ichki chizilgan)|(вписанный)
+up|yuqoriga|вверх
+triangle-free|uchburchaksiz|без треугольников
+tetra|tetr|тетр
+strictly decreases|qat'iy kamayadi|строго убывает
+stretch|cho'zish|растяжение
+state|holat|состояние
+same order|bir xil tartib|одинаковый порядок
+roots|ildiz|корня
+right|o'ngga|вправо
+reverse order|teskari tartib|обратный порядок
+process stops|jarayon to'xtaydi|процесс конечен
+perfect matching of |to'liq moslik: |совершенное паросочетание
+par|par|пар
+otherwise|aks holda|иначе
+of|dan|от
+none in |ildiz yo'q: |нет корней в
+new|yangi|новое
+most frequent|eng ko'p uchraydigan|наиболее частое
+monotone/continuous/bounded|monoton/uzluksiz/chegaralangan|монотонна/непрерывна/ограничена
+mode|moda|мода
+midpoint of |o'rtasi: |середина
+median|mediana|медиана
+lengths|uzunliklar|длины
+last |oxirgi |последние
+labelled trees|belgilangan daraxt|помеченных деревьев
+items|narsa|предметов
+inscribed|ichki chizilgan|вписанный
+indep.|bog'liqsiz|независ.
+in rad|radianda|в радианах
+in general|umuman|в общем случае
+favourable|qulay|благоприятные
+even|juft|чётн.
+equality iff all equal|tenglik ⇔ hammasi teng|равенство ⇔ все равны
+directrix|direktrisa|директриса
+digit sum|raqamlar yig'indisi|сумма цифр
+diameter|diametr|диаметр
+diagonals|diagonallar|диагонали
+convex|qavariq|выпуклая
+converges|yaqinlashadi|сходится
+const|const|const
+connected and all degrees even|bog'liq va barcha darajalar juft|связный и все степени чётны
+concurrent|bir nuqtada|пересекаются в точке
+collinear|bir to'g'ri chiziqda|на одной прямой
+boxes|quti|ящиков
+box with|qutida|ящик, где
+avg|o'rt|ср
+asymptotes|asimptotalar|асимптоты
+areas|yuzlar|площади
+arc|yoy|дуга
+any order|ixtiyoriy tartib|любой порядок
+alternating sum|ishorali yig'indi|знакочеред. сумма
+all|barcha|все
+Euler circuit exists|Eyler sikli bor|есть эйлеров цикл
+Cayley: |Keli: |Кэли:
+-free|-siz|-free
+(with repeats)|(takrorli)|(с повторениями)
+(volumes)|(hajmlar)|(объёмы)
+(unique)|(yagona)|(единственно)
+(signed: |(ishorali: |(со знаком:
+(signed)|(ishorali)|(со знаком)
+(regular)|(muntazam)|(правильная)
+(odd |(toq |(нечётное
+(lengths)|(uzunliklar)|(длины)
+(areas)|(yuzlar)|(площади)
+ digits| raqam| цифр
+odd|toq|нечётно`.split('\n').map(r=>{const[en,uz,ru]=r.split('|');return[en,{en,uz,ru}]}));
+const loc=(s,l)=>s.replace(/\\text\{([^}]*)\}/g,(m,k)=>W[k]?'\\text{'+W[k][l]+'}':m);
+let lang='uz';try{const s=localStorage.getItem('pf-lang');if(LANGS.includes(s))lang=s}catch(e){}
+const on=new Set([1,2,3,4]);
+const $=id=>document.getElementById(id);
+const secs=[];
+for(const line of $('data').textContent.split('\n')){
+  const t=line.trim();if(!t)continue;
+  const p=t.replace(/^#\s*/,'').split('‖').map(x=>x.trim());
+  if(t[0]==='#')secs.push({id:p[0],lvl:+p[1],n:{uz:p[2],ru:p[3],en:p[4]},items:[]});
+  else secs[secs.length-1].items.push({n:{uz:p[0],ru:p[1],en:p[2]},tex:p[3],note:p[4]?{uz:p[4],ru:p[5],en:p[6]}:null});
+}
+const exm={};let cur=null;
+for(const line of $('ex').textContent.split('\n')){const t=line.trim();if(!t)continue;
+  if(t[0]==='#'){cur=exm[t.slice(1).trim()]=[];continue}
+  const p=t.split('‖').map(x=>x.trim());cur.push({q:{uz:p[0],ru:p[1],en:p[2]},sol:p[3],note:p[4]?{uz:p[4],ru:p[5],en:p[6]}:null})}
+const inl=(el,s)=>{el.replaceChildren();s.split('$').forEach((part,i)=>{if(!part)return;
+  if(i%2&&window.katex){const sp=document.createElement('span');try{katex.render(part,sp,{throwOnError:false})}catch(e){sp.textContent=part}el.append(sp)}
+  else el.append(i%2?part:part)})};
+const split=s=>{const out=[];let d=0,env=0,last=0;
+  for(let i=0;i<s.length;i++){const c=s[i];
+    if(c==='\\'){if(s.startsWith('\\begin',i))env++;else if(s.startsWith('\\end',i))env--;
+      const m=!d&&!env&&/^\\q?quad/.exec(s.slice(i));
+      if(m){let a=i;if(s[a-1]===','||s[a-1]===';')a--;const p=s.slice(last,a).trim();if(p)out.push(p);i+=m[0].length-1;last=i+1;continue}
+      i++;continue}
+    if(c==='{')d++;else if(c==='}')d--;}
+  const p=s.slice(last).trim();if(p)out.push(p);return out};
+const tex=(el,s)=>{if(window.katex){try{
+  {el.replaceChildren();for(const p of split(s)){const k=document.createElement('div');katex.render(p,k,{displayMode:true,throwOnError:false});el.append(k)}}
+  return}catch(e){}}const c=document.createElement('code');c.textContent=s;el.replaceChildren(c)};
+const blk=id=>{const o={};let c=null;for(const line of $(id).textContent.split('\n')){const t=line.trim();if(!t)continue;if(t[0]==='#'){c=o[t.slice(1).trim()]=[];continue}c.push(t.split('‖').map(x=>x.trim()))}return o};
+const thm=blk('th'),qzm=blk('qz');
+let QS={};try{QS=JSON.parse(localStorage.getItem('pf-qz')||'{}')}catch(e){}
+const saveQS=()=>{try{localStorage.setItem('pf-qz',JSON.stringify(QS))}catch(e){}};
+const host=$('secs'),toc=$('toc');
+for(const s of secs){
+  const sec=document.createElement('section');sec.id=s.id;sec.style.setProperty('--c',`var(--l${s.lvl})`);
+  const sh=document.createElement('div');sh.className='sh';
+  s.h=document.createElement('h2');s.tag=document.createElement('span');s.tag.className='tag';s.cnt=document.createElement('span');s.cnt.className='cnt';
+  sh.append(s.h,s.tag,s.cnt);
+  const g=document.createElement('div');g.className='grid';
+  for(const it of s.items){
+    const b=document.createElement('button');b.type='button';b.className='card';
+    it.nm=document.createElement('div');it.nm.className='nm';
+    const f=document.createElement('div');f.className='f';it.f=f;it.loc=it.tex.includes('\\text{');it.cur=loc(it.tex,lang);tex(f,it.cur);
+    b.append(it.nm,f);
+    if(it.note){it.nt=document.createElement('div');it.nt.className='nt';b.append(it.nt)}
+    b.addEventListener('click',()=>copy(it.cur));
+    it.el=b;it.hay=(it.n.uz+' '+it.n.ru+' '+it.n.en+' '+s.n.uz+' '+s.n.ru+' '+s.n.en+' '+it.tex).toLowerCase();
+    g.append(b);
+  }
+  const T=(thm[s.id]||[])[0];if(T){s.th={uz:T[0],ru:T[1],en:T[2]};const b=document.createElement('div');b.className='th';s.thh=document.createElement('h3');s.thp=document.createElement('div');b.append(s.thh,s.thp);sec.append(sh,b);s.thHay=(T.join(' ')).toLowerCase()}else sec.append(sh);
+  sec.append(g);
+  s.ex=(exm[s.id]||[]);if(s.ex.length){const box=document.createElement('div');box.className='ex';s.exh=document.createElement('h3');box.append(s.exh);
+    s.ex.forEach((e,i)=>{const d=document.createElement('details');const pb=document.createElement('div');pb.className='pb';
+      const no=document.createElement('span');no.className='no';no.textContent=(i+1)+'.';e.qt=document.createElement('div');pb.append(no,e.qt);
+      const sm=document.createElement('summary');e.sm=document.createElement('div');e.sm.className='hint';sm.append(pb,e.sm);
+      const so=document.createElement('div');so.className='sol';e.so=so;
+      d.append(sm,so);if(e.note){e.nt=document.createElement('div');e.nt.className='nt';d.append(e.nt)}
+      e.el=d;e.hay=(e.q.uz+' '+e.q.ru+' '+e.q.en+' '+e.sol+' '+(e.note?e.note.uz+' '+e.note.ru+' '+e.note.en+' ':'')+s.n.uz+' '+s.n.ru+' '+s.n.en).toLowerCase();box.append(d)});
+    sec.append(box)}
+  s.qs=(qzm[s.id]||[]).map((p,i)=>({key:s.id+i,q:{uz:p[0],ru:p[1],en:p[2]},o:p[3].split('¦').map(x=>x.trim()),a:+p[4]}));
+  if(s.qs.length){const box=document.createElement('div');box.className='qz';const hd=document.createElement('div');hd.className='qh';
+    s.qzh=document.createElement('h3');s.qzs=document.createElement('span');s.qzs.className='sc';s.qzr=document.createElement('button');s.qzr.type='button';
+    s.qzr.addEventListener('click',()=>{for(const q of s.qs)delete QS[q.key];saveQS();for(const q of s.qs)paintQ(q);score()});
+    hd.append(s.qzh,s.qzs,s.qzr);box.append(hd);
+    s.qs.forEach((q,i)=>{const d=document.createElement('div');d.className='qq';const pb=document.createElement('div');pb.className='pb';const no=document.createElement('span');no.className='no';no.textContent=(i+1)+'.';q.qt=document.createElement('div');pb.append(no,q.qt);
+      const ops=document.createElement('div');ops.className='ops';q.btn=q.o.map((o,j)=>{const b=document.createElement('button');b.type='button';const L=document.createElement('i');L.textContent='ABCD'[j];const v=document.createElement('span');inl(v,o);b.append(L,v);
+        b.addEventListener('click',()=>{if(QS[q.key]!==undefined)return;QS[q.key]=j;saveQS();paintQ(q);score();toast(j===q.a?UI[lang].ok:UI[lang].bad)});ops.append(b);return b});
+      d.append(pb,ops);box.append(d);q.el=d;q.hay=(q.q.uz+' '+q.q.ru+' '+q.q.en+' '+q.o.join(' ')).toLowerCase();paintQ(q)});
+    sec.append(box)}
+  host.append(sec);s.el=sec;
+  s.a=document.createElement('a');s.a.href='#'+s.id;s.a.style.setProperty('--c',`var(--l${s.lvl})`);toc.append(s.a);
+}
+const lvBox=$('lv');
+const lvBtns=[1,2,3,4].map(l=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',`var(--l${l})`);b.setAttribute('aria-pressed','true');
+  b.addEventListener('click',()=>{on.has(l)?on.delete(l):on.add(l);if(!on.size)[1,2,3,4].forEach(x=>on.add(x));filter()});lvBox.append(b);return b});
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1400)}
+function copy(s){try{navigator.clipboard.writeText(s).then(()=>toast(UI[lang].cp),()=>toast(UI[lang].cf))}catch(e){toast(UI[lang].cf)}}
+function paintQ(q){const c=QS[q.key];q.btn.forEach((b,j)=>{b.disabled=c!==undefined;b.classList.toggle('ok',c!==undefined&&j===q.a);b.classList.toggle('no',c!==undefined&&j===c&&c!==q.a)})}
+function score(){let ok=0,done=0,all=0;for(const s of secs){let so=0,sd=0;for(const q of s.qs){all++;if(QS[q.key]!==undefined){sd++;done++;if(QS[q.key]===q.a){so++;ok++}}}if(s.qzs)s.qzs.textContent=so+' / '+s.qs.length+(sd===s.qs.length?' ✓':'')}
+  $('score').innerHTML='';$('score').append(UI[lang].sc+': ');const b=document.createElement('b');b.textContent=ok;$('score').append(b,' / '+all+(done?'  ('+Math.round(100*ok/done)+'%)':''))}
+function setLang(l){
+  lang=l;const u=UI[l];document.documentElement.lang=l;try{localStorage.setItem('pf-lang',l)}catch(e){}
+  $('t1').innerHTML=u.t1;$('t2').textContent=u.t2;$('q').placeholder=u.q;$('empty').textContent=u.em;$('foot').textContent=u.ft;
+  document.title=$('t1').textContent;
+  for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===l);
+  lvBtns.forEach((b,i)=>{b.innerHTML='<i></i>';b.append(u.lv[i])});
+  for(const s of secs){s.h.textContent=s.n[l];s.tag.innerHTML='<i></i>';s.tag.append(u.lv[s.lvl-1]);
+    if(s.thh){s.thh.textContent=u.th;inl(s.thp,s.th[l])}
+    if(s.qzh){s.qzh.textContent=u.qz;s.qzr.textContent=u.again;for(const q of s.qs)inl(q.qt,q.q[l])}
+    if(s.exh){s.exh.textContent=u.ex;for(const e of s.ex){inl(e.qt,loc(e.q[l],l));e.sm.textContent=u.sh;const c=loc(e.sol,l);if(c!==e.cur){e.cur=c;tex(e.so,c)}if(e.nt)e.nt.textContent=e.note[l]}}
+    for(const it of s.items){it.nm.textContent=it.n[l];if(it.nt)it.nt.textContent=it.note[l];
+      if(it.loc){const c=loc(it.tex,l);if(c!==it.cur){it.cur=c;tex(it.f,c)}}}}
+  filter();
+}
+function filter(){
+  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);let total=0;const qw=h=>q.every(w=>h.includes(w));
+  lvBtns.forEach((b,i)=>b.setAttribute('aria-pressed',on.has(i+1)));
+  for(const s of secs){let n=0;
+    const lvOk=on.has(s.lvl);
+    for(const it of s.items){const v=lvOk&&q.every(w=>it.hay.includes(w));it.el.hidden=!v;if(v)n++}
+    let m=0;for(const e of s.ex){const v=lvOk&&q.every(w=>e.hay.includes(w));e.el.hidden=!v;if(v)m++}
+    if(s.exh)s.exh.parentElement.hidden=!m;
+    let z=0;for(const q of s.qs){const v=lvOk&&qw(q.hay);q.el.hidden=!v;if(v)z++}
+    if(s.qzh)s.qzh.parentElement.parentElement.hidden=!z;
+    const tv=lvOk&&!!s.thHay&&qw(s.thHay);if(s.thh)s.thh.parentElement.hidden=!tv;
+    s.el.hidden=!(n+m+z+(tv?1:0));total+=n+m+z;
+    s.cnt.textContent=n+' '+UI[lang].n;
+    s.a.innerHTML='';s.a.append(s.n[lang]);const sp=document.createElement('span');sp.textContent=n;s.a.append(sp);s.a.classList.toggle('off',s.el.hidden);
+  }
+  $('empty').style.display=total?'none':'block';
+  if(typeof fit==='function')fit();
+}
+$('q').addEventListener('input',filter);
+for(const b of $('lang').children)b.addEventListener('click',()=>setLang(b.dataset.l));
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}if(e.key==='Escape'&&document.activeElement===$('q')){$('q').value='';filter()}});
+tex($('hero'),$('hero').textContent);
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const s of secs)s.a.classList.toggle('on',s.el===e.target);
+  const a=secs.find(s=>s.el===e.target)?.a;if(a&&getComputedStyle(toc).display==='flex')a.scrollIntoView({block:'nearest',inline:'center'})}},{rootMargin:'-30% 0px -65% 0px'});
+secs.forEach(s=>spy.observe(s.el));
+const bh=new ResizeObserver(()=>document.documentElement.style.setProperty('--bh',$('bar').offsetHeight+'px'));bh.observe($('bar'));
+function fit(){const all=secs.flatMap(s=>s.items);all.forEach(it=>it.el.classList.remove('wide'));
+  const w=all.filter(it=>!it.el.hidden&&[...it.f.children].some(k=>k.scrollWidth>k.clientWidth+2));w.forEach(it=>it.el.classList.add('wide'))}
+let lastW=0;const fitRO=new ResizeObserver(()=>{const w=host.clientWidth;if(w!==lastW){lastW=w;fit()}});fitRO.observe(host);
+let SET={t:'auto',z:'1',y:'normal',e:'closed',v:'all'};try{Object.assign(SET,JSON.parse(localStorage.getItem('pf-set')||'{}'))}catch(e){}
+function applySet(){const r=document.documentElement;if(SET.t==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',SET.t);
+  r.style.setProperty('--z',SET.z);document.body.classList.toggle('compact',SET.y==='compact');document.body.classList.toggle('focus',SET.y==='focus');document.body.dataset.view=SET.v;
+  document.querySelectorAll('.ex details').forEach(d=>d.open=SET.e==='open');
+  for(const[id,k,a]of[['theme','t','data-t'],['fs','z','data-z'],['ly','y','data-y'],['exo','e','data-e'],['view','v','data-v']])for(const b of $(id).children)b.setAttribute('aria-pressed',b.getAttribute(a)===SET[k]);
+  try{localStorage.setItem('pf-set',JSON.stringify(SET))}catch(e){}if(typeof fit==='function')requestAnimationFrame(fit)}
+for(const[id,k,a]of[['theme','t','data-t'],['fs','z','data-z'],['ly','y','data-y'],['exo','e','data-e'],['view','v','data-v']])for(const b of $(id).children)b.addEventListener('click',()=>{SET[k]=b.getAttribute(a);applySet()});
+$('rst').addEventListener('click',()=>{QS={};saveQS();for(const s of secs)for(const q of s.qs)paintQ(q);score()});
+document.addEventListener('click',e=>{const d=$('set');if(d.open&&!d.contains(e.target))d.open=false});
+const _setLang=setLang;setLang=function(l){_setLang(l);const u=UI[l];
+  [...$('view').children].forEach((b,i)=>b.textContent=u.v[i]);[...$('theme').children].forEach((b,i)=>b.textContent=u.thm[i]);
+  [...$('ly').children].forEach((b,i)=>b.textContent=u.ly[i]);[...$('exo').children].forEach((b,i)=>b.textContent=u.exo[i]);
+  $('setT').textContent=u.set;$('thT').textContent=u.tht;$('fsT').textContent=u.fst;$('lyT').textContent=u.lyt;$('exT').textContent=u.ext;$('rst').textContent=u.rst;score()};
+setLang(lang);applySet();
+requestAnimationFrame(()=>{if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}});
+}
+</script>
+<a href="../" id="portalHome" aria-label="Bosh sahifa" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#17191e;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);opacity:.88">&#8962; Bosh sahifa</a>
+</body>
+</html>
