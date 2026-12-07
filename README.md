@@ -9,4 +9,4 @@ Muallif: Jurabek Muzaffarovich Abdiev (Telegram: @Username_1991m)
 
 Sayt statik: faqat HTML, KaTeX `vendor/` ichida (internetsiz ishlaydi). Mahalliy ishga tushirish: `python -m http.server`.
 
-(c) 2026 Jurabek Muzaffarovich Abdiev. Barcha huquqlar himoyalangan.
+Litsenziya: [MIT](LICENSE), (c) 2026 Jurabek Muzaffarovich Abdiev. `vendor/katex/` ichidagi KaTeX ham MIT litsenziyasi ostida (`vendor/katex/LICENSE`).
